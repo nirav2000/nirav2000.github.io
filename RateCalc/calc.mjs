@@ -1,4 +1,4 @@
-export const VERSION='1.0.0';
+export const VERSION='1.0.1';
 export const CALENDAR={day:365,week:52,month:12,year:1};
 export const PERIODS={day:'day',week:'week',month:'month',year:'year',hour:'working hour',workday:'working day'};
 export const TAX_YEAR='2026/27';
