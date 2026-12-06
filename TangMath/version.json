@@ -1,11 +1,6 @@
 {
-  "version": "1.0.0",
-  "sourceSha": "da520cb960ef1d42bacfc9adeb8a61bba1c1828c",
-  "publishedFiles": [
-    "index.html",
-    "Curriculum.html",
-    "Number-Workshop.html",
-    "Teaching-and-Generation.md"
-  ],
-  "licensedMaterialsPublished": false
+  "version": "1.1.0",
+  "sourceSha": "70da6e1c9ea3ac187e0f3cda55541414f48bb9e0",
+  "licensedMaterialsPublished": false,
+  "actualMediaURLsVerified": 0
 }
