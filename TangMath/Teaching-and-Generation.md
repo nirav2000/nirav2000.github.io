@@ -1,0 +1,50 @@
+# From objects to independent maths
+
+## What the Tang lessons actually change
+
+Tang Math's K–5 course has 135 lessons in each grade. Within a unit, the print set contains a workbook for routine practice, Problems of the Day, and Brain Builders. The Teacher Guide describes the prerequisites and the teaching decisions. The accompanying index identifies the representations and videos offered by each individual lesson. It also preserves the original lesson descriptions so a parent can look up the sequence for a particular skill.
+
+A pupil may need two different kinds of help on the same sum. They might understand the exchange but lose track of the intermediate numbers. Or they might remember the numbers while believing the exchange changes the total. These call for different teaching moves. In Grade 4 lesson 1, Tang starts with place-value discs, decomposes hundreds and tens, and progresses through number bonds. Both the *representation* and the *number of mental steps* can change. In our own exercises, change one at a time so that an error is interpretable.
+
+Tang describes two bridges within concrete–pictorial–abstract teaching, CP and PA. The actual lesson menu is more specific. A lesson might offer two concrete models and then one pictorial model. Another may start with a diagram and finish with a symbolic method. The index lists the stages each lesson offers. [Curriculum](https://tangmath.com/curriculum) · [Digital models](https://tangmath.com/digitools)
+
+## A teaching map for an original generator
+
+The lesson references below identify examples in the accompanying collection. The exercises and proposed generators are original designs. Reading the published lessons establishes the observable teaching sequence. The publisher's randomisation rules and internal algorithms are unknown.
+
+| Concept and curriculum anchor | What to do, then draw, then write | What to vary and what to check |
+|---|---|---|
+| Quantity and part–whole, K units 1–2 | Build seven as five joined cubes and two loose ones. Cover them, reconstruct the arrangement, sketch it, then complete 5 + □ = 7. | Change colour, orientation and spacing while keeping seven. Ask which change would actually make eight. |
+| Make ten, Grade 1 unit 4 | Start with 8 and 6 counters. Fill the first ten-frame from the other pile. Draw 6 as 2 and 4. Write 8 + 6 = 10 + 4. | Choose a first group one, two or three below ten. The other group must contain enough to fill it. Reverse the addends to see whether the pupil can choose the easier side. |
+| Place value and exchange, Grade 4 lesson 1 | Build 132. Exchange one hundred for ten tens, then one ten for ten ones. Draw both trades; write 132 = 12 tens + 12 ones. | Generate numbers with and without a zero. Ask for a representation with more tens, then fewer. Reject a trade if its total value changes. |
+| Addition and subtraction, Grade 4 unit 1 | Represent 304 − 128. Exchange across the empty tens place. Record the value after each trade, then connect the trades to column subtraction. | Treat zero, one exchange, and two linked exchanges as distinct families. Verify the answer by addition. |
+| Equal groups and partial products, Grade 3 units 3, 4 and 8 | Lay six rows of eight counters. Split each row into five and three, mark the same cut on a rectangle, then write 6 × 8 = 6 × 5 + 6 × 3. | Vary which factor is split, the split point, and the orientation. Distinguish splitting eight columns from removing three columns. |
+| Two meanings of division, Grade 3 lessons 57 and 67 | Share 24 counters among six boats, then arrange 24 counters in boats that hold six each. Draw both situations and label the missing quantity. Both equations read 24 ÷ 6 = 4. | Choose a group count and group size first. Generate their product. Ask “four what?” and score the unit as well as the quotient. |
+| Comparison, Grade 4 unit 2 | Make a strip of length four. Copy it three times for a multiplicative comparison. Then build a strip three units longer for an additive comparison. | Switch “three times as many” and “three more”; put the unknown first as well as last. Generate the bar lengths from the story before rendering its wording. |
+| Fractions and unitising, Grade 4 unit 8 | Build two whole strips and one third of an identical strip. Draw equally sized thirds across all strips. Count the pieces and write 2⅓ = 7/3. | Keep the whole fixed when comparing partitions. Change the denominator and require the pupil to name the unit counted. Use integer numerators/denominators for exact answers. |
+| Fraction operations, Grades 4–5 | To add ½ and ⅓, overlay halves and thirds on equal strips, mark sixths, then write 3/6 + 2/6 = 5/6. For division, ask how many quarter-lengths fit in two wholes. | Generate from exact rational values, simplify for display, and accept equivalent fractions. Keep “fraction of a quantity” distinct from “how many portions fit?”. |
+| Decimals, Grade 5 units 8–10 | Let a square represent one. Shade 0.4 with tenths and 0.35 with hundredths. Redraw on a common hundred-grid and explain why 0.4 is larger. | Generate integer hundredths and format as decimals. Include trailing zeros and pairs that expose whole-number comparison errors. |
+| Measurement and rates, Grade 5 unit 11 | Line up units with no gaps. Draw aligned bars for metres and centimetres. Label one pair before completing 3.5 m = 350 cm. | Choose the dimension and exact conversion together. Include fractional starting measures; distinguish conversion from the number of intervals on a scale. |
+| Data, Grade 2 unit 11 | Sort counters into categories, turn each counter into a square on a chart, then replace individual squares with a continuous bar. Read lengths against a labelled scale. | Keep the data fixed and change the scale. Ask for a count, a difference and a missing category. Scale must divide every plotted value, or partial units need a stated convention. |
+| Area, perimeter and angles, Grades 3–4 | Tile a 3 × 4 rectangle. Count 12 squares inside, then trace and count 14 unit lengths around the edge. Rotate the rectangle and predict what stays the same. For angles, rotate a pair of rays together and compare the opening with a right angle. | Generate rectangles sharing area or perimeter. Record units separately. For angles, vary ray length and orientation independently of the angle. |
+| Multi-step stories, Grades 2–5 | Act out a start, a change and a comparison. Draw one labelled bar per quantity. Hide a different label and write the equation it now requires. | Generate the quantity relationships first. Render story, bars and equations from them. Include irrelevant surface changes, then change the unknown to test transfer. |
+
+## A short lesson for Sai
+
+1. **Build.** Put 29 counters on the left and 14 on the right, using tens and ones. Ask Sai to make a ten on the left with one move. Let him make the move before explaining it.
+2. **Draw.** Sketch one bar with a divider. Move the divider one place and label both sides. Ask “Why is 30 easier here?” and separately “Why is the whole still the same size?” Record whether either answer needed a prompt.
+3. **Write.** Cover the picture. Ask for 29 + 14, then 47 + 19. In the second sum the useful ten is on the other side. Ask Sai to choose which addend to change.
+4. **Transfer.** Give a story about two collections. Ask whether moving one object between them changes how many there are altogether. Follow with “What if I bring in one extra object from outside?” This separates transferring an object from adding an object.
+5. **Return after a week.** Start with 38 + 27 on paper, without a diagram or leading question. Record first-attempt accuracy, prompts, elapsed days and whether he can use the idea in a new format. A correct answer alone gives no evidence about which strategy he chose; ask him to show one step.
+
+## Build once per mathematical relationship
+
+For each problem family store its operands, unknown, unit, grouping, allowed moves and solution. Give each family a generator, an answer checker and several views of the same data. The first object move, last picture and first equation should describe the same quantities. A new random draw belongs to a new question. Changing view must preserve the current question.
+
+**Worked generation rule for halving:** choose an odd number of tens t and an even number of ones u. The whole is 10t + u. Trade one ten, leaving t − 1 tens and u + 10 ones. Divide each count by two. For 54, this produces two tens and seven ones per share. A later family can allow an odd u and represent the remaining one as two halves. Introducing decimals is a separate decision.
+
+**Generation checks.** Test minimum and maximum operands, exact arithmetic, sufficient objects for every move, conservation before and after a trade, displayed units, and all accepted equivalent answers. Within a bounded difficulty band, numbers eventually recur. Vary unknown position, direction, representation and setting deliberately. A stream of random pairs alone does not provide independent transfer practice.
+
+**Respond to errors.** If both addends increase, replay the transfer and ask where the extra object came from. If halving 54 produces 22, rebuild 54 and ask which ten has no partner. If a pupil counts a perimeter in squares, ask them to trace one unit with a finger. Show a worked step after a second error, then give a fresh problem at the same level and record whether help was needed.
+
+**Review.** Distinguish a first attempt from a successful retry. A suggested queue is next day, day three and day seven, followed by a new representation or context. Facts, procedure, language and transfer can progress at different rates. The standalone prototype records attempts and hints locally and implements three problem families. Scheduling, cloud sync, a broader curriculum and automatic diagnosis are further development work.
