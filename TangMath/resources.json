@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "grades": [
+    {
+      "id": "Pre-K",
+      "title": "Pre-K",
+      "resources": [
+        {
+          "name": "Tang-Math-Pre-K-Lesson-Notes.pdf",
+          "type": "guide",
+          "size": 55861
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 5820024
+        },
+        {
+          "name": "02-Number-Sense-to-5.pdf",
+          "type": "unit",
+          "size": 7186069
+        },
+        {
+          "name": "03-Add-Subtract-to-5.pdf",
+          "type": "unit",
+          "size": 5065603
+        },
+        {
+          "name": "04-Word-Problems-to-5.pdf",
+          "type": "unit",
+          "size": 3522436
+        },
+        {
+          "name": "05-Number-Sense-to-20.pdf",
+          "type": "unit",
+          "size": 9302733
+        },
+        {
+          "name": "06-Geometry.pdf",
+          "type": "unit",
+          "size": 3494241
+        },
+        {
+          "name": "Tang-Math-Grade-Pre-K.zip",
+          "type": "archive",
+          "size": 23933110
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "title": "Kindergarten",
+      "resources": [
+        {
+          "name": "Tang-Math-K-Teacher-Guide.pdf",
+          "type": "guide",
+          "size": 197457
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 4899987
+        },
+        {
+          "name": "02-Numbers-to-5.pdf",
+          "type": "unit",
+          "size": 6501157
+        },
+        {
+          "name": "03-Add-to-5.pdf",
+          "type": "unit",
+          "size": 4781723
+        },
+        {
+          "name": "04-Subtract-to-5.pdf",
+          "type": "unit",
+          "size": 3629378
+        },
+        {
+          "name": "05-Word-Problems-to-5.pdf",
+          "type": "unit",
+          "size": 3830698
+        },
+        {
+          "name": "06-Numbers-to-10.pdf",
+          "type": "unit",
+          "size": 7221097
+        },
+        {
+          "name": "07-Add-to-10.pdf",
+          "type": "unit",
+          "size": 6351530
+        },
+        {
+          "name": "08-Subtract-to-10.pdf",
+          "type": "unit",
+          "size": 4618770
+        },
+        {
+          "name": "09-Numbers-to-20.pdf",
+          "type": "unit",
+          "size": 6895531
+        },
+        {
+          "name": "10-Numbers-to-100.pdf",
+          "type": "unit",
+          "size": 8663045
+        },
+        {
+          "name": "11-Geometry.pdf",
+          "type": "unit",
+          "size": 3997415
+        },
+        {
+          "name": "12-Fraction-Enrichment.pdf",
+          "type": "unit",
+          "size": 1809234
+        },
+        {
+          "name": "Tang-Math-Grade-K.zip",
+          "type": "archive",
+          "size": 48668614
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Grade 1",
+      "resources": [
+        {
+          "name": "Tang-Math-1-Teacher-Guide.pdf",
+          "type": "guide",
+          "size": 253069
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 5862384
+        },
+        {
+          "name": "02-Operations-to-10.pdf",
+          "type": "unit",
+          "size": 5476869
+        },
+        {
+          "name": "03-Teen-Numbers.pdf",
+          "type": "unit",
+          "size": 4713519
+        },
+        {
+          "name": "04-Add-to-20.pdf",
+          "type": "unit",
+          "size": 6696427
+        },
+        {
+          "name": "05-Subtract-to-20.pdf",
+          "type": "unit",
+          "size": 3515474
+        },
+        {
+          "name": "06-Word-Problems-to-20.pdf",
+          "type": "unit",
+          "size": 4877571
+        },
+        {
+          "name": "07-Fraction-Foundations.pdf",
+          "type": "unit",
+          "size": 3010028
+        },
+        {
+          "name": "08-Numbers-to-50.pdf",
+          "type": "unit",
+          "size": 4541739
+        },
+        {
+          "name": "09-Numbers-to-120.pdf",
+          "type": "unit",
+          "size": 9053198
+        },
+        {
+          "name": "10-Operations-to-100.pdf",
+          "type": "unit",
+          "size": 5817300
+        },
+        {
+          "name": "11-Measurement.pdf",
+          "type": "unit",
+          "size": 6279458
+        },
+        {
+          "name": "12-Geometry.pdf",
+          "type": "unit",
+          "size": 996406
+        },
+        {
+          "name": "Tang-Math-Grade-1.zip",
+          "type": "archive",
+          "size": 49948435
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Grade 2",
+      "resources": [
+        {
+          "name": "Tang-Math-2-Teacher-Guide.pdf",
+          "type": "guide",
+          "size": 209927
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 6708644
+        },
+        {
+          "name": "02-Grouping-to-100.pdf",
+          "type": "unit",
+          "size": 3466626
+        },
+        {
+          "name": "03-Operations-to-100.pdf",
+          "type": "unit",
+          "size": 4628831
+        },
+        {
+          "name": "04-Word-Problems-to-100.pdf",
+          "type": "unit",
+          "size": 7519682
+        },
+        {
+          "name": "05-Fraction-Foundations.pdf",
+          "type": "unit",
+          "size": 3414408
+        },
+        {
+          "name": "06-2-Step-Word-Problems.pdf",
+          "type": "unit",
+          "size": 2486818
+        },
+        {
+          "name": "07-Place-Value-to-1-000.pdf",
+          "type": "unit",
+          "size": 6543882
+        },
+        {
+          "name": "08-Add-to-1-000.pdf",
+          "type": "unit",
+          "size": 5783348
+        },
+        {
+          "name": "09-Subtract-to-1-000.pdf",
+          "type": "unit",
+          "size": 6648222
+        },
+        {
+          "name": "10-Measurement.pdf",
+          "type": "unit",
+          "size": 9043797
+        },
+        {
+          "name": "11-Data.pdf",
+          "type": "unit",
+          "size": 2951295
+        },
+        {
+          "name": "12-Geometry.pdf",
+          "type": "unit",
+          "size": 811736
+        },
+        {
+          "name": "Tang-Math-Grade-2.zip",
+          "type": "archive",
+          "size": 49833392
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Grade 3",
+      "resources": [
+        {
+          "name": "Tang-Math-3-Teacher-Guide.pdf",
+          "type": "guide",
+          "size": 219293
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 7412377
+        },
+        {
+          "name": "02-Numbers-to-1-000.pdf",
+          "type": "unit",
+          "size": 3443498
+        },
+        {
+          "name": "03-Multiply-0-5-Groups.pdf",
+          "type": "unit",
+          "size": 3368201
+        },
+        {
+          "name": "04-Multiply-6-10-Groups.pdf",
+          "type": "unit",
+          "size": 5439630
+        },
+        {
+          "name": "05-Divide-by-Sharing.pdf",
+          "type": "unit",
+          "size": 4552897
+        },
+        {
+          "name": "06-Divide-by-Grouping.pdf",
+          "type": "unit",
+          "size": 3245877
+        },
+        {
+          "name": "07-Fraction-Foundations.pdf",
+          "type": "unit",
+          "size": 5319143
+        },
+        {
+          "name": "08-Area-Models.pdf",
+          "type": "unit",
+          "size": 5341842
+        },
+        {
+          "name": "09-Multiply-Divide-within-100.pdf",
+          "type": "unit",
+          "size": 4271349
+        },
+        {
+          "name": "10-Length-Graphing-Line-Plots.pdf",
+          "type": "unit",
+          "size": 3172005
+        },
+        {
+          "name": "11-Time-Weight-Liquid-Volume.pdf",
+          "type": "unit",
+          "size": 3253083
+        },
+        {
+          "name": "12-Geometry.pdf",
+          "type": "unit",
+          "size": 773108
+        },
+        {
+          "name": "Tang-Math-Grade-3.zip",
+          "type": "archive",
+          "size": 40545022
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Grade 4",
+      "resources": [
+        {
+          "name": "Tang-Math-4-Teacher-Guide.pdf",
+          "type": "guide",
+          "size": 225780
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 5933832
+        },
+        {
+          "name": "02-Multiplicative-Comparison.pdf",
+          "type": "unit",
+          "size": 2520516
+        },
+        {
+          "name": "03-Place-Value-to-10-000.pdf",
+          "type": "unit",
+          "size": 3562431
+        },
+        {
+          "name": "04-Multiply-to-10-000.pdf",
+          "type": "unit",
+          "size": 3469968
+        },
+        {
+          "name": "05-Divide-to-10-000.pdf",
+          "type": "unit",
+          "size": 5349337
+        },
+        {
+          "name": "06-Multiples-Remainders.pdf",
+          "type": "unit",
+          "size": 4463498
+        },
+        {
+          "name": "07-Numbers-to-1-000-000.pdf",
+          "type": "unit",
+          "size": 3564972
+        },
+        {
+          "name": "08-Fraction-Foundations.pdf",
+          "type": "unit",
+          "size": 5231125
+        },
+        {
+          "name": "09-Fraction-Operations.pdf",
+          "type": "unit",
+          "size": 4118453
+        },
+        {
+          "name": "10-Decimals.pdf",
+          "type": "unit",
+          "size": 4862021
+        },
+        {
+          "name": "11-Measurement.pdf",
+          "type": "unit",
+          "size": 1787150
+        },
+        {
+          "name": "12-Geometry.pdf",
+          "type": "unit",
+          "size": 3499423
+        },
+        {
+          "name": "Tang-Math-Grade-4.zip",
+          "type": "archive",
+          "size": 39136376
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Grade 5",
+      "resources": [
+        {
+          "name": "Tang-Math-5-Teacher-Guide.pdf",
+          "type": "guide",
+          "size": 231737
+        },
+        {
+          "name": "01-Tune-Up.pdf",
+          "type": "unit",
+          "size": 5217459
+        },
+        {
+          "name": "02-Multiply-Whole-Numbers.pdf",
+          "type": "unit",
+          "size": 4144383
+        },
+        {
+          "name": "03-Divide-Whole-Numbers.pdf",
+          "type": "unit",
+          "size": 4338160
+        },
+        {
+          "name": "04-Add-Subtract-Fractions.pdf",
+          "type": "unit",
+          "size": 6014425
+        },
+        {
+          "name": "05-Multiply-Fractions.pdf",
+          "type": "unit",
+          "size": 5986684
+        },
+        {
+          "name": "06-Divide-Fractions.pdf",
+          "type": "unit",
+          "size": 3614912
+        },
+        {
+          "name": "07-Problem-Solving.pdf",
+          "type": "unit",
+          "size": 5343921
+        },
+        {
+          "name": "08-Decimal-Numbers.pdf",
+          "type": "unit",
+          "size": 3170526
+        },
+        {
+          "name": "09-Add-Subtract-Multiply-Decimals.pdf",
+          "type": "unit",
+          "size": 3503234
+        },
+        {
+          "name": "10-Divide-Compare-Decimals.pdf",
+          "type": "unit",
+          "size": 2780286
+        },
+        {
+          "name": "11-Convert-Units-of-Measure.pdf",
+          "type": "unit",
+          "size": 4635647
+        },
+        {
+          "name": "12-Geometry.pdf",
+          "type": "unit",
+          "size": 4114040
+        },
+        {
+          "name": "Tang-Math-Grade-5.zip",
+          "type": "archive",
+          "size": 39683606
+        }
+      ]
+    }
+  ],
+  "originals": [
+    {
+      "name": "Tang-Math-Index.html",
+      "size": 667309
+    },
+    {
+      "name": "Teaching-and-Generation.md",
+      "size": 9941
+    },
+    {
+      "name": "Number-Workshop.html",
+      "size": 7180
+    }
+  ]
+}
