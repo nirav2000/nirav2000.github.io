@@ -74,5 +74,36 @@ window.OFSModel=(function createModel(){
   const later=p.records.filter(r=>r.year!==null&&r.year>year);
   return {p,records,evidence,matched,score:selected.length?matched.length/selected.length:0,later,follow:later.filter(r=>r.hits.independent||r.hits.progress),dest:later.filter(r=>r.hits.dest)};
  }
- return {themes,norm,labelInfo,dateValue,parse,filterRecords,match};
+ function history(p){return Array.from({length:9},(_,year)=>p.records.filter(r=>r.year===year).length);}
+ const scoreTypes=["CAT4 overall","CAT4 verbal","CAT4 quantitative","CAT4 non-verbal","CAT4 spatial","PTM","PTE"];
+ function csvRows(text){
+  const rows=[];let row=[],field="",quoted=false,closed=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"'){quoted=false;closed=true;}else field+=c;continue;}
+   if(c===','||c==='\n'||c==='\r'){row.push(field);field="";closed=false;if(c!==','){if(c==='\r'&&text[i+1]==='\n')i++;if(row.some(x=>x.trim()))rows.push(row);row=[];}continue;}
+   if(c==='"'&&!field&&!closed){quoted=true;continue;}if(closed)throw Error("Unexpected text after CSV quote");field+=c;
+  }
+  if(quoted)throw Error("Unclosed CSV quote");row.push(field);if(row.some(x=>x.trim()))rows.push(row);
+  const keys=(rows.shift()||[]).map(s=>s.trim());if(keys.length!==5||new Set(keys).size!==5||!["pupil","schoolYear","academicYear","test","score"].every(k=>keys.includes(k)))throw Error("CSV headers must be pupil,schoolYear,academicYear,test,score.");
+  return rows.map(r=>{if(r.length!==keys.length)throw Error("CSV row has wrong number of fields.");return Object.fromEntries(keys.map((k,i)=>[k,r[i]]));});
+ }
+ function importScores(text,pupils){
+  const s=text.replace(/^\uFEFF/,"").trim(),input=s.startsWith("[")?JSON.parse(s):csvRows(s);
+  if(!Array.isArray(input)||input.length>20000)throw Error("Expected a CSV or JSON score array (maximum 20,000 rows).");
+  const lookup=new Map();for(const p of pupils){for(const k of [p.id,p.name]){const a=norm(k).toLowerCase();if(!lookup.has(a))lookup.set(a,[]);const v=lookup.get(a);if(!v.includes(p.id))v.push(p.id);}}
+  const result=[],seen=new Map();let duplicates=0,unmatched=0;
+  for(const [i,r] of input.entries()){
+   const n=i+1;if(!r||typeof r!=="object"||Array.isArray(r))throw Error("Invalid score record "+n);
+   const id=lookup.get(norm(r.pupil).toLowerCase()),year=Number(r.schoolYear),test=norm(r.test),raw=norm(r.score),score=Number(raw),a=norm(r.academicYear).match(/^(20\d{2})[-–/](\d{2}|20\d{2})$/);
+   if(!norm(r.schoolYear)||!Number.isInteger(year)||year<0||year>8||!scoreTypes.includes(test)||!/^\d{1,3}(?:\.\d+)?$/.test(raw)||!Number.isFinite(score)||score<40||score>160||!a||Number(a[2].slice(-2))!==(Number(a[1])+1)%100)throw Error("Invalid year, test, academic year or standardised score in record "+n+".");
+   if(!id||id.length!==1){unmatched++;continue;}
+   const academic=a[1]+"–"+a[2].slice(-2),key=[id[0],year,test].join("|");
+   if(seen.has(key)){const prev=seen.get(key);if(prev.score!==score||prev.academic!==academic)throw Error("Conflicting scores for the same pupil, school year and test in record "+n+". Provide one agreed score per pupil/test/year.");duplicates++;continue;}
+   const row={id:id[0],year,academic,test,score};seen.set(key,row);result.push(row);
+  }
+  return {rows:result,unmatched,duplicates,input:input.length};
+ }
+ function stats(rows){const a=rows.map(r=>r.score).sort((a,b)=>a-b),n=a.length;return {n,mean:n?a.reduce((s,v)=>s+v,0)/n:null,median:n?(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/2:null};}
+ const scoreBands=[{label:"140+",lo:140,hi:Infinity},...Array.from({length:7},(_,i)=>{const lo=130-i*10;return {label:lo+"–"+(lo+9),lo,hi:lo+10};}),{label:"<70",lo:-Infinity,hi:70}];
+ function distribution(left,right){const a=stats(left),b=stats(right);return {left:a,right:b,bands:scoreBands.map(x=>{const l=left.filter(r=>r.score>=x.lo&&r.score<x.hi).length,r=right.filter(r=>r.score>=x.lo&&r.score<x.hi).length;return {...x,l,r,lp:a.n?100*l/a.n:0,rp:b.n?100*r/b.n:0};})};}
+ return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution};
 })();
