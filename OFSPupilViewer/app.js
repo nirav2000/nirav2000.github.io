@@ -4,7 +4,7 @@
  const API="https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor";
  const CLOUD="https://ofs-private-archive.nirav2000-github.workers.dev/snapshot",SIZE=3047102,HASH="d4828bf4c7960c1655b89553c742ff298e763315ebf721dfa426187cf48881a5";
  let original=null,originalVerified=false,cloudBusy=false,cloudSaved=false,requestController=null;
- const ASSESS_URL="https://ofs-private-archive.nirav2000-github.workers.dev/assessments",ASSESS_FILES=[{size:914775,hash:"3fb8d63606c632d736bb504cb5f5268b7ecb7eb79669cb95fabd2cff95a87184"},{size:707667,hash:"4fe44e87d1d4bfdc61249dde21075748c526e9f263b82d9781ab4cffd471824f"},{size:705057,hash:"0a478645c4e074d6512a66a9978ccca50c2d8b531f09bd62db5e7b2c8c9762fd"},{size:703311,hash:"f4487a0f42c93f2ea28fc58c8afd835cdb077f46866426cc767c6f95b79d028f"},{size:702411,hash:"3e264fdfa085d5cd92696055fc9bc28ac7d0119211840a7a5e35cf5e172079c7"}];
+ const ASSESS_URL="https://ofs-private-archive.nirav2000-github.workers.dev/assessments",ASSESS_FILES=[{size:915235,hash:"7481edaacd4bae69314a300b1a5450e4fd4604cd765b04ee3d06b42b14aa92f2"},{size:914775,hash:"3fb8d63606c632d736bb504cb5f5268b7ecb7eb79669cb95fabd2cff95a87184"},{size:707667,hash:"4fe44e87d1d4bfdc61249dde21075748c526e9f263b82d9781ab4cffd471824f"},{size:705057,hash:"0a478645c4e074d6512a66a9978ccca50c2d8b531f09bd62db5e7b2c8c9762fd"},{size:703311,hash:"f4487a0f42c93f2ea28fc58c8afd835cdb077f46866426cc767c6f95b79d028f"},{size:702411,hash:"3e264fdfa085d5cd92696055fc9bc28ac7d0119211840a7a5e35cf5e172079c7"}];
  const refFields=[["cat","CAT4 overall"],["quantRef","CAT4 quantitative"],["vrRef","CAT4 verbal"],["nvrRef","CAT4 non-verbal"],["spatialRef","CAT4 spatial"],["ptm","PTM"],["pte","PTE"]];
  let reference=null,assessmentHash=null,currentCohort=null,referenceTerms=[],referenceNotes=[];
  let assessments=null,assessmentBytes=null,assessmentSaved=false,assessmentBusy=false,assessmentEpoch=0,assessmentController=null,assessmentSort={key:"name",dir:1};
@@ -131,7 +131,7 @@
   {id:"dest",label:"School references",value:x=>x.dest.length},
   {id:"id",label:"Pupil ID",value:x=>x.p.id}
  ];
- const defaults=["name","year","academic","distance","cat","quant","ptmScore","pteScore","match","reports","later","history"];
+ const defaults=["name","year","academic","distance","cat","vr","quant","nvr","spatial","ptmScore","pteScore","match","reports","later","history"];
  let layout=columns.map(c=>({id:c.id,visible:defaults.includes(c.id)})),sort=null,scoreRows=[];
  try{const saved=JSON.parse(localStorage.getItem("ofs.viewer.columns.v1")||"null");if(Array.isArray(saved)&&saved.length===columns.length&&new Set(saved.map(x=>x?.id)).size===columns.length&&saved.every(x=>columns.some(c=>c.id===x.id)&&typeof x.visible==="boolean"))layout=saved.map(x=>({id:x.id,visible:x.id==="name"||x.visible}));}catch{}
  function pupilScore(x,test){if(x.profile)return x.profile.scores[test]??null;const years=[...new Set(x.records.map(r=>r.year).filter(y=>y!==null))];if(years.length!==1)return null;const a=scoreRows.filter(r=>r.id===x.p.id&&r.year===years[0]&&r.test===test&&($("academic").value==="all"||r.academic===$("academic").value));return a.length===1?a[0].score:null;}
@@ -147,7 +147,7 @@
  function applyReference(raw){
   reference=null;
   if(raw&&raw.schemaVersion===1&&raw.scores&&typeof raw.scores==="object"){
-   reference={currentSchoolYear:Number.isInteger(raw.currentSchoolYear)?raw.currentSchoolYear:null,currentAcademicYear:String(raw.currentAcademicYear||""),assessmentSchoolYear:Number.isInteger(raw.assessmentSchoolYear)?raw.assessmentSchoolYear:null,note:String(raw.note||""),scores:{}};
+   reference={currentSchoolYear:Number.isInteger(raw.currentSchoolYear)?raw.currentSchoolYear:null,currentAcademicYear:String(raw.currentAcademicYear||""),assessmentSchoolYear:Number.isInteger(raw.assessmentSchoolYear)?raw.assessmentSchoolYear:null,assessmentTerm:String(raw.assessmentTerm||""),assessmentAcademicYear:String(raw.assessmentAcademicYear||""),note:String(raw.note||""),scores:{}};
    for(const [id,t] of refFields){const v=raw.scores[t];if(v&&Number.isFinite(v.value)&&v.value>=40&&v.value<=160){reference.scores[t]={value:v.value,status:["approximate","documented","reported"].includes(v.status)?v.status:"unverified",source:String(v.source||"")};$(id).value=String(v.value);}else $(id).value="";}
    $("compareMethod").value="scores";sort=null;
   }
@@ -162,7 +162,7 @@
  function refValues(){return Object.fromEntries(refFields.map(([,t])=>[t,referenceValue(t,$("includeApprox").checked)?.value]).filter(([,v])=>Number.isFinite(v)));}
  function refText(t){const r=referenceValue(t);return r?(r.status==="approximate"?"~":"")+r.value:"—";}
  function updateReferenceNotice(){const labels=refFields.map(([,t])=>{const v=referenceValue(t);return v?t+" "+refText(t)+" ("+v.status+")":null;}).filter(Boolean);
-  const when=reference?("Current "+(reference.currentSchoolYear===null?"school year unknown":yearLabel(reference.currentSchoolYear))+" "+reference.currentAcademicYear+". "+(reference.assessmentSchoolYear===null?"Actual assessment school year unconfirmed; age-aligned comparison is exploratory.":"Assessment "+yearLabel(reference.assessmentSchoolYear)+". ")+reference.note):"Reference results entered here are not verified by this archive.";
+  const when=reference?("Current "+(reference.currentSchoolYear===null?"school year unknown":yearLabel(reference.currentSchoolYear))+" "+reference.currentAcademicYear+". "+(reference.assessmentSchoolYear===null?"Actual assessment school year unconfirmed; age-aligned comparison is exploratory.": "CAT4 assessment "+yearLabel(reference.assessmentSchoolYear)+(reference.assessmentTerm?" · "+reference.assessmentTerm:"")+(reference.assessmentAcademicYear?" "+reference.assessmentAcademicYear:"")+". ")+reference.note):"Reference results entered here are not verified by this archive.";
   $("referenceInfo").textContent=labels.length?labels.join(" · ")+" — "+when:"Load the private reference-inclusive assessment archive or enter Sai’s scores here.";
  }
  function profilesInFilter(){const f=filter();return M.scoreProfiles(scoreRows).filter(r=>(f.year==="all"||f.year==="unknown"&&r.year===null||String(r.year)===f.year)&&(f.academic==="all"||r.academic===f.academic));}
@@ -337,7 +337,7 @@
   const person=profilePerson($("pairPupil").value),year=$("pairYear").value,term=$("pairTerm").value,subject=$("pairSubject").value,yearOK=y=>year==="all"||Number(year)===y,termOK=t=>term==="all"||t===term;
   const terms=referenceTerms.filter(t=>yearOK(t.schoolYear)&&termOK(t.term)),label=person?pupilLabel(person):"Historical pupil",records=person?person.records.filter(r=>yearOK(r.year)&&termOK(r.term)):[];
   $("pairStatus").textContent=terms.length+" original reference term reports · "+records.length+" nonblank historical report entries. "+(!referenceTerms.length?"Load the latest private assessment bundle for the original reference reports. ":"")+(!person?"Choose a pupil to compare.":"");
-  const score=pairPanel("pairScores","Standardised academic assessments","Reference test year is unconfirmed unless explicitly recorded. Historical rows are not automatically aligned to the reference's current year.");
+  const score=pairPanel("pairScores","Standardised academic assessments","CAT4 reference year is shown when documented. PTM/PTE may have a different or unconfirmed test period. Historical rows are not automatically aligned to the current year.");
   const profiles=person?M.scoreProfiles(scoreRows.filter(r=>r.id===person.id)).filter(r=>yearOK(r.year)).sort((a,b)=>M.profileCalendar(a)-M.profileCalendar(b)):[];
   const rows=M.scoreTypes.map(t=>[t,refText(t),...profiles.map(r=>r.scores[t]??"—")]);
   rows.push(["Arithmetic mean · four CAT batteries","—",...profiles.map(r=>{const a=M.catAudit(r.scores);return a?a.mean.toFixed(2)+(a.flag?" ⚠":""):"—";})]);
