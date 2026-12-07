@@ -1,0 +1,77 @@
+(function mount(){
+ "use strict";
+ const M=window.OFSModel, $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+ const API="https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor";
+ let auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:"app-monitor.admin-session.v2"}),data=null,active=false,view="compare",limit=15,selected=new Set(["number","recall","explain","support"]),question="supportIndependent",epoch=0;
+ const themeLabel=id=>M.themes.find(x=>x.id===id)?.label||id;
+ const yearLabel=y=>y===null?"Unclear year":y===0?"Reception":"Year "+y;
+ const pupilLabel=p=>$("names").checked?p.name+" · "+p.id:p.id;
+ const fmt=n=>Number(n).toLocaleString("en-GB");
+ const filter=()=>({year:$("year").value,term:$("term").value,academic:$("academic").value,query:$("query").value});
+ function erase(){epoch++;data=null;$("import").value="";$("dataArea").hidden=true;$("names").checked=false;for(const id of ["metrics","matches","reports","questionResults","frequencies","compareSummary","questionText","shown"])$(id).replaceChildren();for(const id of ["query","pupilQuery","cat","ptm","pte"])$(id).value="";$("academic").replaceChildren(new Option("All cohorts","all"));$("status").textContent="Choose your original OFS export.";}
+ function lock(msg){active=false;erase();$("workspace").hidden=true;$("gate").hidden=false;$("authState").textContent="Locked";$("authMessage").textContent=msg||"";}
+ function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Passkey verified";}
+ async function verified(){if(!auth)return false;try{const s=await auth.validateSession();return s?.method==="passkey";}catch{return false;}}
+ async function recheck(){if(active&&!(await verified()))lock("Session expired or could not be verified. Reopen the export after signing in.");}
+ $("login").onclick=async()=>{if(!auth)return lock("Shared passkey library unavailable.");$("login").disabled=true;try{await auth.passkeyLogin();if(!(await verified()))throw Error("A server-verified passkey session is required.");unlock();}catch(e){lock("Sign-in failed. "+String(e.message||e));}finally{$("login").disabled=false;}};
+ $("logout").onclick=async()=>{lock("Signed out.");try{await auth?.logout();}catch{auth?.clearCached();}};
+ $("clear").onclick=erase;
+ $("import").onchange=async()=>{const f=$("import").files[0];if(!f)return;erase();const token=epoch;try{if(!active||!(await verified()))return lock("Sign in again before opening records.");if(f.size>25*1024*1024)throw Error("File exceeds 25 MB.");const text=await f.text();if(epoch!==token||!active)return;const parsed=M.parse(JSON.parse(text));if(epoch!==token||!active)return;data=parsed;const years=[...new Set(data.pupils.flatMap(p=>p.records.map(r=>r.academic)).filter(Boolean))].sort();for(const y of years)$("academic").append(new Option(y,y));$("status").textContent="Loaded in memory only · "+fmt(f.size/1024/1024).replace(/,/g,"")+" MB rounded · original file unchanged.";$("dataArea").hidden=false;limit=15;render();}catch(e){if(epoch===token&&active){erase();$("status").textContent="Could not open export: "+e.message;}}};
+ function metric(label,value){const n=el("div",undefined,"metric");n.append(el("strong",fmt(value)),el("span",label));return n;}
+ function evidence(r,lines){const node=el("div",undefined,"evidence");node.append(el("small",yearLabel(r.year)+(r.inferred?" (inferred)":"")+" · "+r.term+" · "+(r.academic||"cohort unknown")+" · "+r.report+" · "+r.dateText));for(const line of lines)node.append(el("div",line));return node;}
+ function details(title,rs,theme){const d=el("details");d.append(el("summary",title+" ("+rs.length+")"));for(const r of rs)d.append(evidence(r,theme?(r.hits[theme]||[]):[r.comment]));return d;}
+ function addMatch(x,withRanking=true){const a=el("article",undefined,"result"),h=el("div",undefined,"resultHead");h.append(el("strong",pupilLabel(x.p)),el("span",withRanking?x.matched.length+" / "+selected.size+" themes · "+x.records.length+" reports":x.records.length+" reports","muted"));a.append(h);if(withRanking){for(const id of x.matched){const t=el("span",themeLabel(id),"tag");a.append(t);}for(const id of x.matched)a.append(details(themeLabel(id),x.evidence[id],id));}a.append(details("Filtered reports",x.records));if(x.later.length){a.append(details("Later progress / independence mentions",x.follow));a.append(details("Later school / admissions references",x.dest));a.append(details("All later reports",x.later));}else a.append(el("p","No later year evidence in this export.","muted"));return a;}
+ function buildChoices(){const container=$("themeChoices");for(const t of M.themes){const b=el("button",t.label);b.type="button";b.title=t.desc;b.setAttribute("aria-pressed",String(selected.has(t.id)));b.onclick=()=>{selected.has(t.id)?selected.delete(t.id):selected.add(t.id);b.setAttribute("aria-pressed",String(selected.has(t.id)));limit=15;render();};container.append(b);$("exploreTheme").append(new Option(t.label,t.id));}}
+ const qs=[
+  {id:"supportIndependent",title:"Guidance → later independence",description:"Earlier support mentions followed by a later higher-year report mentioning independent work. This is a descriptive sequence, not proof of an intervention effect.",first:["support"],later:["independent"]},
+  {id:"mathsProgress",title:"Maths foundations → later progress",description:"Maths-foundation mentions followed by later reports explicitly describing progress, in any subject. Read the reports to determine whether progress concerned maths.",first:["number"],later:["progress"]},
+  {id:"explain",title:"Who had explanation targets?",description:"Pupils with comprehension, explanation, evidence or reasoning mentions. Both strengths and targets may match.",first:["explain"],later:[]},
+  {id:"recall",title:"Recall and revision",description:"Pupils whose filtered comments mention recall, consolidation, reinforcement or revision.",first:["recall"],later:[]},
+  {id:"music",title:"Music and activities",description:"Pupils with music, performance or sport references in the selected evidence.",first:["music","sport"],later:[]},
+  {id:"dest",title:"Later school references",description:"Pupils with selected-year evidence and later school or admissions references. Mentions are not verified destinations.",first:[],later:["dest"]}
+ ];
+ function render(){
+  if(!active||!data)return;
+  const f=filter(), y=f.year==="all"||f.year==="unknown"?null:Number(f.year);
+  const rows=data.pupils.map(p=>({p,records:M.filterRecords(p,f)})).filter(x=>x.records.length);
+  $("metrics").replaceChildren(metric("Pupils in export",data.pupils.length),metric("Report entries",data.total),metric("Nonblank comments",data.nonblank),metric("Pupils in filter",rows.length),metric("Filtered reports",rows.reduce((n,x)=>n+x.records.length,0)));
+  const mk=x=>M.match(x.p,x.records,[...selected],y??Math.max(...x.records.map(r=>r.year??8)));
+  let count=0;
+  if(view==="compare"){
+   const ranked=rows.map(mk).filter(x=>x.matched.length).sort((a,b)=>b.matched.length-a.matched.length||b.records.length-a.records.length||a.p.id.localeCompare(b.p.id));
+   $("compareSummary").textContent=selected.size?fmt(ranked.length)+" pupils have at least one selected theme. "+(y===null?"Select a school year for age-aligned matching.":"Comparison is limited to "+yearLabel(y)+".")+" Ties favour greater report coverage, not greater ability.":"Choose at least one theme.";
+   $("matches").replaceChildren(...ranked.slice(0,limit).map(x=>addMatch(x)));count=ranked.length;
+   if(!count)$("matches").append(el("p","No matching evidence in this filter."));
+  }else if(view==="explore"){
+   const t=$("exploreTheme").value,q=$("pupilQuery").value.trim().toLowerCase();
+   const filtered=rows.filter(x=>!q||x.p.id.toLowerCase().includes(q)||x.p.name.toLowerCase().includes(q)).map(x=>({...x,records:x.records.filter(r=>!t||r.hits[t])})).filter(x=>x.records.length);
+   $("reports").replaceChildren(...filtered.slice(0,limit).map(x=>addMatch(mk(x),false)));count=filtered.length;if(!count)$("reports").append(el("p","No report evidence matches."));
+  }else{
+   const q=qs.find(x=>x.id===question),found=[];
+   for(const x of rows){
+    const matched=x.records.filter(r=>!q.first.length||q.first.some(id=>r.hits[id]));
+    if(!matched.length)continue;
+    const cutoff=y??Math.max(...matched.map(r=>r.year??8));
+    const later=x.p.records.filter(r=>r.year!==null&&r.year>cutoff&&q.later.some(id=>r.hits[id]));
+    if(q.later.length&&!later.length)continue;
+    found.push({p:x.p,records:matched,later});
+   }
+   $("questionText").textContent=q.description+" "+fmt(found.length)+" of "+fmt(rows.length)+" filtered pupils have matching evidence.";
+   $("questionResults").replaceChildren(...found.slice(0,limit).map(x=>{const a=el("article",undefined,"result");a.append(el("strong",pupilLabel(x.p)));a.append(details("Earlier / selected evidence",x.records));if(q.later.length)a.append(details("Later evidence",x.later));return a;}));count=found.length;
+   const freqs=M.themes.map(t=>({t,n:rows.filter(x=>x.records.some(r=>r.hits[t.id])).length})).sort((a,b)=>b.n-a.n);
+   $("frequencies").replaceChildren(...freqs.map(({t,n})=>{const box=el("div",undefined,"frequency"),bar=el("div",undefined,"bar"),meter=document.createElement("progress");meter.max=Math.max(1,rows.length);meter.value=n;meter.setAttribute("aria-label",t.label);bar.replaceWith();box.append(el("span",t.label),meter,el("span",n+" / "+rows.length));return box;}));
+  }
+  $("more").hidden=count<=limit;$("shown").textContent="Showing "+Math.min(count,limit)+" of "+count+" pupils";
+ }
+ buildChoices();
+ for(const q of qs){const b=el("button",q.title);b.setAttribute("aria-pressed",String(q.id===question));b.onclick=()=>{question=q.id;for(const x of $("presets").children)x.setAttribute("aria-pressed",String(x===b));limit=15;render();};$("presets").append(b);}
+ for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>{view=b.dataset.view;for(const x of document.querySelectorAll("[data-view]"))x.setAttribute("aria-selected",String(x===b));for(const x of document.querySelectorAll(".view"))x.hidden=x.id!==view;limit=15;render();};
+ for(const id of ["year","term","academic","query","pupilQuery","exploreTheme","names"])$(id).addEventListener(["query","pupilQuery"].includes(id)?"input":"change",()=>{limit=15;render();});
+ $("reset").onclick=()=>{$("year").value="5";$("term").value="all";$("academic").value="all";$("query").value="";$("pupilQuery").value="";$("exploreTheme").value="";limit=15;render();};
+ $("more").onclick=()=>{limit+=15;render();};
+ window.addEventListener("storage",e=>{if(e.key==="app-monitor.admin-session.v2")lock("Shared sign-in changed. Sign in again.");});
+ window.addEventListener("pagehide",()=>lock("Session hidden; reopen the archive after signing in."));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)void recheck();});
+ setInterval(recheck,45000);
+ (async()=>{if(auth?.restoreSession()&&await verified())unlock();else lock("Use your existing App Monitor passkey.");})();
+})();
