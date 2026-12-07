@@ -1,6 +1,7 @@
 {
-  "version": "1.7.2",
-  "sourceSha": "795fc384e807f1f5ffc959be025c042316c0ab8f",
+  "version": "1.8.0",
+  "sourceSha": "5a55f2430b2e03365f7ffc708d1d3138a522bb25",
   "licensedMaterialsPublished": false,
-  "resourceStorage": "indexed-v1"
+  "resourceStorage": "indexed-v1",
+  "generatorDelivery": "private-passkey-v1"
 }
