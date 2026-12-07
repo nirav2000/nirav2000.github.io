@@ -16,7 +16,7 @@
  $("login").onclick=async()=>{if(!auth)return lock("Shared passkey library unavailable.");$("login").disabled=true;try{await auth.passkeyLogin();if(!(await verified()))throw Error("A server-verified passkey session is required.");unlock();}catch(e){lock("Sign-in failed. "+String(e.message||e));}finally{$("login").disabled=false;}};
  $("logout").onclick=async()=>{lock("Signed out.");try{await auth?.logout();}catch{auth?.clearCached();}};
  $("clear").onclick=erase;
- $("import").onchange=async()=>{const f=$("import").files[0];if(!f)return;erase();const token=epoch;try{if(!active||!(await verified()))return lock("Sign in again before opening records.");if(f.size>25*1024*1024)throw Error("File exceeds 25 MB.");const text=await f.text();if(epoch!==token||!active)return;const parsed=M.parse(JSON.parse(text));if(epoch!==token||!active)return;data=parsed;const years=[...new Set(data.pupils.flatMap(p=>p.records.map(r=>r.academic)).filter(Boolean))].sort();for(const y of years)$("academic").append(new Option(y,y));$("status").textContent="Loaded in memory only · "+fmt(f.size/1024/1024).replace(/,/g,"")+" MB rounded · original file unchanged.";$("dataArea").hidden=false;limit=15;render();}catch(e){if(epoch===token&&active){erase();$("status").textContent="Could not open export: "+e.message;}}};
+ $("import").onchange=async()=>{const f=$("import").files[0];if(!f)return;erase();const token=epoch;try{if(!active||!(await verified()))return lock("Sign in again before opening records.");if(f.size>25*1024*1024)throw Error("File exceeds 25 MB.");const text=await f.text();if(epoch!==token||!active)return;const parsed=M.parse(JSON.parse(text));if(epoch!==token||!active)return;data=parsed;const years=[...new Set(data.pupils.flatMap(p=>p.records.map(r=>r.academic)).filter(Boolean))].sort();for(const y of years)$("academic").append(new Option(y,y));$("status").textContent="Loaded in memory only · "+(f.size/1024/1024).toFixed(2)+" MiB · original file unchanged.";$("dataArea").hidden=false;limit=15;render();}catch(e){if(epoch===token&&active){erase();$("status").textContent="Could not open export: "+e.message;}}};
  function metric(label,value){const n=el("div",undefined,"metric");n.append(el("strong",fmt(value)),el("span",label));return n;}
  function evidence(r,lines){const node=el("div",undefined,"evidence");node.append(el("small",yearLabel(r.year)+(r.inferred?" (inferred)":"")+" · "+r.term+" · "+(r.academic||"cohort unknown")+" · "+r.report+" · "+r.dateText));for(const line of lines)node.append(el("div",line));return node;}
  function details(title,rs,theme){const d=el("details");d.append(el("summary",title+" ("+rs.length+")"));for(const r of rs)d.append(evidence(r,theme?(r.hits[theme]||[]):[r.comment]));return d;}
@@ -47,23 +47,24 @@
    const filtered=rows.filter(x=>!q||x.p.id.toLowerCase().includes(q)||x.p.name.toLowerCase().includes(q)).map(x=>({...x,records:x.records.filter(r=>!t||r.hits[t])})).filter(x=>x.records.length);
    $("reports").replaceChildren(...filtered.slice(0,limit).map(x=>addMatch(mk(x),false)));count=filtered.length;if(!count)$("reports").append(el("p","No report evidence matches."));
   }else{
-   const q=qs.find(x=>x.id===question),found=[];
+   const custom=question==="custom", first=$("firstTheme").value, after=$("laterTheme").value, laterYear=$("laterYear").value; const q=custom?{first:first?[first]:[],later:after?[after]:[],description:"Custom question: "+(first?themeLabel(first):"any earlier report")+(after?" → "+themeLabel(after):"")+(after&&laterYear!=="all"?" in Year "+laterYear:"")+". Mentions are evidence for review, not an attainment measure."}:qs.find(x=>x.id===question),found=[];let eligible=0,observed=0;
    for(const x of rows){
     const matched=x.records.filter(r=>!q.first.length||q.first.some(id=>r.hits[id]));
     if(!matched.length)continue;
     const cutoff=y??Math.max(...matched.map(r=>r.year??8));
-    const later=x.p.records.filter(r=>r.year!==null&&r.year>cutoff&&q.later.some(id=>r.hits[id]));
+    eligible++;const available=x.p.records.filter(r=>r.year!==null&&r.year>cutoff&&(!custom||laterYear==="all"||String(r.year)===laterYear));if(available.length)observed++;const later=available.filter(r=>q.later.some(id=>r.hits[id]));
     if(q.later.length&&!later.length)continue;
     found.push({p:x.p,records:matched,later});
    }
-   $("questionText").textContent=q.description+" "+fmt(found.length)+" of "+fmt(rows.length)+" filtered pupils have matching evidence.";
+   $("questionText").textContent=q.description+" "+fmt(found.length)+" matches among "+fmt(eligible)+" pupils with qualifying earlier evidence ("+fmt(rows.length)+" in the filter)."+(q.later.length?" "+fmt(observed)+" of those "+fmt(eligible)+" have eligible later reports; "+fmt(eligible-observed)+" lack follow-up evidence. Missing follow-up is not failure.":"");
    $("questionResults").replaceChildren(...found.slice(0,limit).map(x=>{const a=el("article",undefined,"result");a.append(el("strong",pupilLabel(x.p)));a.append(details("Earlier / selected evidence",x.records));if(q.later.length)a.append(details("Later evidence",x.later));return a;}));count=found.length;
    const freqs=M.themes.map(t=>({t,n:rows.filter(x=>x.records.some(r=>r.hits[t.id])).length})).sort((a,b)=>b.n-a.n);
-   $("frequencies").replaceChildren(...freqs.map(({t,n})=>{const box=el("div",undefined,"frequency"),bar=el("div",undefined,"bar"),meter=document.createElement("progress");meter.max=Math.max(1,rows.length);meter.value=n;meter.setAttribute("aria-label",t.label);bar.replaceWith();box.append(el("span",t.label),meter,el("span",n+" / "+rows.length));return box;}));
+   $("frequencies").replaceChildren(...freqs.map(({t,n})=>{const box=el("div",undefined,"frequency"),bar=el("div",undefined,"bar"),meter=document.createElement("progress");meter.max=Math.max(1,rows.length);meter.value=n;meter.setAttribute("aria-label",t.label);box.append(el("span",t.label),meter,el("span",n+" / "+rows.length));return box;}));
   }
   $("more").hidden=count<=limit;$("shown").textContent="Showing "+Math.min(count,limit)+" of "+count+" pupils";
  }
  buildChoices();
+ for(const t of M.themes){$("firstTheme").append(new Option(t.label,t.id));$("laterTheme").append(new Option(t.label,t.id));} $("firstTheme").value="support";$("laterTheme").value="independent";$("askCustom").onclick=()=>{question="custom";for(const x of $("presets").children)x.setAttribute("aria-pressed","false");limit=15;render();};
  for(const q of qs){const b=el("button",q.title);b.setAttribute("aria-pressed",String(q.id===question));b.onclick=()=>{question=q.id;for(const x of $("presets").children)x.setAttribute("aria-pressed",String(x===b));limit=15;render();};$("presets").append(b);}
  for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>{view=b.dataset.view;for(const x of document.querySelectorAll("[data-view]"))x.setAttribute("aria-selected",String(x===b));for(const x of document.querySelectorAll(".view"))x.hidden=x.id!==view;limit=15;render();};
  for(const id of ["year","term","academic","query","pupilQuery","exploreTheme","names"])$(id).addEventListener(["query","pupilQuery"].includes(id)?"input":"change",()=>{limit=15;render();});
