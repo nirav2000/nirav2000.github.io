@@ -14,12 +14,12 @@ function mount({onLoad,onLock,message,signIn,signOut,reload}){
  function assertSession(){if(!ready||Date.now()>=expiry){locked('Passkey session expired. Sign in again.');throw Error('Passkey authentication required');}}
  async function request(path,opts={}){
   assertSession();
-  if(!/^(curriculum|videos|files(?:\/Tang-Math-[A-Za-z0-9-]+\.(?:pdf|zip))?)$/.test(path))throw Error('Invalid private route');
+  if(!/^(curriculum|videos|images(?:\/g[0-5]l\d{3}\.png)?|files(?:\/Tang-Math-[A-Za-z0-9-]+\.(?:pdf|zip))?)$/.test(path))throw Error('Invalid private route');
   const before=version;
   const r=await fetch(API+'/tang/'+path,{...opts,headers:{...auth.authHeaders(),...(opts.headers||{})},credentials:'omit',cache:'no-store',redirect:'error',signal:opts.signal||AbortSignal.timeout(180000)});
   if(before!==version)throw Error('Session changed');
   if(r.status===401||r.status===403){auth.clearCached();locked('Passkey session is no longer authorised. Sign in again.');throw Error('Passkey authentication required');}
-  if(!r.ok){const d=await r.json().catch(()=>null);throw Error(d?.error||('Private service unavailable (HTTP '+r.status+')'));}
+  if(!r.ok){const d=await r.json().catch(()=>null);const err=Error(d?.error||('Private service unavailable (HTTP '+r.status+')'));err.status=r.status;throw err;}
   return r;
  }
  async function load(){
