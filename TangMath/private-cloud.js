@@ -64,7 +64,7 @@ function mount({onLoad,onLock,message,signIn,signOut,reload}){
  window.addEventListener('pagehide',()=>{version++;ready=false;clearTimeout(timer);onLock();});
  window.addEventListener('pageshow',e=>{if(e.persisted)restore();});
  locked('Checking existing passkey session…');restore();
- return {request,isReady:()=>ready&&Date.now()<expiry};
+ return {request,resourceToken:()=>{assertSession();return auth.authHeaders()['X-App-Monitor-Session'];},isReady:()=>ready&&Date.now()<expiry};
 }
 window.TangPrivateCloud={mount};
 })();

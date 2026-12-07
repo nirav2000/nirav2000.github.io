@@ -46,7 +46,8 @@
 <p class="caption">Standards retain the original mixed curriculum codes; they have not been mapped to UK year groups. The reader cannot verify live resource availability.</p></div></main>
 
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
-<script src="private-cloud.js?v=1.6.0"></script>
+<script src="private-cloud.js?v=1.7.0"></script>
+<script src="indexed-resources.js?v=1.7.0"></script>
 <script>
 "use strict";
 function validUrl(value,kind){
@@ -144,7 +145,7 @@ async function loadPreview(image,l,figure,intro){
  const current=()=>epoch===previewEpoch&&figure.isConnected&&cloud?.isReady();
  if(!name)return;
  try{
-  const r=await cloud.request("images/"+name),blob=await r.blob();
+  const blob=await indexedPreview(name);
   if(!current())return;
   if(blob.type!=="image/png")throw Error("Unexpected preview format");
   const url=URL.createObjectURL(blob);previewUrls.add(url);
@@ -153,7 +154,7 @@ async function loadPreview(image,l,figure,intro){
   enlarge.setAttribute("aria-label","Enlarge worked example");enlarge.setAttribute("aria-expanded","false");enlarge.append(img);
   const caption=E("figcaption","Tap to enlarge · Private image","caption");
   img.onerror=()=>{if(current())figure.replaceChildren(E("p","Preview could not be displayed.","caption"),button("Retry",()=>loadPreview(image,l,figure,intro)))};
-  figure.replaceChildren(enlarge,caption);refreshImageStatus();
+  figure.replaceChildren(enlarge,caption);refreshImageStatus();preloadNextPreview(l.code);
  }catch(e){
   if(!current())return;
   figure.replaceChildren(E("div","Worked example unavailable","imagePending"),E("p",e.message,"caption"),button("Retry",()=>loadPreview(image,l,figure,intro)),anchor("Open original image",image.url,"image"));
@@ -192,7 +193,21 @@ $("reset").onclick=()=>{closeLesson();$("search").value="";$("resource").value="
 $("expand").onclick=()=>{for(const d of document.querySelectorAll(".unit")){d.open=true;openUnits.add(d.dataset.unit)}};
 $("collapse").onclick=()=>{closeLesson();for(const d of document.querySelectorAll(".unit"))d.open=false;openUnits.clear()};
 $("export").onclick=()=>{if(!data||!cloud.isReady())return;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=E("a");a.href=url;a.download="tang-curriculum-k-to-5.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+let indexedClient=null, indexedVersions=new Map();
+function getIndexedClient(){return indexedClient||(indexedClient=window.TangIndexedResources.create(()=>cloud.resourceToken(),()=>cloud.isReady()));}
+async function indexedVersion(collection){if(!indexedVersions.has(collection)){const client=await getIndexedClient();const version=await client.latest(collection);indexedVersions.set(collection,version);}return indexedVersions.get(collection);}
+async function indexedPreview(name){
+ const collection="tang-images-"+name[1];
+ try{const client=await getIndexedClient(),version=await indexedVersion(collection);return await client.getFile(collection,version,name);}
+ catch(e){if(e.status===401||e.status===403)throw e;return (await cloud.request("images/"+name)).blob();}
+}
+async function preloadNextPreview(code){
+ if(!cloud?.isReady()||activeLesson!==code)return;
+ const next=[...lessonIndex.keys()];const i=next.indexOf(code);const n=lessonIndex.get(next[i+1]);if(i<0||!n)return;
+ try{const client=await getIndexedClient();const paths=n.l.images.map(imageName).filter(Boolean);if(!paths.length)return;const collection="tang-images-"+paths[0][1],version=await indexedVersion(collection);if(activeLesson===code&&cloud.isReady())await client.preload(paths.slice(0,2).map(path=>({collection,version,path})));}catch{}
+}
 function resetPrivate(){
+ const old=indexedClient;indexedClient=null;indexedVersions.clear();if(old)old.then(c=>c.clearLocal()).catch(()=>{});
  const deepLink=location.hash;
  releasePreviews();saveEpoch++;savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true;$("imageControls").hidden=true;setImageStatus("");
  data=null;lessonIndex.clear();openUnits.clear();activeLesson=null;trail=[];
