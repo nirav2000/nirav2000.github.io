@@ -37,17 +37,17 @@
 .imageControls button{font-size:.82rem;padding:6px 10px}
 @media(max-width:620px){.lessonIntro{grid-template-columns:minmax(0,1fr)}.lessonImages img{max-height:240px}.lessonPanel{padding:10px}.cpaCell{padding:6px}.lessonPanel .btn,.lessonPanel button{font-size:.8rem;padding:7px}.cpaCell h3{font-size:.73rem}}
 </style></head><body><main>
-<nav class="row"><a href="index.html">← Tang Math Library</a><a href="Videos.html">Video library</a><a href="Private-Files.html?v=1.5.0">PDFs &amp; guides</a><a href="Curriculum.html">Original index / Pre-K</a></nav>
-<p class="caption">Personal curriculum catalogue · v1.6.0</p><h1>Complete curriculum</h1><p class="muted">Explore grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
+<nav class="row"><a href="index.html">← Tang Math Library</a><a href="Videos.html">Video library</a><a href="Indexed-Files.html?v=1.7.2">PDFs &amp; guides</a><a href="Curriculum.html">Original index / Pre-K</a></nav>
+<p class="caption">Personal curriculum catalogue · v1.7.2</p><h1>Complete curriculum</h1><p class="muted">Explore grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
 <div id="stats" class="stats" hidden></div>
-<section><div class="row space"><h2>Private catalogue</h2><span id="storage" class="caption">Passkey-protected cloud</span></div><p id="importHelp">Your master curriculum is stored in private Biz. Sign in once using your existing passkey to view it on any device.</p><div class="row"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><div class="row" style="margin-top:8px"><button id="export" hidden>Export private JSON backup</button></div><p id="status" role="status" class="muted"></p><div id="imageControls" class="imageControls" hidden><button id="saveImages">Save all lesson images</button><button id="stopImages" hidden>Stop</button><span id="imageStatus" class="caption" role="status"></span></div><small>Official resources may require your Tang Math subscription. Lesson preview images are stored privately when viewed or saved below. Other official resources remain links and may require internet access.</small></section>
+<section><div class="row space"><h2>Private catalogue</h2><span id="storage" class="caption">Passkey-protected cloud</span></div><p id="importHelp">Your master curriculum is stored in private Biz. Sign in once using your existing passkey to view it on any device.</p><div class="row"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><div class="row" style="margin-top:8px"><button id="export" hidden>Export private JSON backup</button></div><p id="status" role="status" class="muted"></p><div id="imageControls" class="imageControls" hidden><span id="imageStatus" class="caption" role="status"></span><button id="checkImages">Check image storage</button><a class="btn" href="Indexed-Files.html?v=1.7.2#tang-images-4">Image archives</a></div><small>Official resources may require your Tang Math subscription. Worked examples load directly from private indexed ZIPs when you open a lesson. The original resource links remain available.</small></section>
 <div id="browse" hidden><section><h2>Find a lesson</h2><div class="grades" id="grades" role="group" aria-label="Choose grade"></div><div class="filters"><label>Search<input id="search" type="search" placeholder="e.g. fractions, regrouping, g4l035"></label><label>Unit<select id="unit"></select></label><label>Resource<select id="resource"><option value="">Any resource</option><option value="modeled">Modelled lesson video</option><option value="c">Concrete teaching</option><option value="p">Pictorial teaching</option><option value="a">Abstract teaching</option><option value="game">Game</option><option value="prereq">Prerequisites</option></select></label></div><div class="row space"><label><input id="keys" type="checkbox"> Show answer keys</label><button id="reset">Reset filters</button></div><p id="match" role="status" class="caption"></p></section><section id="cumulative" hidden></section>
 <div class="row space"><h2>Units &amp; lessons</h2><div class="row"><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div></div><div id="results"></div>
 <p class="caption">Standards retain the original mixed curriculum codes; they have not been mapped to UK year groups. The reader cannot verify live resource availability.</p></div></main>
 
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
-<script src="private-cloud.js?v=1.7.0"></script>
-<script src="indexed-resources.js?v=1.7.0"></script>
+<script src="private-cloud.js?v=1.7.2"></script>
+<script src="indexed-resources.js?v=1.7.2"></script>
 <script>
 "use strict";
 function validUrl(value,kind){
@@ -73,7 +73,7 @@ function grid(){return E("div",undefined,"resourceGrid")}
 function group(title,items){const s=E("div",undefined,"resGroup");s.append(E("h3",title));const g=grid();for(const i of items)g.append(i);s.append(g);return s}
 function pdfLinks(resources){return resources.filter(r=>$("keys").checked||!r.answerKey).map(r=>anchor(r.label,r.url,"pdf",r.answerKey?"btn key":"btn"))}
 function status(t){$("status").textContent=t}
-function setData(d){const s=validateCatalogue(d);data=d;lessonIndex.clear();for(const g of d.grades)for(const u of g.units)for(const l of u.lessons)lessonIndex.set(l.code,{g,u,l});$("browse").hidden=false;$("stats").hidden=false;$("stats").replaceChildren();for(const [label,n] of [["Lessons",s.lessons],["Units",s.units],["PDF references",s.pdfs],["Videos",s.videos],["Teaching tools",s.teaching],["Teacher guides",s.guides]]){const x=E("div",undefined,"stat");x.append(E("strong",n.toLocaleString()),E("small",label));$("stats").append(x)}$("export").hidden=false;$("importHelp").textContent="Private curriculum loaded from Biz. No import required.";openUnits.clear();activeLesson=null;trail=[];buildGrades();buildUnits();render();followHash();$("imageControls").hidden=false;if(!savingImages)refreshImageStatus()}
+function setData(d){const s=validateCatalogue(d);data=d;lessonIndex.clear();for(const g of d.grades)for(const u of g.units)for(const l of u.lessons)lessonIndex.set(l.code,{g,u,l});$("browse").hidden=false;$("stats").hidden=false;$("stats").replaceChildren();for(const [label,n] of [["Lessons",s.lessons],["Units",s.units],["PDF references",s.pdfs],["Videos",s.videos],["Teaching tools",s.teaching],["Teacher guides",s.guides]]){const x=E("div",undefined,"stat");x.append(E("strong",n.toLocaleString()),E("small",label));$("stats").append(x)}$("export").hidden=false;$("importHelp").textContent="Private curriculum loaded from Biz. No import required.";openUnits.clear();activeLesson=null;trail=[];buildGrades();buildUnits();render();followHash();$("imageControls").hidden=false;refreshImageStatus()}
 function buildGrades(){const b=$("grades");b.replaceChildren();for(const [value,label] of [["all","All grades"],...data.grades.map(g=>[String(g.grade),g.grade===0?"K":String(g.grade)])]){const el=button(label,()=>{closeLesson();grade=value;openUnits.clear();buildGrades();buildUnits();render()});el.setAttribute("aria-pressed",String(value===grade));el.setAttribute("aria-label",value==="all"?"All grades":value==="0"?"Kindergarten":"Grade "+value);b.append(el)}}
 function selectedGrades(){return data.grades.filter(g=>grade==="all"||String(g.grade)===grade)}
 function buildUnits(){const s=$("unit");s.replaceChildren(new Option("All units",""));for(const g of selectedGrades())for(const u of g.units)s.add(new Option((grade==="all"?(g.grade===0?"K":g.grade)+" · ":"")+u.number+". "+u.title,g.grade+":"+u.number))}
@@ -112,49 +112,48 @@ function goBack(){
 const imageName=image=>validUrl(image.url,"image").split("/").pop();
 function allImageNames(){return [...new Set([...lessonIndex.values()].flatMap(({l})=>l.images.map(imageName)).filter(Boolean))]}
 function setImageStatus(text){$("imageStatus").textContent=text}
-async function storedImageNames(){const response=await cloud.request("images");const result=await response.json();if(!Array.isArray(result.images))throw Error("Preview storage is not ready");return new Set(result.images)}
-async function refreshImageStatus(){
- const epoch=saveEpoch;if(!cloud?.isReady()||savingImages)return;
- try{const names=allImageNames(),saved=await storedImageNames();if(epoch===saveEpoch&&cloud.isReady()&&!savingImages)setImageStatus(names.filter(n=>saved.has(n)).length+" of "+names.length+" images saved privately")}
- catch(e){if(epoch===saveEpoch&&cloud.isReady()&&!savingImages)setImageStatus("Preview storage unavailable: "+e.message)}
+async function refreshImageStatus(force=false){
+ if(!cloud?.isReady())return;
+ if(!force&&imageStatusPromise)return imageStatusPromise;
+ const epoch=saveEpoch;
+ if(force){indexedVersions.clear();indexedIndexes.clear();}
+ setImageStatus("Checking private worked-example collections…");
+ $("checkImages").disabled=true;
+ const job=(async()=>{
+  try{
+   const names=allImageNames(),saved=new Set();let unavailable=0;
+   // Two grades at a time; never download the ZIP or any image to count coverage.
+   const queue=[0,1,2,3,4,5];
+   await Promise.all([0,1].map(async()=>{while(queue.length){
+    const c="tang-images-"+queue.shift();
+    try{const index=await indexedIndex(c);for(const name of Object.keys(index.entries))saved.add(name)}
+    catch(e){if(e.status===401||e.status===403)throw e;unavailable++}
+   }}));
+   if(epoch!==saveEpoch||!cloud.isReady())return;
+   const count=names.filter(n=>saved.has(n)).length;
+   setImageStatus(count+" of "+names.length+" worked examples indexed privately"+(unavailable?" · "+unavailable+" grade collections unavailable":""));
+  }catch(e){if(epoch===saveEpoch&&cloud.isReady())setImageStatus("Preview storage: "+e.message)}
+  finally{if(epoch===saveEpoch)$("checkImages").disabled=false;}
+ })();
+ imageStatusPromise=job;try{await job}finally{if(imageStatusPromise===job)imageStatusPromise=null}
 }
-async function saveAllImages(){
- if(savingImages||!cloud?.isReady())return;
- const epoch=++saveEpoch;savingImages=true;$("saveImages").disabled=true;$("stopImages").hidden=false;
- let done=0,missing=0,failed=0;
- try{
-  const names=allImageNames(),saved=await storedImageNames();done=names.filter(n=>saved.has(n)).length;
-  for(const name of names){
-   if(epoch!==saveEpoch||!cloud.isReady())break;
-   if(saved.has(name))continue;
-   setImageStatus("Saving "+done+" / "+names.length+" · "+name);
-   try{await cloud.request("images/"+name,{method:"POST"});done++}
-   catch(e){if(e.status===404&&e.message==="Original preview not found")missing++;else if(e.status===429||e.status===503||e.status===404)throw e;else{failed++;if(failed>=3)throw e}}
-   if(epoch!==saveEpoch||!cloud.isReady())break;
-   await new Promise(resolve=>setTimeout(resolve,350));
-  }
-  if(epoch===saveEpoch&&cloud.isReady())setImageStatus(done+" / "+names.length+" saved · "+missing+" unavailable · "+failed+" failed"+(missing||failed?" · retry remaining anytime":""));
- }catch(e){if(epoch===saveEpoch&&cloud.isReady())setImageStatus("Paused after "+done+" saved: "+e.message)}
- finally{if(epoch===saveEpoch){savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true}}
-}
-$("saveImages").onclick=saveAllImages;
-$("stopImages").onclick=()=>{saveEpoch++;savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true;setImageStatus("Stopped. Saved images are retained; resume anytime.");refreshImageStatus()};
+$("checkImages").onclick=()=>refreshImageStatus(true);
 async function loadPreview(image,l,figure,intro){
  const name=imageName(image),epoch=previewEpoch;
  const pending=E("div","Loading worked example…","imagePending");figure.replaceChildren(pending);
  const current=()=>epoch===previewEpoch&&figure.isConnected&&cloud?.isReady();
  if(!name)return;
  try{
-  const blob=await indexedPreview(name);
+  const started=performance.now();const {blob,source}=await indexedPreview(name);
   if(!current())return;
   if(blob.type!=="image/png")throw Error("Unexpected preview format");
   const url=URL.createObjectURL(blob);previewUrls.add(url);
   const img=E("img");img.alt=image.alt||"Worked example for "+l.title;img.src=url;
-  const enlarge=button("",()=>{const expanded=intro.classList.toggle("enlarged");enlarge.setAttribute("aria-expanded",String(expanded));caption.textContent=expanded?"Tap to reduce":"Tap to enlarge · Private image"},"imageButton");
+  const enlarge=button("",()=>{const expanded=intro.classList.toggle("enlarged");enlarge.setAttribute("aria-expanded",String(expanded));caption.textContent=expanded?"Tap to reduce":"Tap to enlarge · "+source},"imageButton");
   enlarge.setAttribute("aria-label","Enlarge worked example");enlarge.setAttribute("aria-expanded","false");enlarge.append(img);
-  const caption=E("figcaption","Tap to enlarge · Private image","caption");
+  const caption=E("figcaption","Tap to enlarge · "+source,"caption");
   img.onerror=()=>{if(current())figure.replaceChildren(E("p","Preview could not be displayed.","caption"),button("Retry",()=>loadPreview(image,l,figure,intro)))};
-  figure.replaceChildren(enlarge,caption);refreshImageStatus();preloadNextPreview(l.code);
+  figure.replaceChildren(enlarge,caption);caption.title=Math.round(performance.now()-started)+" ms · "+Math.ceil(blob.size/1024)+" KB";preloadNextPreview(l.code);
  }catch(e){
   if(!current())return;
   figure.replaceChildren(E("div","Worked example unavailable","imagePending"),E("p",e.message,"caption"),button("Retry",()=>loadPreview(image,l,figure,intro)),anchor("Open original image",image.url,"image"));
@@ -193,23 +192,40 @@ $("reset").onclick=()=>{closeLesson();$("search").value="";$("resource").value="
 $("expand").onclick=()=>{for(const d of document.querySelectorAll(".unit")){d.open=true;openUnits.add(d.dataset.unit)}};
 $("collapse").onclick=()=>{closeLesson();for(const d of document.querySelectorAll(".unit"))d.open=false;openUnits.clear()};
 $("export").onclick=()=>{if(!data||!cloud.isReady())return;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=E("a");a.href=url;a.download="tang-curriculum-k-to-5.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
-let indexedClient=null, indexedVersions=new Map();
+let indexedClient=null, indexedVersions=new Map(),indexedIndexes=new Map(),imageStatusPromise=null;
 function getIndexedClient(){return indexedClient||(indexedClient=window.TangIndexedResources.create(()=>cloud.resourceToken(),()=>cloud.isReady()));}
-async function indexedVersion(collection){if(!indexedVersions.has(collection)){const client=await getIndexedClient();const version=await client.latest(collection);indexedVersions.set(collection,version);}return indexedVersions.get(collection);}
+function indexedVersion(collection){
+ if(!indexedVersions.has(collection)){
+  const p=getIndexedClient().then(c=>c.latest(collection));
+  indexedVersions.set(collection,p);p.catch(()=>{if(indexedVersions.get(collection)===p)indexedVersions.delete(collection)});
+ }
+ return indexedVersions.get(collection);
+}
+function indexedIndex(collection){
+ if(!indexedIndexes.has(collection)){
+  const p=Promise.all([getIndexedClient(),indexedVersion(collection)]).then(([c,v])=>c.getIndex(collection,v));
+  indexedIndexes.set(collection,p);p.catch(()=>{if(indexedIndexes.get(collection)===p)indexedIndexes.delete(collection)});
+ }
+ return indexedIndexes.get(collection);
+}
 async function indexedPreview(name){
  const collection="tang-images-"+name[1];
- try{const client=await getIndexedClient(),version=await indexedVersion(collection);return await client.getFile(collection,version,name);}
- catch(e){if(e.status===401||e.status===403)throw e;return (await cloud.request("images/"+name)).blob();}
+ try{const client=await getIndexedClient(),version=await indexedVersion(collection);return {blob:await client.getFile(collection,version,name),source:"Private ZIP"};}
+ catch(e){
+  if(e.status===401||e.status===403)throw e;
+  if(e.status!==404)throw e;
+  return {blob:await (await cloud.request("images/"+name)).blob(),source:"Original private preview"};
+ }
 }
 async function preloadNextPreview(code){
  if(!cloud?.isReady()||activeLesson!==code)return;
- const next=[...lessonIndex.keys()];const i=next.indexOf(code);const n=lessonIndex.get(next[i+1]);if(i<0||!n)return;
- try{const client=await getIndexedClient();const paths=n.l.images.map(imageName).filter(Boolean);if(!paths.length)return;const collection="tang-images-"+paths[0][1],version=await indexedVersion(collection);if(activeLesson===code&&cloud.isReady())await client.preload(paths.slice(0,2).map(path=>({collection,version,path})));}catch{}
+ const next=[...lessonIndex.keys()],i=next.indexOf(code),n=lessonIndex.get(next[i+1]);if(i<0||!n)return;
+ try{const client=await getIndexedClient(),paths=n.l.images.map(imageName).filter(Boolean);if(!paths.length)return;const collection="tang-images-"+paths[0][1],version=await indexedVersion(collection);if(activeLesson===code&&cloud.isReady())await client.preload(paths.slice(0,2).map(path=>({collection,version,path})));}catch{}
 }
 function resetPrivate(){
- const old=indexedClient;indexedClient=null;indexedVersions.clear();if(old)old.then(c=>c.clearLocal()).catch(()=>{});
+ const old=indexedClient;indexedClient=null;indexedVersions.clear();indexedIndexes.clear();imageStatusPromise=null;if(old)old.then(c=>c.close()).catch(()=>{});
  const deepLink=location.hash;
- releasePreviews();saveEpoch++;savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true;$("imageControls").hidden=true;setImageStatus("");
+ releasePreviews();saveEpoch++;$("checkImages").disabled=false;$("imageControls").hidden=true;setImageStatus("");
  data=null;lessonIndex.clear();openUnits.clear();activeLesson=null;trail=[];
  for(const id of ["results","stats","grades","unit","cumulative"])$(id).replaceChildren();
  for(const id of ["browse","stats","export"])$(id).hidden=true;
