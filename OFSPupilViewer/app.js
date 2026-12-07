@@ -2,21 +2,80 @@
  "use strict";
  const M=window.OFSModel, $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const API="https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor";
+ const CLOUD="https://ofs-private-archive.nirav2000-github.workers.dev/snapshot",SIZE=3047102,HASH="d4828bf4c7960c1655b89553c742ff298e763315ebf721dfa426187cf48881a5";
+ let original=null,originalVerified=false,cloudBusy=false,cloudSaved=false,requestController=null;
+ function cloudState(label,message){$("cloudState").textContent=label;$("cloudMessage").textContent=message;}
+ function controls(){$("saveCloud").disabled=!active||cloudBusy||!originalVerified||!original||cloudSaved;$("loadCloud").disabled=!active||cloudBusy;}
+ function cancelRequest(){requestController?.abort();requestController=null;cloudBusy=false;}
+ async function fingerprint(bytes){if(bytes.byteLength!==SIZE)return false;const hex=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");return hex===HASH;}
+ function showData(parsed,source,bytes){
+   data=parsed;const years=[...new Set(data.pupils.flatMap(p=>p.records.map(r=>r.academic)).filter(Boolean))].sort();
+   $("academic").replaceChildren(new Option("All cohorts","all"));for(const y of years)$("academic").append(new Option(y,y));
+   $("status").textContent="Loaded from "+source+" · "+(bytes/1024/1024).toFixed(2)+" MiB · "+fmt(data.pupils.length)+" pupils.";
+   $("dataArea").hidden=false;limit=15;render();
+ }
+ async function cloudRequest(method,body,signal){
+   return fetch(CLOUD,{method,headers:{...auth.authHeaders(),...(method==="PUT"?{"Content-Type":"application/json"}:{})},...(body?{body}:{}),signal,cache:"no-store",redirect:"error",credentials:"omit"});
+ }
+ async function loadCloud(){
+   if(!active||cloudBusy)return;
+   const token=++epoch;cancelRequest();const controller=new AbortController();requestController=controller;cloudBusy=true;controls();
+   cloudState("Checking cloud","Looking for the saved private archive…");
+   try{
+     const r=await cloudRequest("GET",null,controller.signal);if(token!==epoch||!active)return;
+     if(r.status===401){lock("Passkey session expired. Sign in again.");return;}
+     if(r.status===404){cloudSaved=false;cloudState("Not uploaded","Choose the original JSON, then select Save to private cloud.");return;}
+     if(!r.ok)throw Error("Cloud returned HTTP "+r.status);
+     const bytes=await r.arrayBuffer();if(!(await fingerprint(bytes)))throw Error("Saved archive fingerprint mismatch.");
+     if(token!==epoch||!active)return;
+     const parsed=M.parse(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));
+     original=null;originalVerified=false;cloudSaved=true;showData(parsed,"private cloud",bytes.byteLength);cloudState("Synced","Verified private archive loaded automatically. No further upload needed.");
+   }catch(e){if(token===epoch&&active){cloudSaved=false;cloudState("Cloud unavailable","Could not load the cloud archive: "+e.message+". Local file import is still available.");}}
+   finally{if(token===epoch){cloudBusy=false;requestController=null;controls();}}
+ }
+ async function saveCloud(){
+   if(!active||cloudBusy||!original||!originalVerified||cloudSaved)return;
+   if(!confirm("Save this original school-report export to your private Cloudflare account? Confirm that you are authorised to retain these records."))return;
+   const token=++epoch,bytes=original;cancelRequest();const controller=new AbortController();requestController=controller;cloudBusy=true;controls();cloudState("Uploading","Uploading the original and checking its saved SHA-256 fingerprint…");
+   try{
+     if(!(await verified())){if(token===epoch)lock("Sign in again before saving.");return;}
+     if(token!==epoch||!active)return;
+     const r=await cloudRequest("PUT",bytes,controller.signal);if(token!==epoch||!active)return;
+     if(r.status===401){lock("Passkey session expired. Sign in again.");return;}
+     if(!r.ok)throw Error("Cloud returned HTTP "+r.status);
+     const result=await r.json();if(token!==epoch||!active)return;
+     if(result.ok!==true||result.verified!==true||result.sha256!==HASH)throw Error("Cloud did not confirm full read-back integrity.");
+     cloudSaved=true;original=null;originalVerified=false;cloudState("Synced","Saved and verified in private Cloudflare storage. Sign in on another device to load automatically.");$("status").textContent="Saved to private cloud · original fingerprint verified.";
+   }catch(e){if(token===epoch&&active)cloudState("Not saved","Upload not confirmed: "+e.message+". Your local view remains available; you can retry.");}
+   finally{if(token===epoch){cloudBusy=false;requestController=null;controls();}}
+ }
  let auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:"app-monitor.admin-session.v2"}),data=null,active=false,view="compare",limit=15,selected=new Set(["number","recall","explain","support"]),question="supportIndependent",epoch=0;
  const themeLabel=id=>M.themes.find(x=>x.id===id)?.label||id;
  const yearLabel=y=>y===null?"Unclear year":y===0?"Reception":"Year "+y;
  const pupilLabel=p=>$("names").checked?p.name+" · "+p.id:p.id;
  const fmt=n=>Number(n).toLocaleString("en-GB");
  const filter=()=>({year:$("year").value,term:$("term").value,academic:$("academic").value,query:$("query").value});
- function erase(){epoch++;data=null;$("import").value="";$("dataArea").hidden=true;$("names").checked=false;for(const id of ["metrics","matches","reports","questionResults","frequencies","compareSummary","questionText","shown"])$(id).replaceChildren();for(const id of ["query","pupilQuery","cat","ptm","pte"])$(id).value="";$("academic").replaceChildren(new Option("All cohorts","all"));$("status").textContent="Choose your original OFS export.";}
+ function erase(){epoch++;cancelRequest();original=null;originalVerified=false;cloudSaved=false;data=null;$("import").value="";$("dataArea").hidden=true;$("names").checked=false;for(const id of ["metrics","matches","reports","questionResults","frequencies","compareSummary","questionText","shown"])$(id).replaceChildren();for(const id of ["query","pupilQuery","cat","ptm","pte"])$(id).value="";$("academic").replaceChildren(new Option("All cohorts","all"));$("status").textContent="Choose your original OFS export.";controls();}
  function lock(msg){active=false;erase();$("workspace").hidden=true;$("gate").hidden=false;$("authState").textContent="Locked";$("authMessage").textContent=msg||"";}
- function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Passkey verified";}
+ function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Passkey verified";controls();void loadCloud();}
  async function verified(){if(!auth)return false;try{const s=await auth.validateSession();return s?.method==="passkey";}catch{return false;}}
  async function recheck(){if(active&&!(await verified()))lock("Session expired or could not be verified. Reopen the export after signing in.");}
  $("login").onclick=async()=>{if(!auth)return lock("Shared passkey library unavailable.");$("login").disabled=true;try{await auth.passkeyLogin();if(!(await verified()))throw Error("A server-verified passkey session is required.");unlock();}catch(e){lock("Sign-in failed. "+String(e.message||e));}finally{$("login").disabled=false;}};
  $("logout").onclick=async()=>{lock("Signed out.");try{await auth?.logout();}catch{auth?.clearCached();}};
- $("clear").onclick=erase;
- $("import").onchange=async()=>{const f=$("import").files[0];if(!f)return;erase();const token=epoch;try{if(!active||!(await verified()))return lock("Sign in again before opening records.");if(f.size>25*1024*1024)throw Error("File exceeds 25 MB.");const text=await f.text();if(epoch!==token||!active)return;const parsed=M.parse(JSON.parse(text));if(epoch!==token||!active)return;data=parsed;const years=[...new Set(data.pupils.flatMap(p=>p.records.map(r=>r.academic)).filter(Boolean))].sort();for(const y of years)$("academic").append(new Option(y,y));$("status").textContent="Loaded in memory only · "+(f.size/1024/1024).toFixed(2)+" MiB · original file unchanged.";$("dataArea").hidden=false;limit=15;render();}catch(e){if(epoch===token&&active){erase();$("status").textContent="Could not open export: "+e.message;}}};
+ $("saveCloud").onclick=saveCloud;
+ $("loadCloud").onclick=loadCloud;
+ $("clear").onclick=()=>{erase();cloudState("View cleared","Cloud copy, if present, is unchanged. Select Load from cloud to reopen it.");};
+ $("import").onchange=async()=>{const f=$("import").files[0];if(!f)return;erase();const token=epoch;try{
+   if(!active||!(await verified())){if(token===epoch)lock("Sign in again before opening records.");return;}
+   if(token!==epoch||!active)return;
+   if(f.size>25*1024*1024)throw Error("File exceeds 25 MB.");
+   cloudState("Reading file","Checking the selected file…");
+   const bytes=await f.arrayBuffer();if(token!==epoch||!active)return;
+   const parsed=M.parse(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));
+   const exact=await fingerprint(bytes);if(token!==epoch||!active)return;
+   original=exact?bytes:null;originalVerified=exact;showData(parsed,"local file",bytes.byteLength);
+   cloudState(exact?"Ready to save":"Local only",exact?"Original file verified. Select Save to private cloud once.":"This is not the exact original export; local analysis is available, but cloud upload is disabled.");controls();
+ }catch(e){if(epoch===token&&active){erase();cloudState("File error","No file uploaded.");$("status").textContent="Could not open export: "+e.message;}}};
  function metric(label,value){const n=el("div",undefined,"metric");n.append(el("strong",fmt(value)),el("span",label));return n;}
  function evidence(r,lines){const node=el("div",undefined,"evidence");node.append(el("small",yearLabel(r.year)+(r.inferred?" (inferred)":"")+" · "+r.term+" · "+(r.academic||"cohort unknown")+" · "+r.report+" · "+r.dateText));for(const line of lines)node.append(el("div",line));return node;}
  function details(title,rs,theme){const d=el("details");d.append(el("summary",title+" ("+rs.length+")"));for(const r of rs)d.append(evidence(r,theme?(r.hits[theme]||[]):[r.comment]));return d;}
@@ -72,6 +131,7 @@
  $("more").onclick=()=>{limit+=15;render();};
  window.addEventListener("storage",e=>{if(e.key==="app-monitor.admin-session.v2")lock("Shared sign-in changed. Sign in again.");});
  window.addEventListener("pagehide",()=>lock("Session hidden; reopen the archive after signing in."));
+ window.addEventListener("pageshow",e=>{if(e.persisted){auth?.restoreSession();void (async()=>{if(await verified())unlock();})();}});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)void recheck();});
  setInterval(recheck,45000);
  (async()=>{if(auth?.restoreSession()&&await verified())unlock();else lock("Use your existing App Monitor passkey.");})();
