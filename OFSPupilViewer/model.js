@@ -105,5 +105,58 @@ window.OFSModel=(function createModel(){
  function stats(rows){const a=rows.map(r=>r.score).sort((a,b)=>a-b),n=a.length;return {n,mean:n?a.reduce((s,v)=>s+v,0)/n:null,median:n?(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/2:null};}
  const scoreBands=[{label:"140+",lo:140,hi:Infinity},...Array.from({length:7},(_,i)=>{const lo=130-i*10;return {label:lo+"–"+(lo+9),lo,hi:lo+10};}),{label:"<70",lo:-Infinity,hi:70}];
  function distribution(left,right){const a=stats(left),b=stats(right);return {left:a,right:b,bands:scoreBands.map(x=>{const l=left.filter(r=>r.score>=x.lo&&r.score<x.hi).length,r=right.filter(r=>r.score>=x.lo&&r.score<x.hi).length;return {...x,l,r,lp:a.n?100*l/a.n:0,rp:b.n?100*r/b.n:0};})};}
- return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution};
+ const passFields=[["AttToAtt","Attitude to attendance"],["ConfInLearn","Confidence in learning"],["FeelAboutSchool","Feelings about school"],["GWorkEthic","General work ethic"],["LearnSelfRegard","Learner self-regard"],["PrepForLearn","Preparedness for learning"],["RespToCurric","Response to curriculum"],["PerceivLearnCap","Perceived learning capability"],["Average","Exported average"]];
+ function joinAssessments(bundle,pupils){
+  if(bundle?.schema!=="ofs-assessments-v1"||!Array.isArray(bundle.pupils)||!Array.isArray(bundle.gl)||!Array.isArray(bundle.pass)||bundle.pupils.length>10000||bundle.gl.length>30000||bundle.pass.length>30000)throw Error("Invalid OFS assessment bundle");
+  const byName=new Map();for(const p of pupils){const k=norm(p.name).normalize("NFKC").toLowerCase();if(!byName.has(k))byName.set(k,[]);byName.get(k).push(p);}
+  const people=new Map(),reportLinks=new Set(),scores=[],passRows=[],glRows=[],seenGL=new Set(),seenPASS=new Set();
+  for(const q of bundle.pupils){
+   if(!q||typeof q.id!=="string"||!/^A\d+$/.test(q.id)||people.has(q.id)||typeof q.name!=="string"||!["M","F"].includes(q.gender))throw Error("Invalid assessment identity");
+   const links=q.reportName&&q.identityStatus==="exact name match"?byName.get(norm(q.reportName).normalize("NFKC").toLowerCase()):null;
+   const linked=links?.length===1?links[0]:null;if(linked&&reportLinks.has(linked.id))throw Error("Multiple assessment identities link to one pupil");if(linked)reportLinks.add(linked.id);
+   people.set(q.id,{...q,id:linked?.id||q.id,archiveId:q.id,linked:!!linked,records:linked?.records||[]});
+  }
+  for(const r of bundle.gl){
+   const person=people.get(r.pupilId);if(!person||!Number.isInteger(r.assessmentYear)||r.assessmentYear<2019||r.assessmentYear>2021||!(r.schoolYear===null||Number.isInteger(r.schoolYear)&&r.schoolYear>=0&&r.schoolYear<=8)||!r.scores||typeof r.scores!=="object")throw Error("Invalid GL assessment");
+   const key=r.pupilId+"|"+r.assessmentYear;if(seenGL.has(key))throw Error("Duplicate pupil/test-year record");seenGL.add(key);
+   const academic=(r.assessmentYear-1)+"–"+String(r.assessmentYear).slice(-2);
+   glRows.push({...r,person,academic});
+   for(const [test,score] of Object.entries(r.scores)){if(!scoreTypes.includes(test)||typeof score!=="number"||!Number.isFinite(score)||score<40||score>160)throw Error("Invalid assessment score");scores.push({id:person.id,archiveId:r.pupilId,year:r.schoolYear,academic,test,score,gender:person.gender,assessmentYear:r.assessmentYear,yearStatus:r.yearStatus});}
+  }
+  for(const r of bundle.pass){
+   const person=people.get(r.pupilId);if(!person||!Number.isInteger(r.schoolYear)||r.schoolYear<0||r.schoolYear>8||!Array.isArray(r.periods)||!r.periods.length||!r.periods.every(x=>typeof x==="string")||!r.scores)throw Error("Invalid PASS profile");
+   for(const [k] of passFields)if(typeof r.scores[k]!=="number"||!Number.isFinite(r.scores[k])||r.scores[k]<0||r.scores[k]>100)throw Error("Invalid PASS value");
+   const signature=JSON.stringify([r.pupilId,r.schoolYear,passFields.map(([k])=>r.scores[k])]);if(seenPASS.has(signature))throw Error("Duplicate PASS profile");seenPASS.add(signature);
+   passRows.push({...r,person});
+  }
+  return {people,scoreRows:scores,glRows,passRows,counts:bundle.counts,linked:reportLinks.size};
+ }
+ function scoreDistance(values,reference){
+  const keys=Object.keys(reference).filter(k=>Number.isFinite(reference[k]));
+  if(!keys.length||keys.some(k=>!Number.isFinite(values[k])))return null;
+  return keys.reduce((sum,k)=>sum+Math.abs(values[k]-reference[k]),0)/keys.length;
+ }
+ function scoreProfiles(rows){
+  const groups=new Map();
+  for(const r of rows){const key=JSON.stringify([r.id,r.year,r.academic,r.assessmentYear??null]);let g=groups.get(key);if(!g){g={id:r.id,year:r.year,academic:r.academic,assessmentYear:r.assessmentYear,yearStatus:r.yearStatus,scores:{},conflicts:[]};groups.set(key,g);}if(g.conflicts.includes(r.test))continue;if(Object.hasOwn(g.scores,r.test)&&g.scores[r.test]!==r.score){delete g.scores[r.test];g.conflicts.push(r.test);}else g.scores[r.test]=r.score;}
+  return [...groups.values()];
+ }
+ function pairDistance(x,y,rx,ry){return [x,y,rx,ry].every(Number.isFinite)?Math.hypot(x-rx,y-ry):null;}
+ function referencePosition(values,v){if(!Number.isFinite(v)||!values.length)return null;return 100*(values.filter(x=>x<v).length+0.5*values.filter(x=>x===v).length)/values.length;}
+ function currentCohort(raw){
+  if(raw===undefined||raw===null)return null;
+  if(raw.schemaVersion!==1||!Number.isInteger(raw.schoolYear)||raw.schoolYear<0||raw.schoolYear>8||typeof raw.academicYear!=="string"||typeof raw.source!=="string"||!Array.isArray(raw.peers)||raw.peers.length>200)throw Error("Invalid current cohort");
+  const ids=new Set(),peers=[];
+  for(const r of raw.peers){
+   if(!r||!/^C\d+$/.test(r.id)||ids.has(r.id)||typeof r.name!=="string"||!r.name.trim()||r.name.length>100||!r.scores||typeof r.scores!=="object"||Array.isArray(r.scores)||typeof r.note!=="string")throw Error("Invalid current cohort identity");
+   ids.add(r.id);const scores={},usable={};
+   for(const [test,v] of Object.entries(r.scores)){
+    if(!scoreTypes.includes(test)||!v||!Number.isFinite(v.value)||v.value<40||v.value>160||!["reported","uncertain","calculated"].includes(v.status))throw Error("Invalid reported score");
+    scores[test]={value:v.value,status:v.status};if(v.status!=="uncertain")usable[test]=v.value;
+   }
+   peers.push({id:r.id,name:r.name,records:[],current:true,schoolYear:raw.schoolYear,academic:raw.academicYear,scores,usable,reportedMaths:typeof r.reportedMaths==="string"?r.reportedMaths:"",note:r.note});
+  }
+  return {schoolYear:raw.schoolYear,academic:raw.academicYear,source:raw.source,peers};
+ }
+ return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort};
 })();

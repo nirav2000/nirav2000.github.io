@@ -4,16 +4,43 @@
  const API="https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor";
  const CLOUD="https://ofs-private-archive.nirav2000-github.workers.dev/snapshot",SIZE=3047102,HASH="d4828bf4c7960c1655b89553c742ff298e763315ebf721dfa426187cf48881a5";
  let original=null,originalVerified=false,cloudBusy=false,cloudSaved=false,requestController=null;
+ const ASSESS_URL="https://ofs-private-archive.nirav2000-github.workers.dev/assessments",ASSESS_FILES=[{size:705057,hash:"0a478645c4e074d6512a66a9978ccca50c2d8b531f09bd62db5e7b2c8c9762fd"},{size:703311,hash:"f4487a0f42c93f2ea28fc58c8afd835cdb077f46866426cc767c6f95b79d028f"},{size:702411,hash:"3e264fdfa085d5cd92696055fc9bc28ac7d0119211840a7a5e35cf5e172079c7"}];
+ const refFields=[["cat","CAT4 overall"],["quantRef","CAT4 quantitative"],["vrRef","CAT4 verbal"],["nvrRef","CAT4 non-verbal"],["spatialRef","CAT4 spatial"],["ptm","PTM"],["pte","PTE"]];
+ let reference=null,assessmentHash=null,currentCohort=null;
+ let assessments=null,assessmentBytes=null,assessmentSaved=false,assessmentBusy=false,assessmentEpoch=0,assessmentController=null,assessmentSort={key:"name",dir:1};
+ function assessState(label,message){$("assessState").textContent=label;$("assessMessage").textContent=message;}
+ function assessControls(){$("saveAssess").disabled=!active||assessmentBusy||!assessmentBytes||assessmentSaved;$("loadAssess").disabled=!active||!data||assessmentBusy;$("bundleImport").disabled=!active||!data||assessmentBusy;}
+ function eraseAssess(){assessmentEpoch++;assessmentController?.abort();assessmentController=null;assessmentBusy=false;assessments=null;assessmentBytes=null;assessmentHash=null;assessmentSaved=false;scoreRows=[];reference=null;currentCohort=null;for(const [id] of refFields)$(id).value="";$("referenceInfo").textContent="Load the private reference-inclusive assessment archive or enter Sai’s scores here.";$("bundleImport").value="";$("assessmentSearch").value="";for(const id of ["assessmentResults","assessmentSummary","passChart","scatterPlot","nearestList","referenceGaps","pointDetails","mapMetrics","mapReference","mapCoverage","currentComparison","currentAxisStrip","currentDistribution"])$(id).replaceChildren();$("assessState").textContent="Not checked";$("assessMessage").textContent="Assessment archive loads after the reports.";assessControls();}
+ async function assessFingerprint(bytes){if(!ASSESS_FILES.some(x=>x.size===bytes.byteLength))return null;const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");return ASSESS_FILES.find(x=>x.size===bytes.byteLength&&x.hash===h)||null;}
+ async function assessRequest(method,body,signal){return fetch(ASSESS_URL,{method,headers:{...auth.authHeaders(),...(method==="PUT"?{"Content-Type":"application/json"}:{})},...(body?{body}:{}),signal,cache:"no-store",redirect:"error",credentials:"omit"});}
+ function useAssessmentBundle(bundle){const joined=M.joinAssessments(bundle,data.pupils),cohort=M.currentCohort(bundle.currentCohort);assessments=joined;scoreRows=joined.scoreRows;currentCohort=cohort;const old=$("academic").querySelector("option[data-current]");if(old)old.remove();if(cohort&&![...$("academic").options].some(o=>o.value===cohort.academic)){const opt=new Option(cohort.academic+" · current cohort",cohort.academic);opt.dataset.current="true";$("academic").append(opt);}applyReference(bundle.reference);const counts=bundle.counts||{};$("scoreStatus").textContent=fmt(joined.scoreRows.length)+" measured scores · "+fmt(joined.passRows.length)+" distinct PASS profiles · "+fmt(joined.linked)+" report links. "+fmt(counts.glDuplicateRows||0)+" duplicate GL rows and "+fmt(counts.passDuplicateRows||0)+" copied PASS profiles removed. "+(cohort?cohort.peers.length+" current peers, stored separately. ":"")+"Uncertain dates and ambiguous names remain flagged.";$("scoreSplit").value="gender";render();}
+ async function loadAssessments(){
+  if(!active||!data||assessmentBusy)return;const token=++assessmentEpoch,controller=new AbortController();assessmentController=controller;assessmentBusy=true;assessControls();assessState("Checking","Checking the private assessment archive…");
+  try{const response=await assessRequest("GET",null,controller.signal);if(token!==assessmentEpoch||!active)return;if(response.status===401){lock("Passkey session expired.");return;}if(response.status===404){assessState("Not uploaded","Choose the supplied deduplicated assessment JSON and save it once.");return;}if(!response.ok)throw Error("HTTP "+response.status);const bytes=await response.arrayBuffer();if(!(await assessFingerprint(bytes)))throw Error("Assessment archive fingerprint mismatch");if(token!==assessmentEpoch||!active)return;useAssessmentBundle(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));assessmentSaved=true;assessmentBytes=null;assessState("Synced","CAT4, PTM, PTE and PASS loaded automatically from private cloud.");}
+  catch(e){if(token===assessmentEpoch&&active)assessState("Unavailable","Assessment archive not loaded: "+e.message);}
+  finally{if(token===assessmentEpoch){assessmentBusy=false;assessmentController=null;assessControls();}}
+ }
+ async function importAssessmentBundle(file){if(!file||!active||!data||assessmentBusy)return;const token=++assessmentEpoch;assessmentBusy=true;assessControls();assessState("Checking","Verifying the deduplicated assessment file…");
+  try{if(!(await verified())){if(token===assessmentEpoch)lock("Sign in again.");return;}if(!ASSESS_FILES.some(x=>x.size===file.size))throw Error("Choose the verified OFS assessment JSON, not the original workbooks.");const bytes=await file.arrayBuffer();const verifiedFile=await assessFingerprint(bytes);if(!verifiedFile)throw Error("Assessment file fingerprint mismatch.");if(token!==assessmentEpoch||!active)return;useAssessmentBundle(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));assessmentBytes=bytes;assessmentHash=verifiedFile.hash;assessmentSaved=false;assessState("Ready to save","Assessment records linked. Select Save assessments to private cloud once.");}
+  catch(e){if(token===assessmentEpoch&&active)assessState("Import failed",e.message);}
+  finally{if(token===assessmentEpoch){assessmentBusy=false;assessControls();}}
+ }
+ async function saveAssessments(){if(!active||!assessmentBytes||assessmentBusy||assessmentSaved)return;if(!confirm("Save the verified assessment archive to private Cloudflare storage? Confirm that you are authorised to retain these school records."))return;
+  const token=++assessmentEpoch,bytes=assessmentBytes,controller=new AbortController();assessmentController=controller;assessmentBusy=true;assessControls();assessState("Uploading","Saving and checking the complete private assessment archive…");
+  try{if(!(await verified())){if(token===assessmentEpoch)lock("Sign in again.");return;}if(token!==assessmentEpoch||!active)return;const response=await assessRequest("PUT",bytes,controller.signal);if(token!==assessmentEpoch||!active)return;if(response.status===401){lock("Passkey session expired.");return;}if(!response.ok)throw Error("HTTP "+response.status);const result=await response.json();if(token!==assessmentEpoch||!active)return;if(!result.ok||!result.verified||result.sha256!==assessmentHash)throw Error("Storage verification not confirmed");assessmentSaved=true;assessmentBytes=null;assessmentHash=null;assessState("Synced","Verified assessments saved. Other devices load them automatically after sign-in.");}
+  catch(e){if(token===assessmentEpoch&&active)assessState("Not saved",e.message+" · retry Save assessments.");}
+  finally{if(token===assessmentEpoch){assessmentBusy=false;assessmentController=null;assessControls();}}
+ }
  function cloudState(label,message){$("cloudState").textContent=label;$("cloudMessage").textContent=message;}
  function controls(){$("saveCloud").disabled=!active||cloudBusy||!originalVerified||!original||cloudSaved;$("loadCloud").disabled=!active||cloudBusy;}
  function cancelRequest(){requestController?.abort();requestController=null;cloudBusy=false;}
  async function fingerprint(bytes){if(bytes.byteLength!==SIZE)return false;const hex=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");return hex===HASH;}
  function showData(parsed,source,bytes){
-   if(data&&data!==parsed){scoreRows=[];$("scoreStatus").textContent="Assessment scores cleared when the report archive changed. Import the matching assessment file again.";}
+   if(data&&data!==parsed){eraseAssess();$("scoreStatus").textContent="Assessment records will be reloaded for this report archive.";}
    closeDetail();data=parsed;const years=[...new Set(data.pupils.flatMap(p=>p.records.map(r=>r.academic)).filter(Boolean))].sort();
    $("academic").replaceChildren(new Option("All cohorts","all"));for(const y of years)$("academic").append(new Option(y,y));
    $("status").textContent="Loaded from "+source+" · "+(bytes/1024/1024).toFixed(2)+" MiB · "+fmt(data.pupils.length)+" pupils.";
-   $("dataArea").hidden=false;limit=30;render();
+   $("dataArea").hidden=false;render();assessControls();void loadAssessments();
  }
  async function cloudRequest(method,body,signal){
    return fetch(CLOUD,{method,headers:{...auth.authHeaders(),...(method==="PUT"?{"Content-Type":"application/json"}:{})},...(body?{body}:{}),signal,cache:"no-store",redirect:"error",credentials:"omit"});
@@ -50,15 +77,15 @@
    }catch(e){if(token===epoch&&active)cloudState("Not saved","Upload not confirmed: "+e.message+". Your local view remains available; you can retry.");}
    finally{if(token===epoch){cloudBusy=false;requestController=null;controls();}}
  }
- let auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:"app-monitor.admin-session.v2"}),data=null,active=false,view="compare",limit=30,selected=new Set(["number","recall","explain","support"]),question="supportIndependent",epoch=0;
+ let auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:"app-monitor.admin-session.v2"}),data=null,active=false,view="compare",selected=new Set(["number","recall","explain","support"]),question="supportIndependent",epoch=0;
  const themeLabel=id=>M.themes.find(x=>x.id===id)?.label||id;
  const yearLabel=y=>y===null?"Unclear year":y===0?"Reception":"Year "+y;
  const pupilLabel=p=>$("names").checked?p.name:p.id;
  const fmt=n=>Number(n).toLocaleString("en-GB");
  const filter=()=>({year:$("year").value,term:$("term").value,academic:$("academic").value,query:$("query").value});
- function erase(){epoch++;cancelRequest();original=null;originalVerified=false;cloudSaved=false;data=null;$("import").value="";$("dataArea").hidden=true;$("names").checked=true;scoreRows=[];$("scoreImport").value="";$("scoreRef").value="";$("scoreStatus").textContent="No assessment scores imported. The original archive has no CAT4, PTM or PTE numerical scores.";closeDetail();for(const id of ["metrics","matches","reports","questionResults","frequencies","compareSummary","questionText","shown","coverageChart","scoreSummary","scoreDistribution"])$(id).replaceChildren();for(const id of ["query","pupilQuery","cat","ptm","pte"])$(id).value="";$("academic").replaceChildren(new Option("All cohorts","all"));$("status").textContent="Choose your original OFS export.";controls();}
+ function erase(){epoch++;cancelRequest();original=null;originalVerified=false;cloudSaved=false;data=null;eraseAssess();$("import").value="";$("dataArea").hidden=true;$("names").checked=true;scoreRows=[];$("scoreImport").value="";$("scoreRef").value="";$("scoreStatus").textContent="No assessment scores imported. The original archive has no CAT4, PTM or PTE numerical scores.";closeDetail();for(const id of ["metrics","matches","reports","questionResults","frequencies","compareSummary","questionText","shown","coverageChart","scoreSummary","scoreDistribution"])$(id).replaceChildren();for(const id of ["query","pupilQuery",...refFields.map(([id])=>id)])$(id).value="";$("academic").replaceChildren(new Option("All cohorts","all"));$("status").textContent="Choose your original OFS export.";controls();}
  function lock(msg){active=false;erase();$("workspace").hidden=true;$("gate").hidden=false;$("authState").textContent="Locked";$("authMessage").textContent=msg||"";}
- function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Passkey verified";controls();void loadCloud();}
+ function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Passkey verified";controls();assessControls();void loadCloud();}
  async function verified(){if(!auth)return false;try{const s=await auth.validateSession();return s?.method==="passkey";}catch{return false;}}
  async function recheck(){if(active&&!(await verified()))lock("Session expired or could not be verified. Reopen the export after signing in.");}
  $("login").onclick=async()=>{if(!auth)return lock("Shared passkey library unavailable.");$("login").disabled=true;try{await auth.passkeyLogin();if(!(await verified()))throw Error("A server-verified passkey session is required.");unlock();}catch(e){lock("Sign-in failed. "+String(e.message||e));}finally{$("login").disabled=false;}};
@@ -83,14 +110,20 @@
  function addMatch(x,withRanking=true){const a=el("article",undefined,"result"),h=el("div",undefined,"resultHead");h.append(el("strong",pupilLabel(x.p)),el("span",withRanking?x.matched.length+" / "+selected.size+" themes · "+x.records.length+" reports":x.records.length+" reports","muted"));a.append(h);if(withRanking){for(const id of x.matched){const t=el("span",themeLabel(id),"tag");a.append(t);}for(const id of x.matched)a.append(details(themeLabel(id),x.evidence[id],id));}a.append(details("Filtered reports",x.records));if(x.later.length){a.append(details("Later progress / independence mentions",x.follow));a.append(details("Later school / admissions references",x.dest));a.append(details("All later reports",x.later));}else a.append(el("p","No later year evidence in this export.","muted"));return a;}
  const columns=[
   {id:"name",label:"Pupil name",value:x=>pupilLabel(x.p)},
-  {id:"year",label:"School year",value:x=>Math.max(-1,...x.records.map(r=>r.year??-1))},
-  {id:"academic",label:"Academic year",value:x=>[...new Set(x.records.map(r=>r.academic).filter(Boolean))].sort().join(", ")},
+  {id:"year",label:"School year",value:x=>x.profile?x.profile.year:Math.max(-1,...x.records.map(r=>r.year??-1))},
+  {id:"academic",label:"Academic year",value:x=>x.profile?x.profile.academic:[...new Set(x.records.map(r=>r.academic).filter(Boolean))].sort().join(", ")},
   {id:"match",label:"Theme matches",value:x=>x.matched.length},
   {id:"themes",label:"Matched themes",value:x=>x.matched.map(themeLabel).join(", ")},
+  {id:"distance",label:"SAS distance",value:x=>x.distance??null},
   {id:"cat",label:"CAT4 overall SAS",value:x=>pupilScore(x,"CAT4 overall")},
+  {id:"vr",label:"CAT4 verbal",value:x=>pupilScore(x,"CAT4 verbal")},
+  {id:"nvr",label:"CAT4 non-verbal",value:x=>pupilScore(x,"CAT4 non-verbal")},
+  {id:"spatial",label:"CAT4 spatial",value:x=>pupilScore(x,"CAT4 spatial")},
   {id:"quant",label:"CAT4 quantitative",value:x=>pupilScore(x,"CAT4 quantitative")},
   {id:"ptmScore",label:"PTM SAS",value:x=>pupilScore(x,"PTM")},
   {id:"pteScore",label:"PTE SAS",value:x=>pupilScore(x,"PTE")},
+  {id:"passMean",label:"PASS average",value:x=>pupilPASS(x,"Average")},
+  {id:"passConfidence",label:"PASS confidence",value:x=>pupilPASS(x,"ConfInLearn")},
   {id:"reports",label:"Reports",value:x=>x.records.length},
   {id:"later",label:"Later reports",value:x=>x.later.length},
   {id:"progress",label:"Progress / independence",value:x=>x.follow.length},
@@ -98,20 +131,95 @@
   {id:"dest",label:"School references",value:x=>x.dest.length},
   {id:"id",label:"Pupil ID",value:x=>x.p.id}
  ];
- const defaults=["name","year","academic","match","cat","reports","later","history"];
+ const defaults=["name","year","academic","distance","cat","quant","ptmScore","pteScore","match","reports","later","history"];
  let layout=columns.map(c=>({id:c.id,visible:defaults.includes(c.id)})),sort=null,scoreRows=[];
  try{const saved=JSON.parse(localStorage.getItem("ofs.viewer.columns.v1")||"null");if(Array.isArray(saved)&&saved.length===columns.length&&new Set(saved.map(x=>x?.id)).size===columns.length&&saved.every(x=>columns.some(c=>c.id===x.id)&&typeof x.visible==="boolean"))layout=saved.map(x=>({id:x.id,visible:x.id==="name"||x.visible}));}catch{}
- function pupilScore(x,test){const years=[...new Set(x.records.map(r=>r.year).filter(y=>y!==null))];if(years.length!==1)return null;const a=scoreRows.filter(r=>r.id===x.p.id&&r.year===years[0]&&r.test===test&&($("academic").value==="all"||r.academic===$("academic").value));return a.length===1?a[0].score:null;}
+ function pupilScore(x,test){if(x.profile)return x.profile.scores[test]??null;const years=[...new Set(x.records.map(r=>r.year).filter(y=>y!==null))];if(years.length!==1)return null;const a=scoreRows.filter(r=>r.id===x.p.id&&r.year===years[0]&&r.test===test&&($("academic").value==="all"||r.academic===$("academic").value));return a.length===1?a[0].score:null;}
+ function pupilPASS(x,key){if(!assessments)return null;const years=x.profile?[x.profile.year]:[...new Set(x.records.map(r=>r.year).filter(y=>y!==null))];if(years.length!==1||years[0]===null)return null;const a=assessments.passRows.filter(r=>r.person.id===x.p.id&&r.schoolYear===years[0]&&Number.isFinite(r.scores[key])&&($("academic").value==="all"||r.periods.some(period=>periodAcademic(period)===$("academic").value)));return a.length?Number((a.reduce((s,r)=>s+r.scores[key],0)/a.length).toFixed(1)):null;}
+ function periodAcademic(period){const m=String(period).match(/^(Autumn|Spring|Summer) (20\d{2})$/);if(!m)return "";const y=Number(m[2]);return m[1]==="Autumn"?y+"–"+String(y+1).slice(-2):(y-1)+"–"+String(y).slice(-2);}
+ function assessmentHistory(person,body){
+  if(!assessments)return;const gl=assessments.glRows.filter(r=>r.person.id===person.id&&Object.keys(r.scores).length).sort((a,b)=>a.assessmentYear-b.assessmentYear),pass=assessments.passRows.filter(r=>r.person.id===person.id).sort((a,b)=>a.schoolYear-b.schoolYear);
+  if(!gl.length&&!pass.length)return;
+  const title=el("h3","Assessment timeline");body.append(title);
+  if(gl.length){const table=el("table",undefined,"pupilTable"),head=el("thead"),tr=el("tr");for(const label of ["Calendar year","School year","CAT4","Quant","VR","NVR","Spatial","PTM","PTE"]){const th=el("th",label);tr.append(th);}head.append(tr);table.append(head);const tbody=el("tbody");for(const r of gl){const row=el("tr");for(const v of [r.assessmentYear,r.schoolYear===null?"Unclear":yearLabel(r.schoolYear),r.scores["CAT4 overall"],r.scores["CAT4 quantitative"],r.scores["CAT4 verbal"],r.scores["CAT4 non-verbal"],r.scores["CAT4 spatial"],r.scores.PTM,r.scores.PTE])row.append(el("td",String(v??"—")));row.title=r.yearStatus;tbody.append(row);}table.append(tbody);const scroll=el("div",undefined,"tableScroll");scroll.append(table);body.append(scroll,el("p","GL school year inferred from the later register; hover or inspect Assessment explorer for confidence. Unclear years are never used for age-aligned matching.","muted"));}
+  if(pass.length){const d=el("details");d.open=true;d.append(el("summary","PASS profiles ("+pass.length+")"));for(const r of pass){const section=el("div",undefined,"evidence");section.append(el("strong",yearLabel(r.schoolYear)+" · "+r.periods.join(" / ")),el("p",r.dateStatus,"muted"));for(const [k,label] of M.passFields){const row=el("div",undefined,"coverageRow"),bar=document.createElement("progress");bar.max=100;bar.value=r.scores[k];row.append(el("span",label),bar,el("span",String(r.scores[k])));section.append(row);}d.append(section);}body.append(d);}
+ }
+ function applyReference(raw){
+  reference=null;
+  if(raw&&raw.schemaVersion===1&&raw.scores&&typeof raw.scores==="object"){
+   reference={currentSchoolYear:Number.isInteger(raw.currentSchoolYear)?raw.currentSchoolYear:null,currentAcademicYear:String(raw.currentAcademicYear||""),assessmentSchoolYear:Number.isInteger(raw.assessmentSchoolYear)?raw.assessmentSchoolYear:null,note:String(raw.note||""),scores:{}};
+   for(const [id,t] of refFields){const v=raw.scores[t];if(v&&Number.isFinite(v.value)&&v.value>=40&&v.value<=160){reference.scores[t]={value:v.value,status:["approximate","documented","reported"].includes(v.status)?v.status:"unverified",source:String(v.source||"")};$(id).value=String(v.value);}else $(id).value="";}
+   $("compareMethod").value="scores";sort=null;
+  }
+  updateReferenceNotice();
+ }
+ function referenceValue(t,include=true){
+  const f=refFields.find(x=>x[1]===t);if(!f)return null;const raw=$(f[0]).value.trim(),v=Number(raw);if(!raw||!Number.isFinite(v)||v<40||v>160)return null;
+  const origin=reference?.scores[t],status=origin&&origin.value===v?origin.status:"entered";
+  if(!include&&status==="approximate")return null;
+  return {value:v,status,source:origin&&origin.value===v?origin.source:"Entered in this session"};
+ }
+ function refValues(){return Object.fromEntries(refFields.map(([,t])=>[t,referenceValue(t,$("includeApprox").checked)?.value]).filter(([,v])=>Number.isFinite(v)));}
+ function refText(t){const r=referenceValue(t);return r?(r.status==="approximate"?"~":"")+r.value:"—";}
+ function updateReferenceNotice(){const labels=refFields.map(([,t])=>{const v=referenceValue(t);return v?t+" "+refText(t)+" ("+v.status+")":null;}).filter(Boolean);
+  const when=reference?("Current "+(reference.currentSchoolYear===null?"school year unknown":yearLabel(reference.currentSchoolYear))+" "+reference.currentAcademicYear+". "+(reference.assessmentSchoolYear===null?"Actual assessment school year unconfirmed; age-aligned comparison is exploratory.":"Assessment "+yearLabel(reference.assessmentSchoolYear)+". ")+reference.note):"Reference results entered here are not verified by this archive.";
+  $("referenceInfo").textContent=labels.length?labels.join(" · ")+" — "+when:"Load the private reference-inclusive assessment archive or enter Sai’s scores here.";
+ }
+ function profilesInFilter(){const f=filter();return M.scoreProfiles(scoreRows).filter(r=>(f.year==="all"||f.year==="unknown"&&r.year===null||String(r.year)===f.year)&&(f.academic==="all"||r.academic===f.academic));}
+ function profilePerson(id){const c=currentCohort?.peers.find(x=>x.id===id);if(c)return c;const p=data.pupils.find(x=>x.id===id);if(p)return p;return assessments?[...assessments.people.values()].find(x=>x.id===id):null;}
+ function profileMatch(profile,reportFilter=false){const p=profilePerson(profile.id);if(!p)return null;const f=filter(),records=M.filterRecords(p,{year:profile.year===null?"unknown":String(profile.year),academic:profile.academic||"all",term:reportFilter?f.term:"all",query:reportFilter?f.query:""});
+  const m=M.match(p,records,[...selected],profile.year??8);return {...m,profile};
+ }
+ function currentProfilesInFilter(){
+  if(!currentCohort||!$("showCurrent").checked)return [];
+  const f=filter();if(f.year!=="all"&&f.year!==String(currentCohort.schoolYear)||f.academic!=="all"&&f.academic!==currentCohort.academic)return [];
+  return currentCohort.peers.map(p=>({id:p.id,year:p.schoolYear,academic:p.academic,current:true,scores:p.usable,reported:p.scores,yearStatus:"Current school year; test date unconfirmed"}));
+ }
+ function currentScoreText(p,t){const r=p?.scores[t];return !r?"—":String(r.value)+(r.status==="uncertain"?"?":r.status==="calculated"?"*":"");}
+ function openCurrent(p){closeDetail();$("pupilTitle").textContent=pupilLabel(p)+" · current Year 5";const b=$("pupilBody");b.append(el("p",currentCohort.source,"currentNotice"),el("p",p.note),el("p","Reported maths (test type unconfirmed): "+(p.reportedMaths||"—"),"muted"));
+  const t=el("table",undefined,"pupilTable"),body=el("tbody");for(const test of M.scoreTypes){const tr=el("tr");tr.append(el("td",test),el("td",currentScoreText(p,test)),el("td",p.scores[test]?.status||"Not supplied"));body.append(tr);}t.append(body);b.append(t);$("pupilDetail").showModal();
+ }
+ function drawCurrentTable(container){
+  container.replaceChildren();const profiles=currentProfilesInFilter();if(!profiles.length)return;
+  const panel=el("div",undefined,"subpanel");panel.append(el("h3","Current Year 5 friends"),el("p",currentCohort.source+" Uncertain entries (?) are excluded from plots; calculated results (*) are not official overall scores. Missing tests stay blank.","muted"));
+  const table=el("table",undefined,"pupilTable"),head=el("thead"),hr=el("tr"),body=el("tbody");
+  for(const title of ["Pupil",...M.scoreTypes,"Maths note","Original note"])hr.append(el("th",title));head.append(hr);
+  const sr=el("tr",undefined,"saiRow");for(const v of ["Sai · reference",...M.scoreTypes.map(refText),"—","Reference profile"])sr.append(el("th",v));head.append(sr);table.append(head);
+  for(const profile of profiles){const p=profilePerson(profile.id),tr=el("tr",undefined,"currentRow"),cell=el("td"),b=el("button",pupilLabel(p),"nameLink");b.onclick=()=>openCurrent(p);cell.append(b);tr.append(cell);for(const test of M.scoreTypes)tr.append(el("td",currentScoreText(p,test)));tr.append(el("td",p.reportedMaths||"—"),el("td",p.note));body.append(tr);}
+  table.append(body);const wrap=el("div",undefined,"tableScroll");wrap.append(table);panel.append(wrap);container.append(panel);
+ }
+ function drawCurrentStrip(container,tests){
+  container.replaceChildren();const peers=currentProfilesInFilter().map(p=>profilePerson(p.id));if(!peers.length)return;
+  const panel=el("div",undefined,"subpanel");panel.append(el("h3","Current friends · available individual scores"),el("p","Orange = reported or calculated. A question mark is shown in the notes table instead of plotted. The green point is Sai. Not included in historical averages.","muted"));
+  for(const t of [...new Set(tests)]){const known=peers.filter(p=>Number.isFinite(p.usable[t])),ref=referenceValue(t);const section=el("div",undefined,"currentStrip");section.append(el("strong",t+" · "+known.length+"/"+peers.length+" current friends"));
+   const marks=[...(ref?[{label:"Sai",score:ref.value,current:false,reference:true}]:[]),...known.map(p=>({label:pupilLabel(p),score:p.usable[t],current:true,person:p}))];
+   if(!marks.length){section.append(el("p","No comparable score supplied.","muted"));panel.append(section);continue;}
+   for(const m of marks){const line=el("div",undefined,"stripRow"),label=m.person?el("button",m.label,"nameLink"):el("strong",m.label),svg=svgNode("svg",{viewBox:"0 0 240 16",role:"img","aria-label":m.label+" "+m.score}),x=10+(m.score-40)/120*220; if(m.person)label.onclick=()=>openCurrent(m.person);svg.append(svgNode("line",{x1:10,x2:230,y1:8,y2:8,class:"scoreGrid"}),svgNode("line",{x1:120,x2:120,y1:1,y2:15,class:"scoreNorm"}),svgNode("circle",{cx:x,cy:8,r:5,class:m.reference?"saiDot":"currentDot"}));line.append(label,svg,el("span",m.person?currentScoreText(m.person,t):refText(t)));section.append(line);}
+   panel.append(section);
+  }
+  container.append(panel);
+ }
+ function referenceRow(specs){const tr=el("tr",undefined,"saiRow"),byCol={cat:"CAT4 overall",quant:"CAT4 quantitative",vr:"CAT4 verbal",nvr:"CAT4 non-verbal",spatial:"CAT4 spatial",ptmScore:"PTM",pteScore:"PTE"};
+  for(const c of specs){const cell=el("th");cell.scope="col";cell.className="col-"+c.id;
+   if(c.id==="name"){const b=el("button","Sai · reference","nameLink");b.onclick=()=>{$("referenceDetails").open=true;$("referenceDetails").scrollIntoView({block:"center"});};cell.append(b);}
+   else if(byCol[c.id]){const v=referenceValue(byCol[c.id]);cell.textContent=refText(byCol[c.id]);if(v)cell.title=v.status+" · "+v.source;}
+   else if(c.id==="year")cell.textContent=reference?.assessmentSchoolYear===null?"Test year ?":reference?.assessmentSchoolYear!==undefined?yearLabel(reference.assessmentSchoolYear):"—";
+   else if(c.id==="academic")cell.textContent=reference?.currentAcademicYear?"Current "+reference.currentAcademicYear:"—";
+   else if(c.id==="distance")cell.textContent=Object.keys(refValues()).length?"0 (ref)":"—";
+   else cell.textContent="—";tr.append(cell);
+  }return tr;
+ }
  function saveLayout(){try{localStorage.setItem("ofs.viewer.columns.v1",JSON.stringify(layout));}catch{}}
  function closeDetail(){const d=$("pupilDetail");if(d.open)d.close();$("pupilTitle").textContent="Pupil reports";$("pupilBody").replaceChildren();}
  function renderColumns(){const list=$("columnList");list.replaceChildren();for(const [i,c] of layout.entries()){
   const row=el("div",undefined,"columnRow"),label=el("label",undefined,"toggle"),box=document.createElement("input");box.type="checkbox";box.checked=c.visible;box.disabled=c.id==="name";box.onchange=()=>{c.visible=box.checked;if(!c.visible&&sort?.id===c.id)sort=null;saveLayout();render();};label.append(box,document.createTextNode(columns.find(k=>k.id===c.id).label));
   const move=(direction,symbol)=>{const b=el("button",symbol);b.type="button";b.disabled=i+direction<0||i+direction>=layout.length;b.setAttribute("aria-label","Move "+columns.find(k=>k.id===c.id).label+(direction<0?" left":" right"));b.onclick=()=>{[layout[i],layout[i+direction]]=[layout[i+direction],layout[i]];saveLayout();renderColumns();render();};return b;};row.append(label,move(-1,"↑"),move(1,"↓"));list.append(row);
  }}
- function openDetail(x,mode){closeDetail();$("pupilTitle").textContent=pupilLabel(x.p)+" · report history";
+ function openDetail(x,mode){if(x.p.current){openCurrent(x.p);return;}closeDetail();$("pupilTitle").textContent=pupilLabel(x.p)+" · report history";
   const body=$("pupilBody");body.append(el("p","Selected evidence: "+x.records.length+" reports · Later reports: "+x.later.length,"muted"));
   const overview=el("div",undefined,"detailTrend");overview.append(el("strong","Nonblank report coverage, Reception to Year 8"),spark(x.p));body.append(overview);
   const measured=scoreRows.filter(r=>r.id===x.p.id).sort((a,b)=>a.year-b.year||a.test.localeCompare(b.test));if(measured.length){const section=el("details");section.open=true;section.append(el("summary","Imported standardised assessments ("+measured.length+")"));for(const r of measured)section.append(el("div",yearLabel(r.year)+" · "+r.academic+" · "+r.test+" · SAS "+r.score,"evidence"));body.append(section);}
+  scoreTrend(x.p,body);assessmentHistory(x.p,body);
   if(mode==="compare")for(const id of x.matched)body.append(details(themeLabel(id),x.evidence[id],id));
   const current=details("Selected reports",x.records);current.open=true;body.append(current);
   if(x.follow.length)body.append(details("Later progress / independence mentions",x.follow));
@@ -120,24 +228,38 @@
   body.append(details("All available historical reports",x.p.records));
   $("pupilDetail").showModal();
  }
+ function scoreTrend(p,body){
+  const series=M.scoreProfiles(scoreRows.filter(r=>r.id===p.id)).filter(r=>r.year!==null).sort((a,b)=>a.year-b.year);if(!series.length)return;
+  const section=el("div",undefined,"subpanel"),head=el("h3","Measured score history"),svg=svgNode("svg",{viewBox:"0 0 360 178",role:"img","aria-label":"Historical standardised scores by school year"}),styles=[["CAT4 overall","trendCat"],["PTM","trendMath"],["PTE","trendEnglish"]];
+  section.append(head);
+  for(const v of [40,60,80,100,120,140,160]){const y=15+(160-v)*1.15;svg.append(svgNode("line",{x1:32,x2:348,y1:y,y2:y,class:v===100?"scoreNorm":"scoreGrid"}),svgNode("text",{x:27,y:y+3,"text-anchor":"end",class:"plotTick"},v));}
+  for(let yr=0;yr<=8;yr++)svg.append(svgNode("text",{x:32+yr*39.5,y:171,"text-anchor":"middle",class:"plotTick"},yr===0?"R":yr));
+  const legend=el("div",undefined,"plotLegend");for(const [t,cls] of styles){const pts=series.filter(r=>Number.isFinite(r.scores[t])),label=el("span");label.append(el("i",undefined,cls),document.createTextNode(t));legend.append(label);if(!pts.length)continue;
+   if(pts.length>1)svg.append(svgNode("polyline",{points:pts.map(r=>(32+r.year*39.5)+","+(15+(160-r.scores[t])*1.15)).join(" "),class:"trendLine "+cls}));
+   for(const r of pts){const dot=svgNode("circle",{cx:32+r.year*39.5,cy:15+(160-r.scores[t])*1.15,r:3.7,class:"trendPoint "+cls});dot.append(svgNode("title",{},t+" · "+yearLabel(r.year)+" · "+r.scores[t]));svg.append(dot);}}
+  section.append(svg,legend,el("p","Lines connect observed tests only; missing years are not estimated.","muted"));body.append(section);
+ }
  function spark(p){const values=M.history(p),max=Math.max(1,...values),wrap=el("div",undefined,"spark"),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 108 28");svg.setAttribute("role","img");const summary=values.map((n,i)=>(i===0?"R":i)+": "+n).join(", ");svg.setAttribute("aria-label","Report counts: "+summary);const title=document.createElementNS(ns,"title");title.textContent=summary;svg.append(title);
   for(let i=0;i<values.length;i++){const rect=document.createElementNS(ns,"rect"),h=values[i]?Math.max(3,Math.round(values[i]/max*25)):1;rect.setAttribute("x",String(i*12+1));rect.setAttribute("y",String(27-h));rect.setAttribute("width","9");rect.setAttribute("height",String(h));rect.setAttribute("rx","1.5");rect.setAttribute("class",values[i]?"sparkBar":"sparkEmpty");svg.append(rect);}wrap.append(svg);return wrap;
  }
  function matchDots(x){const row=el("div",undefined,"matchDots");for(const id of selected){const d=el("span",undefined,x.matched.includes(id)?"dot hit":"dot");d.title=themeLabel(id)+(x.matched.includes(id)?": mentioned":": no mention");row.append(d);}row.append(el("span",x.matched.length+"/"+selected.size,"matchNum"));return row;}
  function tableView(container,rows,mode){
-  const specs=layout.filter(x=>x.visible).map(x=>columns.find(c=>c.id===x.id)).filter(c=>mode==="compare"||!["match","themes"].includes(c.id));
-  const s=sort&&specs.some(c=>c.id===sort.id)?sort:{id:mode==="compare"?"match":"name",dir:mode==="compare"?-1:1};
+  const specs=layout.filter(x=>x.visible||(x.id==="distance"&&mode==="compare"&&$("compareMethod").value==="scores")).map(x=>columns.find(c=>c.id===x.id)).filter(c=>mode==="compare"||!["match","themes","distance"].includes(c.id));
+  const s=sort&&specs.some(c=>c.id===sort.id)?sort:{id:mode==="compare"?($("compareMethod").value==="scores"?"distance":"match"):"name",dir:mode==="compare"&&$("compareMethod").value!=="scores"?-1:1};
   const spec=columns.find(c=>c.id===s.id);const sorted=[...rows].sort((a,b)=>{const av=spec.value(a),bv=spec.value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return -1;const v=typeof av==="number"?av-bv:String(av).localeCompare(String(bv),"en-GB",{numeric:true});return v*s.dir||(mode==="compare"?b.records.length-a.records.length:0)||pupilLabel(a.p).localeCompare(pupilLabel(b.p));});
-  container.replaceChildren();if(!sorted.length){container.append(el("p","No matching evidence in this filter."));return;}
-  const bar=el("div",undefined,"tableTop");bar.append(el("span",sorted.length+" pupils · click a name for reports","muted"));const cfg=el("button","Columns ↔");cfg.onclick=()=>{$("columnSettings").open=true;$("columnSettings").scrollIntoView({block:"center"});};bar.append(cfg);container.append(bar);
+  container.replaceChildren();if(!sorted.length&&mode!=="compare"){container.append(el("p","No matching evidence in this filter."));return;}
+  const bar=el("div",undefined,"tableTop");bar.append(el("span",sorted.length+" "+(mode==="compare"&&$("compareMethod").value==="scores"?"assessment observations":"pupils")+" · all results loaded · click a name for reports","muted"));const cfg=el("button","Columns ↔");cfg.onclick=()=>{$("columnSettings").open=true;$("columnSettings").scrollIntoView({block:"center"});};bar.append(cfg);container.append(bar);
   const scroll=el("div",undefined,"tableScroll"),table=el("table",undefined,"pupilTable"),thead=el("thead"),hr=el("tr"),tbody=el("tbody");
-  for(const c of specs){const th=el("th");th.scope="col";th.className="col-"+c.id;th.setAttribute("aria-sort",s.id===c.id?(s.dir===1?"ascending":"descending"):"none");const b=el("button",c.label+(s.id===c.id?(s.dir===1?" ↑":" ↓"):""));b.onclick=()=>{sort={id:c.id,dir:s.id===c.id?-s.dir:(["name","academic","themes","id"].includes(c.id)?1:-1)};render();};th.append(b);hr.append(th);}thead.append(hr);
-  for(const x of sorted.slice(0,limit)){const tr=el("tr");for(const c of specs){const td=el("td");td.className="col-"+c.id;
-   if(c.id==="name"){const b=el("button",pupilLabel(x.p),"nameLink");b.onclick=()=>openDetail(x,mode);td.append(b);}
+  for(const c of specs){const th=el("th");th.scope="col";th.className="col-"+c.id;th.setAttribute("aria-sort",s.id===c.id?(s.dir===1?"ascending":"descending"):"none");const b=el("button",c.label+(s.id===c.id?(s.dir===1?" ↑":" ↓"):""));b.onclick=()=>{sort={id:c.id,dir:s.id===c.id?-s.dir:(["name","academic","themes","id","distance"].includes(c.id)?1:-1)};render();};th.append(b);hr.append(th);}thead.append(hr);if(mode==="compare"){table.classList.add("comparisonTable");thead.append(referenceRow(specs));}
+  for(const x of sorted){const tr=el("tr",undefined,x.p.current?"currentRow":undefined);for(const c of specs){const td=el("td");td.className="col-"+c.id;
+   if(c.id==="name"){const b=el("button",pupilLabel(x.p),"nameLink");b.onclick=()=>openDetail(x,mode);td.append(b);if(x.p.current)td.append(el("small","Current · reported","currentTag"));}
+   else if(c.id==="year"&&x.profile){td.textContent=x.profile.year===null?"?":yearLabel(x.profile.year);td.title=x.profile.yearStatus||"";}
    else if(c.id==="year"){const ys=[...new Set(x.records.map(r=>r.year))].sort((a,b)=>(a??99)-(b??99));td.textContent=ys.map(y=>y===null?"?":y===0?"R":String(y)).join(", ");}
    else if(c.id==="history")td.append(spark(x.p));
-   else if(c.id==="match")td.append(matchDots(x));
+   else if(c.id==="match"){if(x.p.current)td.textContent="—";else td.append(matchDots(x));}
    else if(c.id==="themes"){for(const id of x.matched)td.append(el("span",themeLabel(id),"miniTag"));}
+   else if(c.id==="distance"){td.textContent=Number.isFinite(x.distance)?x.distance.toFixed(1).replace(/\.0$/,""):"—";}
+   else if(["cat","quant","vr","nvr","spatial","ptmScore","pteScore"].includes(c.id)&&mode==="compare"){const value=c.value(x);const t={cat:"CAT4 overall",quant:"CAT4 quantitative",vr:"CAT4 verbal",nvr:"CAT4 non-verbal",spatial:"CAT4 spatial",ptmScore:"PTM",pteScore:"PTE"}[c.id],rv=referenceValue(t);td.append(el("span",x.p.current?currentScoreText(x.p,t):value===null?"—":String(value)));if(rv&&Number.isFinite(value)){const d=value-rv.value;td.append(el("small",(rv.status==="approximate"?"~":"")+(d>0?"+":"")+Number(d.toFixed(1)),"scoreDelta"));}}
    else {const value=c.value(x);td.textContent=value===null||value===""?"—":String(value);}
    tr.append(td);}tbody.append(tr);}
   table.append(thead,tbody);scroll.append(table);container.append(scroll);
@@ -146,21 +268,76 @@
   const cohort=new Set(rows.map(x=>x.p.id)),coverage=$("coverageChart");coverage.replaceChildren();
   const byYear=Array.from({length:9},(_,y)=>({y,all:data.pupils.filter(p=>p.records.some(r=>r.year===y)).length,subset:data.pupils.filter(p=>cohort.has(p.id)&&p.records.some(r=>r.year===y)).length}));
   const max=Math.max(1,...byYear.map(x=>x.all));for(const x of byYear){const line=el("div",undefined,"coverageRow"),bars=el("div",undefined,"coverageBars");const p=document.createElement("progress");p.max=max;p.value=x.all;p.className="allBar";p.setAttribute("aria-label",x.all+" archive pupils");const q=document.createElement("progress");q.max=max;q.value=x.subset;q.setAttribute("aria-label",x.subset+" filtered pupils");bars.append(p,q);line.append(el("span",yearLabel(x.y)),bars,el("span",x.subset+" / "+x.all,"muted"));coverage.append(line);}
-  const type=$("scoreType").value,y=Number($("scoreYear").value),all=scoreRows.filter(x=>x.test===type&&x.year===y),academic=$("academic").value,subset=all.filter(x=>cohort.has(x.id)&&(academic==="all"||x.academic===academic));
-  const d=M.distribution(subset,all),summary=$("scoreSummary"),chart=$("scoreDistribution");summary.replaceChildren();chart.replaceChildren();
+  const type=$("scoreType").value,y=$("scoreYear").value,cal=$("scoreCalendar").value,all=scoreRows.filter(x=>x.test===type&&(y==="all"||x.year===Number(y))&&(cal==="all"||Number(x.assessmentYear||String(x.academic||"").slice(0,4))+(!x.assessmentYear?1:0)===Number(cal))),academic=$("academic").value,byGender=$("scoreSplit").value==="gender"&&!!assessments,subset=all.filter(x=>cohort.has(x.id)&&(academic==="all"||x.academic===academic)),leftRows=byGender?all.filter(r=>r.gender==="M"):subset,rightRows=byGender?all.filter(r=>r.gender==="F"):all,leftName=byGender?"Male":"Report-filtered",rightName=byGender?"Female":"All imported";
+  drawCurrentStrip($("currentDistribution"),[type]);
+  const d=M.distribution(leftRows,rightRows),summary=$("scoreSummary"),chart=$("scoreDistribution");summary.replaceChildren();chart.replaceChildren();
   const fmtMean=n=>n===null?"—":n.toFixed(1);
-  const tiles=el("div",undefined,"metrics");for(const [label,v] of [["Filtered mean SAS",d.left],["All imported mean SAS",d.right]]){const tile=el("div",undefined,"metric");tile.append(el("strong",fmtMean(v.mean)),el("span",label+" · n="+v.n+" · median "+fmtMean(v.median)));tiles.append(tile);}summary.append(tiles);
-  if(!all.length){chart.append(el("p","No measured "+type+" scores for "+yearLabel(y)+". Import real assessment results to populate the chart.","muted"));return;}
-  const header=el("div",undefined,"pyramidHead");header.append(el("strong","Filtered pupils"),el("span","SAS"),el("strong","All imported pupils"));chart.append(header);
-  const maxPct=Math.max(10,...d.bands.flatMap(x=>[x.lp,x.rp])),raw=$("scoreRef").value.trim(),ref=raw===""?null:Number(raw);
-  for(const b of d.bands){const row=el("div",undefined,"pyramidRow"),left=el("div",undefined,"pyramidLeft"),right=el("div",undefined,"pyramidRight"),make=(n,pct)=>{const p=document.createElement("progress");p.max=maxPct;p.value=pct;p.setAttribute("aria-label",n+" pupils, "+pct.toFixed(1)+" percent");return p;};
+  const tiles=el("div",undefined,"metrics");for(const [label,v] of [[leftName+" mean SAS",d.left],[rightName+" mean SAS",d.right]]){const tile=el("div",undefined,"metric");tile.append(el("strong",fmtMean(v.mean)),el("span",label+" · n="+v.n+" · median "+fmtMean(v.median)));tiles.append(tile);}const overall=M.stats(all),total=el("div",undefined,"metric");total.append(el("strong",fmtMean(overall.mean)),el("span","Overall mean SAS · n="+overall.n+" · median "+fmtMean(overall.median)));tiles.prepend(total);summary.append(tiles);
+  if(!all.length){chart.append(el("p","No measured "+type+" scores for "+(y==="all"?"all years":yearLabel(Number(y)))+". Import real assessment results to populate the chart.","muted"));return;}
+  const header=el("div",undefined,"pyramidHead");header.append(el("strong",leftName+" (n="+d.left.n+")"),el("span","SAS"),el("strong",rightName+" (n="+d.right.n+")"));chart.append(header);
+  const maxPct=Math.max(10,...d.bands.flatMap(x=>[x.lp,x.rp])),raw=$("scoreRef").value.trim(),ref=raw===""?referenceValue(type,$("includeApprox").checked)?.value??null:Number(raw);
+  for(const b of d.bands){const row=el("div",undefined,"pyramidRow"),left=el("div",undefined,"pyramidLeft"),right=el("div",undefined,"pyramidRight"),make=(n,pct)=>{const p=document.createElement("progress");p.max=maxPct;p.value=pct;p.setAttribute("aria-label",n+" scores, "+pct.toFixed(1)+" percent");return p;};
    left.append(el("span",b.l+" · "+b.lp.toFixed(0)+"%","barValue"),make(b.l,b.lp));right.append(make(b.r,b.rp),el("span",b.rp.toFixed(0)+"% · "+b.r,"barValue"));const centre=el("div",b.label,"pyramidAxis");
    if(ref!==null&&ref>=40&&ref<=160&&ref>=b.lo&&ref<b.hi){centre.append(el("small","Ref "+ref));centre.classList.add("referenceBand");}
    if(d.left.mean!==null&&d.left.mean>=b.lo&&d.left.mean<b.hi)centre.append(el("small","L mean"));if(d.right.mean!==null&&d.right.mean>=b.lo&&d.right.mean<b.hi)centre.append(el("small","R mean"));
    row.append(left,centre,right);chart.append(row);}
   chart.append(el("p","Shared horizontal scale: 0% at the centre; "+maxPct.toFixed(0)+"% at each outer edge. Percentages are within each group's scored sample.","muted"));
  }
- function buildChoices(){const container=$("themeChoices");for(const t of M.themes){const b=el("button",t.label);b.type="button";b.title=t.desc;b.setAttribute("aria-pressed",String(selected.has(t.id)));b.onclick=()=>{selected.has(t.id)?selected.delete(t.id):selected.add(t.id);b.setAttribute("aria-pressed",String(selected.has(t.id)));limit=30;render();};container.append(b);$("exploreTheme").append(new Option(t.label,t.id));}}
+ function svgNode(tag,attrs={},content){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(content!==undefined)n.textContent=content;return n;}
+ function openProfile(profile){const x=profileMatch(profile);if(x)openDetail(x,"scores");}
+ function drawSpatial(){
+  const plot=$("scatterPlot"),nearest=$("nearestList"),gaps=$("referenceGaps"),point=$("pointDetails");for(const node of [plot,nearest,gaps,point,$("mapMetrics")])node.replaceChildren();
+  const xt=$("axisX").value,yt=$("axisY").value,refs=refValues(),rx=refs[xt],ry=refs[yt],hasRef=Number.isFinite(rx)&&Number.isFinite(ry),radius=Number($("radius").value);
+  const historical=profilesInFilter(),current=currentProfilesInFilter(),all=[...historical,...current],complete=all.filter(p=>Number.isFinite(p.scores[xt])&&Number.isFinite(p.scores[yt])).map(p=>({...p,x:p.scores[xt],y:p.scores[yt],d:M.pairDistance(p.scores[xt],p.scores[yt],rx,ry)}));
+  drawCurrentStrip($("currentAxisStrip"),[xt,yt]);
+  const ranked=hasRef?[...complete].sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id)):[],near=ranked.filter(p=>p.d<=radius);
+  $("mapReference").textContent=hasRef?"Sai: "+xt+" "+refText(xt)+" · "+yt+" "+refText(yt)+(reference?.assessmentSchoolYear===null?" · actual testing school year unconfirmed.":""):"Enter or enable both selected reference scores to show the green Sai point and rank neighbours.";
+  $("mapMetrics").append(metric("Historical plotted",complete.filter(p=>!p.current).length),metric("Current friends plotted",complete.filter(p=>p.current).length),metric("Missing either axis",all.length-complete.length));
+  if(hasRef)$("mapMetrics").append(metric("Within "+radius+" SAS points",near.length));
+  $("mapCoverage").textContent=complete.length+" of "+all.length+" assessment observations have both axis scores. "+(filter().year==="all"?"Repeated testing years are separate observations. ":"")+"Equal score pairs overlap; tap a point to list every pupil at that location.";
+  if(!complete.length&&!hasRef){plot.append(el("p","Load measured assessments to populate the plot.","muted"));return 0;}
+  const loX=hasRef&&$("mapZoom").value==="near"?Math.max(40,Math.floor((rx-30)/10)*10):40,hiX=hasRef&&$("mapZoom").value==="near"?Math.min(160,Math.ceil((rx+30)/10)*10):160,loY=hasRef&&$("mapZoom").value==="near"?Math.max(40,Math.floor((ry-30)/10)*10):40,hiY=hasRef&&$("mapZoom").value==="near"?Math.min(160,Math.ceil((ry+30)/10)*10):160;
+  const W=640,H=430,L=64,T=18,R=18,B=55,pw=W-L-R,ph=H-T-B,X=x=>L+(x-loX)/(hiX-loX)*pw,Y=y=>T+(hiY-y)/(hiY-loY)*ph;
+  const svg=svgNode("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":xt+" versus "+yt+" scatter plot"});
+  const clip=svgNode("clipPath",{id:"scorePlotClip"});clip.append(svgNode("rect",{x:L,y:T,width:pw,height:ph}));const defs=svgNode("defs");defs.append(clip);svg.append(defs);
+  for(let v=loX;v<=hiX;v+=10){svg.append(svgNode("line",{x1:X(v),y1:T,x2:X(v),y2:T+ph,class:v===100?"scoreNorm":"scoreGrid"}),svgNode("text",{x:X(v),y:H-B+16,"text-anchor":"middle",class:"plotTick"},v));}
+  for(let v=loY;v<=hiY;v+=10){svg.append(svgNode("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),class:v===100?"scoreNorm":"scoreGrid"}),svgNode("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",class:"plotTick"},v));}
+  svg.append(svgNode("rect",{x:L,y:T,width:pw,height:ph,class:"scoreOutline"}),svgNode("text",{x:L+pw/2,y:H-10,"text-anchor":"middle",class:"plotAxis"},xt+" (SAS)"),svgNode("text",{x:15,y:T+ph/2,transform:"rotate(-90 15 "+(T+ph/2)+")","text-anchor":"middle",class:"plotAxis"},yt+" (SAS)"));
+  const points=svgNode("g",{"clip-path":"url(#scorePlotClip)"});svg.append(points);
+  if(hasRef){points.append(svgNode("ellipse",{cx:X(rx),cy:Y(ry),rx:radius*pw/(hiX-loX),ry:radius*ph/(hiY-loY),class:"neighbourRing"}),svgNode("line",{x1:X(rx),y1:T,x2:X(rx),y2:T+ph,class:"refCrosshair"}),svgNode("line",{x1:L,y1:Y(ry),x2:W-R,y2:Y(ry),class:"refCrosshair"}));}
+  const groups=new Map();for(const p of complete){if(p.x<loX||p.x>hiX||p.y<loY||p.y>hiY)continue;const k=p.x+"|"+p.y;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);}
+  const pointInfo=(list)=>{point.replaceChildren(el("h3",xt+" "+list[0].x+" · "+yt+" "+list[0].y));for(const p of list){const person=profilePerson(p.id),b=el("button",(person?pupilLabel(person):p.id)+(p.current?" · current, reported":"")+" · "+yearLabel(p.year)+" · "+p.academic+(p.d===null?"":" · distance "+p.d.toFixed(1)),"pointChoice");b.onclick=()=>openProfile(p);point.append(b);}};
+  for(const list of groups.values()){const p=list[0],dot=svgNode("circle",{cx:X(p.x),cy:Y(p.y),r:Math.min(8,3.7+Math.log2(list.length)*1.3),class:list.some(x=>x.current)?"currentDot":p.d!==null&&p.d<=radius?"historicalDot closeDot":"historicalDot",tabindex:0,role:"button","aria-label":list.length+" observations: "+xt+" "+p.x+", "+yt+" "+p.y});dot.append(svgNode("title",{},list.map(r=>{const pp=profilePerson(r.id);return (pp?pupilLabel(pp):r.id)+" · "+r.academic;}).join("\n")));dot.addEventListener("click",()=>pointInfo(list));dot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pointInfo(list);}});points.append(dot);}
+  if(hasRef){const sai=svgNode("circle",{cx:X(rx),cy:Y(ry),r:7,class:"saiDot",tabindex:0,role:"button","aria-label":"Sai reference: "+rx+", "+ry});sai.append(svgNode("title",{},"Sai reference · "+refText(xt)+", "+refText(yt)));const activate=()=>{const overlapping=groups.get(rx+"|"+ry);if(overlapping){pointInfo(overlapping);point.prepend(el("p","Sai’s reference overlaps these historical observations.","referenceNotice"));}else point.replaceChildren(el("p","Sai · "+xt+" "+refText(xt)+" · "+yt+" "+refText(yt),"referenceNotice"));};sai.addEventListener("click",activate);sai.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});points.append(sai);svg.append(svgNode("text",{x:Math.min(W-52,Math.max(L+8,X(rx)+10)),y:Math.max(T+13,Y(ry)-12),class:"saiPlotLabel"},"Sai"));}
+  plot.append(svg);
+  const legend=el("div",undefined,"plotLegend");for(const [cls,txt] of [["legendSai","Sai reference"],["legendNear","Within "+radius+" points"],["legendAll","Historical pupils"],["legendCurrent","Current friends (reported)"]]){const item=el("span"),marker=el("i",undefined,cls);item.append(marker,document.createTextNode(txt));legend.append(item);}plot.append(legend);
+  if(groups.size<complete.length&&$("mapZoom").value==="near")$("mapCoverage").append(document.createTextNode(" Zoom hides points outside the displayed range; counts and ranking still cover the full cohort."));
+  if(!hasRef)nearest.append(el("p","Both reference axis values are required.","muted"));
+  else if(!ranked.length)nearest.append(el("p","No historical observations have both selected scores.","muted"));
+  else{const table=el("table",undefined,"pupilTable"),head=el("thead"),h=el("tr"),body=el("tbody");for(const label of ["Pupil","Year / cohort",xt,yt,"Distance"]){h.append(el("th",label));}head.append(h);const sr=el("tr",undefined,"saiRow");for(const v of ["Sai · reference","Test year "+(reference?.assessmentSchoolYear??"?"),refText(xt),refText(yt),"0"])sr.append(el("th",String(v)));head.append(sr);table.append(head);
+   for(const p of ranked.slice(0,10)){const tr=el("tr",undefined,p.current?"currentRow":undefined),td=el("td"),person=profilePerson(p.id),b=el("button",person?pupilLabel(person):p.id,"nameLink");b.onclick=()=>openProfile(p);td.append(b);tr.append(td);for(const v of [yearLabel(p.year)+" · "+p.academic,p.x,p.y,p.d.toFixed(1)])tr.append(el("td",String(v)));body.append(tr);}table.append(body);const wrap=el("div",undefined,"tableScroll");wrap.append(table);nearest.append(wrap,el("p","Top ten on these axes; every comparable observation is available in the score comparison table.","muted"));}
+  for(const t of M.scoreTypes){const ref=referenceValue(t,$("includeApprox").checked),values=historical.map(p=>p.scores[t]).filter(Number.isFinite);if(!values.length)continue;const mean=values.reduce((s,v)=>s+v,0)/values.length,pos=ref?M.referencePosition(values,ref.value):null;const row=el("div",undefined,"gapRow"),lab=el("div");lab.append(el("strong",t),el("small","Historical mean "+mean.toFixed(1)+" · n="+values.length,"muted"));
+   const chart=svgNode("svg",{viewBox:"0 0 240 25",role:"img","aria-label":t+" mean "+mean.toFixed(1)+(ref?", Sai "+refText(t):"")});chart.append(svgNode("line",{x1:10,x2:230,y1:12,y2:12,class:"scoreGrid"}),svgNode("line",{x1:120,x2:120,y1:3,y2:22,class:"scoreNorm"}));const gx=v=>10+(v-40)/120*220;chart.append(svgNode("circle",{cx:gx(mean),cy:12,r:5,class:"historicalDot closeDot"}));if(ref)chart.append(svgNode("circle",{cx:gx(ref.value),cy:12,r:5,class:"saiDot"}));row.append(lab,chart,el("div",ref?"Sai "+refText(t)+" · "+(ref.value-mean>=0?"+":"")+(ref.value-mean).toFixed(1)+" SAS · "+pos.toFixed(0)+"th sample percentile":"Sai —","gapValue"));gaps.append(row);}
+  return complete.length;
+ }
+ function drawAssessmentExplorer(){
+  const container=$("assessmentResults"),chart=$("passChart");container.replaceChildren();chart.replaceChildren();
+  if(!assessments){$("assessmentSummary").textContent="No consolidated assessment archive loaded. Use the upload controls above.";return 0;}
+  const pass=$("assessmentKind").value==="pass",y=$("assessmentYear").value,period=$("assessmentPeriod").value,gender=$("assessmentGender").value,q=$("assessmentSearch").value.trim().toLowerCase();
+  const rows=(pass?assessments.passRows:assessments.glRows).filter(r=>(y==="all"||y==="unknown"&&r.schoolYear===null||String(r.schoolYear)===y)&&(gender==="all"||r.person.gender===gender)&&(!q||r.person.name.toLowerCase().includes(q)||r.person.id.toLowerCase().includes(q))&&(period==="all"||(pass?r.periods.includes(period):String(r.assessmentYear)===period))&&(pass||!$("assessmentMeasured").checked||Object.keys(r.scores).length));
+  $("assessmentSummary").textContent=fmt(rows.length)+" "+(pass?"distinct PASS profiles":"GL assessment rows")+" · "+fmt(new Set(rows.map(r=>r.person.id)).size)+" assessment identities. Names with ambiguous register cohorts are kept separate.";
+  const col=[["name","Pupil",r=>pupilLabel(r.person)],["gender","Gender",r=>r.person.gender],["schoolYear","Test school year",r=>r.schoolYear],["period",pass?"Source periods":"Assessment year",r=>pass?r.periods.join(" / "):r.assessmentYear],... (pass?M.passFields.map(([k,l])=>[k,l,r=>r.scores[k]]):M.scoreTypes.map(t=>[t,t,r=>r.scores[t]])),...(!pass?[["pteCat","PTE category",r=>r.pteCategory],["ptmCat","PTM category",r=>r.ptmCategory],["register","Register year",r=>r.registerYear],["form","Form",r=>r.form]]:[]),["status",pass?"Timing note":"Year confidence",r=>pass?r.dateStatus:r.yearStatus],["identity","Identity link",r=>r.person.identityStatus]];
+  const selectedCol=col.find(c=>c[0]===assessmentSort.key)||col[0];
+  rows.sort((a,b)=>{const av=selectedCol[2](a),bv=selectedCol[2](b);if(av==null&&bv!=null)return 1;if(bv==null&&av!=null)return -1;return (typeof av==="number"&&typeof bv==="number"?av-bv:String(av??"").localeCompare(String(bv??"")))*assessmentSort.dir||a.person.name.localeCompare(b.person.name);});
+  if(pass&&rows.length){chart.append(el("h3","Average PASS factor values in selected profiles"));for(const [key,label] of M.passFields){const mean=rows.reduce((n,r)=>n+r.scores[key],0)/rows.length,line=el("div",undefined,"passFactor"),bar=document.createElement("progress");bar.max=100;bar.value=mean;line.append(el("span",label),bar,el("span",mean.toFixed(1)));chart.append(line);}chart.append(el("p","As-exported PASS values, not CAT4 SAS or measured attainment. Each distinct profile is one observation.","muted"));}
+  if(!pass&&rows.length){const metrics=el("div",undefined,"metrics");for(const t of ["CAT4 overall","PTM","PTE"]){const v=M.stats(rows.filter(r=>Number.isFinite(r.scores[t])).map(r=>({score:r.scores[t]}))),tile=el("div",undefined,"metric");tile.append(el("strong",v.mean===null?"—":v.mean.toFixed(1)),el("span",t+" mean SAS · n="+v.n));metrics.append(tile);}chart.append(metrics);}
+  if(!rows.length)return 0;
+  const sc=el("div",undefined,"tableScroll"),table=el("table",undefined,"pupilTable"),head=el("thead"),tr=el("tr"),body=el("tbody");for(const [key,label] of col){const th=el("th"),b=el("button",label+(selectedCol[0]===key?(assessmentSort.dir===1?" ↑":" ↓"):""));th.setAttribute("aria-sort",selectedCol[0]===key?(assessmentSort.dir===1?"ascending":"descending"):"none");b.onclick=()=>{assessmentSort={key,dir:assessmentSort.key===key?-assessmentSort.dir:1};render();};th.append(b);tr.append(th);}head.append(tr);
+  for(const r of rows){const line=el("tr");for(const [key,label,value] of col){const td=el("td"),v=value(r);if(key==="name"){const b=el("button",pupilLabel(r.person)+(r.person.identityStatus.startsWith("ambiguous")?" · register "+(r.person.registerYear??"?"):""),"nameLink");b.onclick=()=>{closeDetail();$("pupilTitle").textContent=pupilLabel(r.person)+" · assessments";const target=$("pupilBody");target.append(el("p",r.person.identityStatus,"muted"));scoreTrend(r.person,target);assessmentHistory(r.person,target);if(r.person.records.length)target.append(details("Linked historical reports",r.person.records));$("pupilDetail").showModal();};td.append(b);}else td.textContent=key==="schoolYear"?(v===null?"Unclear":yearLabel(v)):String(v??"—");line.append(td);}body.append(line);}
+  table.append(head,body);sc.append(table);container.append(sc);return rows.length;
+ }
+ function updateAssessmentPeriods(){const s=$("assessmentPeriod"),pass=$("assessmentKind").value==="pass";s.replaceChildren(new Option("All periods","all"));for(const period of pass?["Spring 2020","Autumn 2020","Summer 2021","Autumn 2021","Autumn 2022"]:["2019","2020","2021"])s.append(new Option(period,period));}
+ function buildChoices(){const container=$("themeChoices");for(const t of M.themes){const b=el("button",t.label);b.type="button";b.title=t.desc;b.setAttribute("aria-pressed",String(selected.has(t.id)));b.onclick=()=>{selected.has(t.id)?selected.delete(t.id):selected.add(t.id);b.setAttribute("aria-pressed",String(selected.has(t.id)));render();};container.append(b);$("exploreTheme").append(new Option(t.label,t.id));}}
  const qs=[
   {id:"supportIndependent",title:"Guidance → later independence",description:"Earlier support mentions followed by a later higher-year report mentioning independent work. This is a descriptive sequence, not proof of an intervention effect.",first:["support"],later:["independent"]},
   {id:"mathsProgress",title:"Maths foundations → later progress",description:"Maths-foundation mentions followed by later reports explicitly describing progress, in any subject. Read the reports to determine whether progress concerned maths.",first:["number"],later:["progress"]},
@@ -177,15 +354,23 @@
   const mk=x=>M.match(x.p,x.records,[...selected],y??Math.max(...x.records.map(r=>r.year??8)));
   let count=0;
   if(view==="compare"){
-   const ranked=rows.map(mk).filter(x=>x.matched.length).sort((a,b)=>b.matched.length-a.matched.length||b.records.length-a.records.length||a.p.id.localeCompare(b.p.id));
-   $("compareSummary").textContent=selected.size?fmt(ranked.length)+" pupils have at least one selected theme. "+(y===null?"Select a school year for age-aligned matching.":"Comparison is limited to "+yearLabel(y)+".")+" Ties favour greater report coverage, not greater ability.":"Choose at least one theme.";
-   tableView($("matches"),ranked,"compare");count=ranked.length;
+   let ranked=rows.map(mk).sort((a,b)=>b.matched.length-a.matched.length||b.records.length-a.records.length||a.p.id.localeCompare(b.p.id));
+   $("compareSummary").textContent=selected.size?fmt(ranked.filter(x=>x.matched.length).length)+" of "+fmt(ranked.length)+" pupils mention at least one selected theme; all are shown. "+(y===null?"Select a school year for age-aligned matching.":"Comparison is limited to "+yearLabel(y)+".")+" Ties favour greater report coverage, not greater ability.":"Choose at least one theme.";
+   if($("compareMethod").value==="scores"){
+    const refs=refValues(),hasReportFilter=f.term!=="all"||!!f.query.trim();
+    ranked=[...profilesInFilter(),...(!hasReportFilter?currentProfilesInFilter():[])].map(r=>profileMatch(r,true)).filter(x=>x&&(!hasReportFilter||x.records.length)).map(x=>({...x,distance:M.scoreDistance(x.profile.scores,refs)}));
+    const n=ranked.filter(x=>x.distance!==null).length;
+    $("compareSummary").textContent=ranked.length+" assessment observations · "+n+" have all "+Object.keys(refs).length+" selected reference tests. All observations shown; incomplete profiles sort last. Mean absolute SAS difference; smaller is closer. "+(f.year==="all"?"Multiple school years may include the same pupil more than once. ":"")+(!Object.keys(refs).length?"Enter reference scores to calculate distances. ":"")+(reference?.assessmentSchoolYear===null?"Sai’s actual test school year is unconfirmed; comparison is exploratory.":"");
+   }
+   tableView($("matches"),ranked,"compare");drawCurrentTable($("currentComparison"));count=ranked.length;
   }else if(view==="explore"){
    const t=$("exploreTheme").value,q=$("pupilQuery").value.trim().toLowerCase();
    const filtered=rows.filter(x=>!q||x.p.id.toLowerCase().includes(q)||x.p.name.toLowerCase().includes(q)).map(x=>({...x,records:x.records.filter(r=>!t||r.hits[t])})).filter(x=>x.records.length);
    tableView($("reports"),filtered.map(mk),"explore");count=filtered.length;
+  }else if(view==="spatial"){count=drawSpatial();
   }else if(view==="charts"){
    drawCharts(rows);count=0;
+  }else if(view==="assessments"){count=drawAssessmentExplorer();
   }else{
    const custom=question==="custom", first=$("firstTheme").value, after=$("laterTheme").value, laterYear=$("laterYear").value; const q=custom?{first:first?[first]:[],later:after?[after]:[],description:"Custom question: "+(first?themeLabel(first):"any earlier report")+(after?" → "+themeLabel(after):"")+(after&&laterYear!=="all"?" in Year "+laterYear:"")+". Mentions are evidence for review, not an attainment measure."}:qs.find(x=>x.id===question),found=[];let eligible=0,observed=0;
    for(const x of rows){
@@ -201,25 +386,33 @@
    const freqs=M.themes.map(t=>({t,n:rows.filter(x=>x.records.some(r=>r.hits[t.id])).length})).sort((a,b)=>b.n-a.n);
    $("frequencies").replaceChildren(...freqs.map(({t,n})=>{const box=el("div",undefined,"frequency"),bar=el("div",undefined,"bar"),meter=document.createElement("progress");meter.max=Math.max(1,rows.length);meter.value=n;meter.setAttribute("aria-label",t.label);box.append(el("span",t.label),meter,el("span",n+" / "+rows.length));return box;}));
   }
-  $("columnSettings").hidden=view==="charts";$("resultFooter").hidden=view==="charts";$("more").hidden=count<=limit;$("shown").textContent="Showing "+Math.min(count,limit)+" of "+count+" pupils";
+  $("columnSettings").hidden=["charts","assessments","spatial"].includes(view);$("resultFooter").hidden=["charts","spatial"].includes(view);$("shown").textContent="All "+count+((view==="assessments"||view==="compare"&&$("compareMethod").value==="scores")?" assessment observations":" pupils")+" shown";
  }
  buildChoices();
  renderColumns();
  $("resetColumns").onclick=()=>{layout=columns.map(c=>({id:c.id,visible:defaults.includes(c.id)}));sort=null;saveLayout();renderColumns();render();};
  $("closeDetail").onclick=closeDetail;$("pupilDetail").addEventListener("close",()=>{$("pupilTitle").textContent="Pupil reports";$("pupilBody").replaceChildren();});
- for(const t of M.scoreTypes)$("scoreType").append(new Option(t,t));for(let y=0;y<=8;y++)$("scoreYear").append(new Option(yearLabel(y),String(y)));$("scoreYear").value="5";
- for(const id of ["scoreType","scoreYear","scoreRef"])$(id).addEventListener(id==="scoreRef"?"input":"change",render);
+ for(const t of M.scoreTypes)$("scoreType").append(new Option(t,t));$("scoreYear").append(new Option("All test school years","all"));for(let y=0;y<=8;y++){$("scoreYear").append(new Option(yearLabel(y),String(y)));$("assessmentYear").append(new Option(yearLabel(y),String(y)));}$("assessmentYear").append(new Option("Unclear year","unknown"));$("scoreYear").value="5";updateAssessmentPeriods();
+ for(const id of ["scoreType","scoreYear","scoreRef","scoreSplit","scoreCalendar"])$(id).addEventListener(id==="scoreRef"?"input":"change",render);
+ $("bundleImport").onchange=()=>{const f=$("bundleImport").files[0];$("bundleImport").value="";void importAssessmentBundle(f);};$("saveAssess").onclick=saveAssessments;$("loadAssess").onclick=loadAssessments;
+ $("assessmentKind").onchange=()=>{updateAssessmentPeriods();assessmentSort={key:"name",dir:1};render();};for(const id of ["assessmentYear","assessmentPeriod","assessmentSearch","assessmentGender","assessmentMeasured"])$(id).addEventListener(id==="assessmentSearch"?"input":"change",()=>{render();});
+ $("compareMethod").onchange=()=>{sort=null;if($("compareMethod").value==="scores")$("referenceDetails").open=true;render();};for(const [id] of refFields)$(id).addEventListener("input",()=>{sort=null;updateReferenceNotice();render();});$("includeApprox").onchange=()=>{sort=null;render();};
+ function changeView(name){document.querySelector('[data-view="'+name+'"]').click();}
+ $("openSpatial").onclick=()=>changeView("spatial");$("editReference").onclick=()=>{$("referenceDetails").open=true;$("referenceDetails").scrollIntoView({block:"center"});};$("spatialReference").onclick=()=>{changeView("compare");$("editReference").click();};
+ for(const id of ["axisX","axisY"])for(const t of M.scoreTypes)$(id).append(new Option(t,t));$("axisX").value="CAT4 overall";$("axisY").value="CAT4 quantitative";for(const id of ["axisX","axisY","radius","mapZoom"])$(id).onchange=render;
+ for(const [label,x,y] of [["Overall × quantitative","CAT4 overall","CAT4 quantitative"],["Maths × English","PTM","PTE"],["Quantitative × verbal","CAT4 quantitative","CAT4 verbal"],["CAT4 × maths","CAT4 overall","PTM"],["CAT4 × English","CAT4 overall","PTE"]]){const b=el("button",label);b.onclick=()=>{$("axisX").value=x;$("axisY").value=y;render();};$("mapPresets").append(b);}
+
  $("scoreImport").onchange=async()=>{const f=$("scoreImport").files[0];$("scoreImport").value="";if(!f||!active||!data)return;const token=epoch;
-  try{if(f.size>5*1024*1024)throw Error("Assessment file exceeds 5 MB.");if(!(await verified())){if(token===epoch)lock("Sign in again.");return;}const text=await f.text();if(token!==epoch||!active)return;const imported=M.importScores(text,data.pupils);scoreRows=imported.rows;$("scoreStatus").textContent=imported.rows.length+" measured scores imported · "+imported.unmatched+" unmatched/ambiguous names skipped · "+imported.duplicates+" duplicate rows ignored. This import is held in memory only.";render();}catch(e){if(active&&token===epoch)$("scoreStatus").textContent="Import failed: "+e.message+" Previous scores, if any, unchanged.";}
+  try{if(f.size>5*1024*1024)throw Error("Assessment file exceeds 5 MB.");if(!(await verified())){if(token===epoch)lock("Sign in again.");return;}const text=await f.text();if(token!==epoch||!active)return;if(assessments)throw Error("Consolidated assessments already loaded; use the verified archive instead of mixing datasets.");const imported=M.importScores(text,data.pupils);scoreRows=imported.rows;$("scoreStatus").textContent=imported.rows.length+" measured scores imported · "+imported.unmatched+" unmatched/ambiguous names skipped · "+imported.duplicates+" duplicate rows ignored. This import is held in memory only.";render();}catch(e){if(active&&token===epoch)$("scoreStatus").textContent="Import failed: "+e.message+" Previous scores, if any, unchanged.";}
  };
  $("scoreTemplate").onclick=()=>{const url=URL.createObjectURL(new Blob(["pupil,schoolYear,academicYear,test,score\n"],{type:"text/csv"})),a=el("a");a.href=url;a.download="ofs-assessment-template.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
- for(const t of M.themes){$("firstTheme").append(new Option(t.label,t.id));$("laterTheme").append(new Option(t.label,t.id));} $("firstTheme").value="support";$("laterTheme").value="independent";$("askCustom").onclick=()=>{question="custom";for(const x of $("presets").children)x.setAttribute("aria-pressed","false");limit=30;render();};
- for(const q of qs){const b=el("button",q.title);b.setAttribute("aria-pressed",String(q.id===question));b.onclick=()=>{question=q.id;for(const x of $("presets").children)x.setAttribute("aria-pressed",String(x===b));limit=30;render();};$("presets").append(b);}
- for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>{closeDetail();view=b.dataset.view;sort=null;for(const x of document.querySelectorAll("[data-view]"))x.setAttribute("aria-selected",String(x===b));for(const x of document.querySelectorAll(".view"))x.hidden=x.id!==view;limit=30;render();};
- for(const id of ["year","term","academic","query","pupilQuery","exploreTheme","names"])$(id).addEventListener(["query","pupilQuery"].includes(id)?"input":"change",()=>{closeDetail();limit=30;render();});
- $("reset").onclick=()=>{$("year").value="5";$("term").value="all";$("academic").value="all";$("query").value="";$("pupilQuery").value="";$("exploreTheme").value="";limit=30;render();};
- $("more").onclick=()=>{limit+=30;render();};
+ for(const t of M.themes){$("firstTheme").append(new Option(t.label,t.id));$("laterTheme").append(new Option(t.label,t.id));} $("firstTheme").value="support";$("laterTheme").value="independent";$("askCustom").onclick=()=>{question="custom";for(const x of $("presets").children)x.setAttribute("aria-pressed","false");render();};
+ for(const q of qs){const b=el("button",q.title);b.setAttribute("aria-pressed",String(q.id===question));b.onclick=()=>{question=q.id;for(const x of $("presets").children)x.setAttribute("aria-pressed",String(x===b));render();};$("presets").append(b);}
+ for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>{closeDetail();view=b.dataset.view;sort=null;for(const x of document.querySelectorAll("[data-view]"))x.setAttribute("aria-selected",String(x===b));for(const x of document.querySelectorAll(".view"))x.hidden=x.id!==view;render();};
+ for(const id of ["year","term","academic","query","pupilQuery","exploreTheme","names","showCurrent"])$(id).addEventListener(["query","pupilQuery"].includes(id)?"input":"change",()=>{closeDetail();render();});
+ $("reset").onclick=()=>{$("year").value="5";$("term").value="all";$("academic").value="all";$("query").value="";$("pupilQuery").value="";$("exploreTheme").value="";render();};
+ 
  window.addEventListener("storage",e=>{if(e.key==="app-monitor.admin-session.v2")lock("Shared sign-in changed. Sign in again.");});
  window.addEventListener("pagehide",()=>lock("Session hidden; reopen the archive after signing in."));
  window.addEventListener("pageshow",e=>{if(e.persisted){auth?.restoreSession();void (async()=>{if(await verified())unlock();})();}});
