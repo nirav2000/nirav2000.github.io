@@ -189,5 +189,24 @@ window.OFSModel=(function createModel(){
   const pairs=profiles.filter(p=>!p.current&&Number.isFinite(p.scores["CAT4 overall"])&&Number.isFinite(p.scores[test])).map(p=>({...p,gap:p.scores[test]-p.scores["CAT4 overall"]}));
   return {pairs,...relativeCounts(pairs.map(p=>p.gap),0)};
  }
- return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort,relativeCounts,profileCalendar,longitudinal,attainmentSummary};
+ function catAudit(scores){
+  const keys=["CAT4 quantitative","CAT4 verbal","CAT4 non-verbal","CAT4 spatial"];
+  if(!keys.every(k=>Number.isFinite(scores?.[k]))||!Number.isFinite(scores?.["CAT4 overall"]))return null;
+  const mean=keys.reduce((n,k)=>n+scores[k],0)/4,exported=scores["CAT4 overall"],difference=exported-mean;
+  return {mean,exported,difference,flag:Math.abs(difference)>1};
+ }
+ function referenceReports(raw){
+  if(raw==null)return [];
+  if(raw.schemaVersion!==1||!Array.isArray(raw.terms)||raw.terms.length>60)throw Error("Invalid reference school report archive");
+  const seen=new Set();
+  for(const t of raw.terms){
+   const key=t.schoolYear+"|"+t.term;
+   if(!Number.isInteger(t.schoolYear)||t.schoolYear<0||t.schoolYear>8||!["Autumn","Spring","Summer"].includes(t.term)||seen.has(key)||typeof t.academicYear!=="string"||typeof t.sourceFile!=="string"||!Number.isInteger(t.pageStart)||!Number.isInteger(t.pageEnd)||t.pageStart<1||t.pageEnd<t.pageStart||!Array.isArray(t.sections)||!Array.isArray(t.pages))throw Error("Invalid or duplicate reference report term");
+   seen.add(key);
+   for(const s of t.sections)if(typeof s.title!=="string"||!Number.isInteger(s.page)||s.page<t.pageStart||s.page>t.pageEnd||!(s.effort===null||typeof s.effort==="string"&&/^\d+(?:\.\d+)?$/.test(s.effort))||!Array.isArray(s.ratings)||!Array.isArray(s.textBlocks)||s.ratings.some(r=>typeof r.label!=="string"||typeof r.rating!=="string"||!["attainment","behaviour"].includes(r.kind))||s.textBlocks.some(b=>typeof b.kind!=="string"||typeof b.text!=="string"))throw Error("Invalid school report section");
+   if(t.pages.some(p=>!Number.isInteger(p.page)||typeof p.text!=="string"))throw Error("Invalid report page");
+  }
+  return [...raw.terms].sort((a,b)=>a.schoolYear-b.schoolYear||["Autumn","Spring","Summer"].indexOf(a.term)-["Autumn","Spring","Summer"].indexOf(b.term));
+ }
+ return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort,relativeCounts,profileCalendar,longitudinal,attainmentSummary,catAudit,referenceReports};
 })();
