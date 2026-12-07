@@ -131,6 +131,12 @@ window.OFSModel=(function createModel(){
   }
   return {people,scoreRows:scores,glRows,passRows,counts:bundle.counts,linked:reportLinks.size};
  }
+ const catBatteryKeys=["CAT4 verbal","CAT4 quantitative","CAT4 non-verbal","CAT4 spatial"];
+ function similarityReference(values,mode){
+  const keys=mode==="batteries"?catBatteryKeys:mode==="overall"?["CAT4 overall"]:mode==="attainment"?["PTM","PTE"]:Object.keys(values);
+  if(mode==="batteries"&&!keys.every(k=>Number.isFinite(values[k])))return {};
+  return Object.fromEntries(keys.filter(k=>Number.isFinite(values[k])).map(k=>[k,values[k]]));
+ }
  function scoreDistance(values,reference){
   const keys=Object.keys(reference).filter(k=>Number.isFinite(reference[k]));
   if(!keys.length||keys.some(k=>!Number.isFinite(values[k])))return null;
@@ -208,5 +214,5 @@ window.OFSModel=(function createModel(){
   }
   return [...raw.terms].sort((a,b)=>a.schoolYear-b.schoolYear||["Autumn","Spring","Summer"].indexOf(a.term)-["Autumn","Spring","Summer"].indexOf(b.term));
  }
- return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort,relativeCounts,profileCalendar,longitudinal,attainmentSummary,catAudit,referenceReports};
+ return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort,relativeCounts,profileCalendar,longitudinal,attainmentSummary,catAudit,referenceReports,catBatteryKeys,similarityReference};
 })();
