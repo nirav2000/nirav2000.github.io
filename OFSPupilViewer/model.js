@@ -158,5 +158,36 @@ window.OFSModel=(function createModel(){
   }
   return {schoolYear:raw.schoolYear,academic:raw.academicYear,source:raw.source,peers};
  }
- return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort};
+ function relativeCounts(values,reference){
+  const a=values.filter(Number.isFinite),has=Number.isFinite(reference),s=stats(a.map(score=>({score})));
+  return {...s,min:a.length?Math.min(...a):null,max:a.length?Math.max(...a):null,below:has?a.filter(v=>v<reference).length:null,equal:has?a.filter(v=>v===reference).length:null,above:has?a.filter(v=>v>reference).length:null};
+ }
+ function profileCalendar(p){
+  if(Number.isInteger(p.assessmentYear))return p.assessmentYear;
+  const s=String(p.academic||"").match(/^(20\d{2})[-–/](\d{2}|20\d{2})$/);
+  if(!s)return null;const n=Number(s[1])+1;return n%100===Number(s[2].slice(-2))?n:null;
+ }
+ function longitudinal(profiles,options){
+  const {test,startYear="all",startCalendar="all",endYear="all",endCalendar="all",rule="below",reference=null,tolerance=10,referenceProfile={}}=options;
+  const valid=profiles.filter(p=>!p.current&&Number.isFinite(p.scores[test])&&profileCalendar(p)!==null);
+  const startOK=p=>(startYear==="all"||p.year===Number(startYear))&&(startCalendar==="all"||profileCalendar(p)===Number(startCalendar));
+  const baseline=valid.filter(startOK).sort((a,b)=>profileCalendar(a)-profileCalendar(b)||(a.year??99)-(b.year??99)||a.id.localeCompare(b.id));
+  const byId=new Map();for(const p of valid){if(!byId.has(p.id))byId.set(p.id,[]);byId.get(p.id).push(p);}
+  const compare=(a,b)=>profileCalendar(a)-profileCalendar(b)||(a.year??99)-(b.year??99);
+  const matches=p=>rule==="any"?true:rule==="profile"?(scoreDistance(p.scores,referenceProfile)??Infinity)<=tolerance:Number.isFinite(reference)&&(rule==="within"?Math.abs(p.scores[test]-reference)<=tolerance:p.scores[test]<=reference);
+  function make(p){
+   const later=(byId.get(p.id)||[]).filter(r=>profileCalendar(r)>profileCalendar(p)&&(p.year===null||r.year===null||r.year>p.year)&&(endYear==="all"||r.year===Number(endYear))&&(endCalendar==="all"||profileCalendar(r)===Number(endCalendar))).sort(compare);
+   // If duplicate observations somehow share the latest calendar/year, do not silently select conflicting results.
+   const last=later.at(-1)||null;
+   return {id:p.id,start:p,later,last,change:last?last.scores[test]-p.scores[test]:null};
+  }
+  function unique(rows){const seen=new Set();return rows.filter(p=>{if(seen.has(p.id))return false;seen.add(p.id);return true;});}
+  const all=unique(baseline).map(make),selected=unique(baseline.filter(matches)).map(make);
+  return {all,selected,baselineObservations:baseline.length,matchingObservations:baseline.filter(matches).length};
+ }
+ function attainmentSummary(profiles,test){
+  const pairs=profiles.filter(p=>!p.current&&Number.isFinite(p.scores["CAT4 overall"])&&Number.isFinite(p.scores[test])).map(p=>({...p,gap:p.scores[test]-p.scores["CAT4 overall"]}));
+  return {pairs,...relativeCounts(pairs.map(p=>p.gap),0)};
+ }
+ return {themes,norm,labelInfo,dateValue,parse,filterRecords,match,history,scoreTypes,importScores,stats,distribution,passFields,joinAssessments,scoreDistance,scoreProfiles,pairDistance,referencePosition,currentCohort,relativeCounts,profileCalendar,longitudinal,attainmentSummary};
 })();
