@@ -2,17 +2,51 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Complete curriculum</title>
 <style>
 :root{color-scheme:light;--ink:#18312d;--muted:#65736c;--line:#dce4dd;--brand:#20685a;--bg:#f7f7f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(14px,4vw,40px)}a{color:var(--brand)}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.12;margin:.35em 0}h2{font-size:1.2rem;margin:0 0 .6em}h3{font-size:1rem;margin:0}p{margin:.4em 0 .8em}small,.muted{color:var(--muted)}button,input,select,.btn{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:10px;padding:.65em .85em}button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:left}button:disabled{opacity:.55;cursor:default}.primary,button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d99b4c;outline-offset:2px}section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,22px);margin:14px 0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.space{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat{padding:12px;background:#eaf0eb;border-radius:12px;min-width:0}.stat strong{display:block;font-size:clamp(23px,5vw,32px);font-variant-numeric:tabular-nums;line-height:1.15}.stat small{font-size:.8rem}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin:12px 0}.filters label{display:flex;flex-direction:column;gap:4px;font-size:.88rem}select,input[type=search]{width:100%;min-width:0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--brand)}.grades{display:flex;gap:6px;flex-wrap:wrap}.grades button{min-width:42px;text-align:center}.unit{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:white}.unit>summary{padding:14px;cursor:pointer;font-weight:650}.unitBody{padding:0 14px 14px}.lessons{display:grid;gap:5px}.lessonRow{display:flex;gap:10px;align-items:center;width:100%;border-radius:8px;background:#f9fbf9;padding:11px 10px}.lessonRow:hover{background:#eaf0eb}.num{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:2em}.lessonName{flex:1;font-weight:550;overflow-wrap:anywhere}.mark{font-size:.74rem;color:var(--muted);white-space:nowrap}.resGroup{margin:15px 0}.resGroup h3{margin-bottom:8px}.resourceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:6px}.resourceGrid .btn,.resourceGrid button{overflow-wrap:anywhere;font-size:.88rem;min-width:0}.key{border-style:dashed;background:#fbfaf5}.caption{font-size:.78rem;color:var(--muted)}details summary{cursor:pointer}details.metadata{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 system-ui,sans-serif}.lessonHead{padding:0 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}.lessonHead h1{font-size:clamp(23px,4vw,32px)}dialog{width:min(900px,calc(100% - 20px));max-height:90vh;overflow:auto;padding:clamp(14px,3vw,24px);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px}dialog::backdrop{background:#112b24bb}.preview{display:block;width:100%;max-height:420px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0}.groupLabel{font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}#status{min-height:1.5em;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:480px){.mark{display:none}.stat{padding:8px}.stat small{font-size:.72rem}.unitBody{padding:0 9px 9px}.lessonRow{padding:10px 7px}.resourceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.resourceGrid .btn{padding:10px 7px}}
+
+/* Inline lesson accordion: only one open lesson, compact responsive resource groups. */
+.lessonItem{min-width:0;border-radius:9px;scroll-margin-top:12px}
+.lessonItem.is-open{border:1px solid #a9c2b5;background:white;overflow:hidden}
+.lessonRow[aria-expanded=true]{background:#e8f0e9;border:0;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+.lessonPanel{padding:14px;min-width:0}
+.lessonPanel h2{font-size:1rem;margin:0 0 7px}
+.lessonPanel h3{font-size:.82rem;color:var(--muted);font-weight:650}
+.lessonPanel p{margin:0 0 7px}
+.lessonPanel .btn,.lessonPanel button{padding:7px 10px;font-size:.86rem;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.lessonPanel .resGroup{margin:8px 0 0}
+.lessonPanel .resGroup h3{margin-bottom:5px}
+.lessonPanel .resourceGrid{display:flex;flex-wrap:wrap;gap:6px}
+.lessonPanel .metadata{margin-top:12px;padding-top:9px;font-size:.85rem}
+.lessonIntro{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:16px;align-items:start}
+.lessonIntro.no-images,.lessonIntro.enlarged{grid-template-columns:minmax(0,1fr)}
+.lessonImages{display:grid;gap:8px;min-width:0}
+.lessonImages figure{margin:0;min-width:0}
+.lessonImages .imageButton{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;overflow:hidden}
+.lessonImages img{display:block;width:100%;max-height:210px;object-fit:contain}
+.lessonIntro.enlarged img{max-height:75vh}
+.lessonImages .caption{margin:4px 0 0;text-align:center}
+.imagePending{padding:18px 8px;background:#f7f9f6;border-radius:8px;text-align:center;font-size:.82rem;color:var(--muted)}
+.lessonBlock{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.cpaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.cpaCell{padding:9px;border:1px solid var(--line);border-radius:8px;min-width:0;background:#f8faf8}
+.cpaCell h3{font-size:.82rem;color:var(--ink)}
+.cpaCell .resourceGrid{margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr)}
+.cpaCell .btn{text-align:center;background:white}
+.lessonPanel .lessonBack{margin:0 0 10px}
+.lessonPanel .prereqLink{color:var(--brand);text-align:left;background:#f1f6f1}
+.imageControls{margin-top:9px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.imageControls button{font-size:.82rem;padding:6px 10px}
+@media(max-width:620px){.lessonIntro{grid-template-columns:minmax(0,1fr)}.lessonImages img{max-height:240px}.lessonPanel{padding:10px}.cpaCell{padding:6px}.lessonPanel .btn,.lessonPanel button{font-size:.8rem;padding:7px}.cpaCell h3{font-size:.73rem}}
 </style></head><body><main>
 <nav class="row"><a href="index.html">← Tang Math Library</a><a href="Videos.html">Video library</a><a href="Private-Files.html?v=1.5.0">PDFs &amp; guides</a><a href="Curriculum.html">Original index / Pre-K</a></nav>
-<p class="caption">Personal curriculum catalogue · v1.5.0</p><h1>Complete curriculum</h1><p class="muted">Explore grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
+<p class="caption">Personal curriculum catalogue · v1.6.0</p><h1>Complete curriculum</h1><p class="muted">Explore grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
 <div id="stats" class="stats" hidden></div>
-<section><div class="row space"><h2>Private catalogue</h2><span id="storage" class="caption">Passkey-protected cloud</span></div><p id="importHelp">Your master curriculum is stored in private Biz. Sign in once using your existing passkey to view it on any device.</p><div class="row"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><div class="row" style="margin-top:8px"><button id="export" hidden>Export private JSON backup</button></div><p id="status" role="status" class="muted"></p><small>Official resources may require your Tang Math subscription. This reader links to resources; it does not download or redistribute them.</small></section>
+<section><div class="row space"><h2>Private catalogue</h2><span id="storage" class="caption">Passkey-protected cloud</span></div><p id="importHelp">Your master curriculum is stored in private Biz. Sign in once using your existing passkey to view it on any device.</p><div class="row"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><div class="row" style="margin-top:8px"><button id="export" hidden>Export private JSON backup</button></div><p id="status" role="status" class="muted"></p><div id="imageControls" class="imageControls" hidden><button id="saveImages">Save all lesson images</button><button id="stopImages" hidden>Stop</button><span id="imageStatus" class="caption" role="status"></span></div><small>Official resources may require your Tang Math subscription. Lesson preview images are stored privately when viewed or saved below. Other official resources remain links and may require internet access.</small></section>
 <div id="browse" hidden><section><h2>Find a lesson</h2><div class="grades" id="grades" role="group" aria-label="Choose grade"></div><div class="filters"><label>Search<input id="search" type="search" placeholder="e.g. fractions, regrouping, g4l035"></label><label>Unit<select id="unit"></select></label><label>Resource<select id="resource"><option value="">Any resource</option><option value="modeled">Modelled lesson video</option><option value="c">Concrete teaching</option><option value="p">Pictorial teaching</option><option value="a">Abstract teaching</option><option value="game">Game</option><option value="prereq">Prerequisites</option></select></label></div><div class="row space"><label><input id="keys" type="checkbox"> Show answer keys</label><button id="reset">Reset filters</button></div><p id="match" role="status" class="caption"></p></section><section id="cumulative" hidden></section>
 <div class="row space"><h2>Units &amp; lessons</h2><div class="row"><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div></div><div id="results"></div>
 <p class="caption">Standards retain the original mixed curriculum codes; they have not been mapped to UK year groups. The reader cannot verify live resource availability.</p></div></main>
-<dialog id="lessonDialog" aria-labelledby="lessonTitle"><div class="row space"><button id="backLesson" hidden>← Previous lesson</button><button id="close">Close</button></div><div id="lessonContent"></div></dialog>
+
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
-<script src="private-cloud.js?v=1.5.0"></script>
+<script src="private-cloud.js?v=1.6.0"></script>
 <script>
 "use strict";
 function validUrl(value,kind){
@@ -31,37 +65,138 @@ function validateCatalogue(d){
  return catalogueStats(d);
 }
 const $=id=>document.getElementById(id),DB="tang-curriculum-private-v1",STORE="catalogue",KEY="k5",E=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e};
-let data=null,grade="4",lessonIndex=new Map(),openUnits=new Set(),activeLesson=null,trail=[];
+let data=null,grade="4",lessonIndex=new Map(),openUnits=new Set(),activeLesson=null,trail=[],previewUrls=new Set(),previewEpoch=0,saveEpoch=0,savingImages=false;
 const button=(t,fn,cls)=>{const b=E("button",t,cls);b.type="button";b.onclick=fn;return b};
 function anchor(t,url,kind,cls="btn"){const safe=validUrl(url,kind);if(!safe)return E("span","Unavailable: "+t,"muted");const a=E("a",t,cls);a.href=safe;a.target="_blank";a.rel="noopener noreferrer";return a}
 function grid(){return E("div",undefined,"resourceGrid")}
 function group(title,items){const s=E("div",undefined,"resGroup");s.append(E("h3",title));const g=grid();for(const i of items)g.append(i);s.append(g);return s}
 function pdfLinks(resources){return resources.filter(r=>$("keys").checked||!r.answerKey).map(r=>anchor(r.label,r.url,"pdf",r.answerKey?"btn key":"btn"))}
 function status(t){$("status").textContent=t}
-function setData(d){const s=validateCatalogue(d);data=d;lessonIndex.clear();for(const g of d.grades)for(const u of g.units)for(const l of u.lessons)lessonIndex.set(l.code,{g,u,l});$("browse").hidden=false;$("stats").hidden=false;$("stats").replaceChildren();for(const [label,n] of [["Lessons",s.lessons],["Units",s.units],["PDF references",s.pdfs],["Videos",s.videos],["Teaching tools",s.teaching],["Teacher guides",s.guides]]){const x=E("div",undefined,"stat");x.append(E("strong",n.toLocaleString()),E("small",label));$("stats").append(x)}$("export").hidden=false;$("importHelp").textContent="Private curriculum loaded from Biz. No import required.";openUnits.clear();buildGrades();buildUnits();render();followHash()}
-function buildGrades(){const b=$("grades");b.replaceChildren();for(const [value,label] of [["all","All grades"],...data.grades.map(g=>[String(g.grade),g.grade===0?"K":String(g.grade)])]){const el=button(label,()=>{grade=value;openUnits.clear();buildGrades();buildUnits();render()});el.setAttribute("aria-pressed",String(value===grade));el.setAttribute("aria-label",value==="all"?"All grades":value==="0"?"Kindergarten":"Grade "+value);b.append(el)}}
+function setData(d){const s=validateCatalogue(d);data=d;lessonIndex.clear();for(const g of d.grades)for(const u of g.units)for(const l of u.lessons)lessonIndex.set(l.code,{g,u,l});$("browse").hidden=false;$("stats").hidden=false;$("stats").replaceChildren();for(const [label,n] of [["Lessons",s.lessons],["Units",s.units],["PDF references",s.pdfs],["Videos",s.videos],["Teaching tools",s.teaching],["Teacher guides",s.guides]]){const x=E("div",undefined,"stat");x.append(E("strong",n.toLocaleString()),E("small",label));$("stats").append(x)}$("export").hidden=false;$("importHelp").textContent="Private curriculum loaded from Biz. No import required.";openUnits.clear();activeLesson=null;trail=[];buildGrades();buildUnits();render();followHash();$("imageControls").hidden=false;if(!savingImages)refreshImageStatus()}
+function buildGrades(){const b=$("grades");b.replaceChildren();for(const [value,label] of [["all","All grades"],...data.grades.map(g=>[String(g.grade),g.grade===0?"K":String(g.grade)])]){const el=button(label,()=>{closeLesson();grade=value;openUnits.clear();buildGrades();buildUnits();render()});el.setAttribute("aria-pressed",String(value===grade));el.setAttribute("aria-label",value==="all"?"All grades":value==="0"?"Kindergarten":"Grade "+value);b.append(el)}}
 function selectedGrades(){return data.grades.filter(g=>grade==="all"||String(g.grade)===grade)}
 function buildUnits(){const s=$("unit");s.replaceChildren(new Option("All units",""));for(const g of selectedGrades())for(const u of g.units)s.add(new Option((grade==="all"?(g.grade===0?"K":g.grade)+" · ":"")+u.number+". "+u.title,g.grade+":"+u.number))}
 function matches(l,u,g){const filter=$("resource").value,q=$("search").value.toLowerCase().trim().split(/\s+/).filter(Boolean),hay=[l.code,l.number,l.title,l.description,l.standardsRaw,u.title,g.label,...l.games.map(x=>x.label)].join(" ").toLowerCase();if(!q.every(w=>hay.includes(w)))return false;if(filter==="modeled")return l.videos.some(v=>v.kind==="modeled");if(["c","p","a"].includes(filter))return l.teaching.some(t=>String(t.mode).startsWith("teach-"+filter));if(filter==="game")return l.games.length>0;if(filter==="prereq")return l.prerequisites.length>0;return true}
 function renderCumulative(){const host=$("cumulative");host.replaceChildren();if(grade==="all"){host.hidden=true;return}const g=selectedGrades()[0];if(!g){host.hidden=true;return}host.hidden=false;const d=E("details");d.append(E("summary","Cumulative assessments & spiral reviews"));for(const a of g.cumulativeAssessments)d.append(group(a.title,pdfLinks(a.resources)));host.append(d)}
-function render(){if(!data)return;const host=$("results");host.replaceChildren();const unit=$("unit").value,filtering=!!($("search").value.trim()||$("resource").value||unit);let count=0,unitCount=0;for(const g of selectedGrades()){let heading=false;for(const u of g.units){const k=g.grade+":"+u.number;if(unit&&k!==unit)continue;const lessons=u.lessons.filter(l=>matches(l,u,g));if(!lessons.length)continue;if(grade==="all"&&!heading){host.append(E("h3",g.label,"groupLabel"));heading=true}count+=lessons.length;unitCount++;const d=E("details",undefined,"unit");d.dataset.unit=k;d.open=filtering||openUnits.has(k);const s=E("summary",u.number+". "+u.title+" · "+lessons.length+" lessons");d.append(s);s.addEventListener("click",()=>{if(d.open)openUnits.delete(k);else openUnits.add(k)});const body=E("div",undefined,"unitBody"),res=E("details");res.append(E("summary","Unit resources & teacher guide"),group("Teacher guide",[anchor("Open teacher guide",u.teacherGuide,"teacher")]),group("Practice & assessment PDFs",pdfLinks(u.resources)));body.append(res);const list=E("div",undefined,"lessons");for(const l of lessons){const b=button("",()=>openLesson(l.code,true),"lessonRow");b.append(E("span",String(l.number).padStart(3,"0"),"num"),E("span",l.title,"lessonName"),E("span",l.videos.some(v=>v.kind==="modeled")?"Modelled":"Tutorial","mark"),E("span","›","muted"));list.append(b)}body.append(list);d.append(body);host.append(d)}}$("match").textContent=count+" matching lessons · "+unitCount+" units";if(!count)host.append(E("p","No matches. Try different filters.","muted"));renderCumulative()}
-function openLesson(code,navigate){const hit=lessonIndex.get(code);if(!hit)return;if(navigate&&activeLesson&&activeLesson!==code)trail.push(activeLesson);activeLesson=code;if(navigate)history.replaceState(null,"","#"+code);const {g,u,l}=hit,host=$("lessonContent");host.replaceChildren();$("backLesson").hidden=!trail.length;const head=E("div",undefined,"lessonHead"),title=E("h1",l.number+". "+l.title);title.id="lessonTitle";head.append(E("p",g.label+" · Unit "+u.number+" · "+u.title,"caption"),title,E("p","Lesson code: "+l.code,"caption"));host.append(head);
- const desc=E("section");desc.append(E("h2","Teaching explanation"),E("p",l.description));for(const image of l.images){const preview=button("Show worked example",()=>{const img=E("img",undefined,"preview");img.alt=image.alt||"Worked example for "+l.title;img.referrerPolicy="no-referrer";img.onerror=()=>img.replaceWith(E("p","Preview could not load. Open the original image instead.","muted"));img.src=validUrl(image.url,"image");preview.replaceWith(img)});const row=E("div",undefined,"row");row.append(preview,anchor("Open image",image.url,"image"));desc.append(row)}host.append(desc);
- if(l.prerequisites.length){const prs=E("section");prs.append(E("h2","Prerequisite lessons"));const list=grid();for(const p of l.prerequisites){const target=lessonIndex.get(p.targetCode);list.append(target?button(p.label+" · "+target.l.title,()=>openLesson(p.targetCode,true)):E("span",p.label+" · Not resolved in catalogue","muted"))}prs.append(list);host.append(prs)}
- const watch=E("section");watch.append(E("h2","Watch & teach"),group("Videos",l.videos.map(v=>anchor(v.label,v.url,"video","btn primary"))));for(const [key,label] of [["c","Concrete"],["p","Pictorial"],["a","Abstract"]]){const a=l.teaching.filter(t=>String(t.mode).startsWith("teach-"+key));if(a.length)watch.append(group(label,a.map(t=>anchor(t.label,t.url,"teach"))))}host.append(watch);
- const practice=E("section");practice.append(E("h2","Practice & resources"),group("Student worksheets",pdfLinks(l.worksheets)));if(l.worksheets.some(r=>r.answerKey)&&!$("keys").checked)practice.append(button("Show answer key",()=>{$("keys").checked=true;render();openLesson(code,false)}));if(l.practice.length)practice.append(group("Interactive practice",l.practice.map(r=>anchor(r.label,r.url,"activity"))));if(l.games.length)practice.append(group("Games",l.games.map(r=>anchor(r.label,r.url,"activity"))));practice.append(group("Unit resources",[anchor("Teacher guide",u.teacherGuide,"teacher"),button("Browse unit PDFs & assessments",()=>{closeLesson();grade=String(g.grade);buildGrades();buildUnits();$("unit").value=g.grade+":"+u.number;$("search").value="";$("resource").value="";render();const detail=document.querySelector(".unit .unitBody>details");if(detail)detail.open=true;$("results").scrollIntoView({block:"start"})})]));host.append(practice);
- const metadata=E("details",undefined,"metadata");metadata.append(E("summary","Curriculum standards & original metadata"),E("p",l.standardsRaw||"No standards recorded","muted"),E("p","Original heading","caption"),E("pre",l.headingRaw||""),E("p","Original context","caption"),E("pre",l.contextRaw||""));host.append(metadata);const dialog=$("lessonDialog");if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
-function closeLesson(){if($("lessonDialog").open)$("lessonDialog").close();activeLesson=null;trail=[];if(/^#g[0-5]l\d{3}$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
-function followHash(){const code=location.hash.slice(1);if(lessonIndex.has(code))openLesson(code,false)}
-$("close").onclick=closeLesson;$("lessonDialog").addEventListener("close",()=>{activeLesson=null;trail=[];if(/^#g[0-5]l\d{3}$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)});$("backLesson").onclick=()=>{const prev=trail.pop();if(prev){history.replaceState(null,"","#"+prev);openLesson(prev,false)}};window.addEventListener("hashchange",followHash);
-$("search").oninput=render;$("unit").onchange=render;$("resource").onchange=render;$("keys").onchange=()=>{render();if(activeLesson)openLesson(activeLesson,false)};$("reset").onclick=()=>{$("search").value="";$("resource").value="";$("unit").value="";openUnits.clear();render()};$("expand").onclick=()=>{for(const d of document.querySelectorAll(".unit")){d.open=true;openUnits.add(d.dataset.unit)}};$("collapse").onclick=()=>{for(const d of document.querySelectorAll(".unit"))d.open=false;openUnits.clear()};
+function render(){if(!data)return;const host=$("results");releasePreviews();host.replaceChildren();const unit=$("unit").value,filtering=!!($("search").value.trim()||$("resource").value||unit);let count=0,unitCount=0;for(const g of selectedGrades()){let heading=false;for(const u of g.units){const k=g.grade+":"+u.number;if(unit&&k!==unit)continue;const lessons=u.lessons.filter(l=>matches(l,u,g));if(!lessons.length)continue;if(grade==="all"&&!heading){host.append(E("h3",g.label,"groupLabel"));heading=true}count+=lessons.length;unitCount++;const d=E("details",undefined,"unit");d.dataset.unit=k;d.open=filtering||openUnits.has(k)||lessons.some(l=>l.code===activeLesson);const s=E("summary",u.number+". "+u.title+" · "+lessons.length+" lessons");d.append(s);s.addEventListener("click",()=>{if(d.open){openUnits.delete(k);if(lessons.some(l=>l.code===activeLesson))closeLesson()}else openUnits.add(k)});const body=E("div",undefined,"unitBody"),res=E("details");res.append(E("summary","Unit resources & teacher guide"),group("Teacher guide",[anchor("Open teacher guide",u.teacherGuide,"teacher")]),group("Practice & assessment PDFs",pdfLinks(u.resources)));body.append(res);const list=E("div",undefined,"lessons");for(const l of lessons){const item=E("div",undefined,"lessonItem");item.id=l.code;const b=button("",()=>toggleLesson(l.code),"lessonRow");b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","panel-"+l.code);b.append(E("span",String(l.number).padStart(3,"0"),"num"),E("span",l.title,"lessonName"),E("span",l.videos.some(v=>v.kind==="modeled")?"Modelled":l.videos.length?"Tutorial":"","mark"),E("span","▾","muted"));item.append(b);const panel=E("div",undefined,"lessonPanel");panel.id="panel-"+l.code;panel.hidden=true;item.append(panel);list.append(item)}body.append(list);d.append(body);host.append(d)}}$("match").textContent=count+" matching lessons · "+unitCount+" units";if(!count)host.append(E("p","No matches. Try different filters.","muted"));renderCumulative();if(activeLesson){if($(activeLesson))showPanel(activeLesson);else closeLesson()}}
 
+function releasePreviews(){previewEpoch++;for(const url of previewUrls)URL.revokeObjectURL(url);previewUrls.clear()}
+function clearHash(){if(/^#g[0-5]l\d{3}$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
+function closeLesson(clearTrail=true){
+ releasePreviews();
+ if(activeLesson){const item=$(activeLesson),panel=$("panel-"+activeLesson);if(item){item.classList.remove("is-open");const row=item.firstElementChild;row.setAttribute("aria-expanded","false");row.lastElementChild.textContent="▾"}if(panel){panel.hidden=true;panel.replaceChildren()}}
+ activeLesson=null;if(clearTrail)trail=[];clearHash();
+}
+function toggleLesson(code){if(activeLesson===code){closeLesson();return}trail=[];openLesson(code,false)}
+function openLesson(code,prerequisite=false,scroll=true){
+ const hit=lessonIndex.get(code);if(!hit)return;
+ if(prerequisite&&activeLesson&&activeLesson!==code)trail.push({code:activeLesson,grade,unit:$("unit").value,search:$("search").value,resource:$("resource").value});
+ closeLesson(false);
+ let item=$(code);
+ if(!item){
+  grade=String(hit.g.grade);buildGrades();buildUnits();$("unit").value="";$("search").value="";$("resource").value="";
+  activeLesson=code;openUnits.add(hit.g.grade+":"+hit.u.number);render();item=$(code);
+ }else{
+  activeLesson=code;const unit=item.closest(".unit");if(unit){unit.open=true;openUnits.add(unit.dataset.unit)}showPanel(code);
+ }
+ history.replaceState(null,"","#"+code);
+ if(scroll&&item){item.scrollIntoView({block:"nearest"});if(prerequisite)item.firstElementChild.focus({preventScroll:true})}
+}
+function goBack(){
+ const prev=trail.pop();if(!prev)return;
+ closeLesson(false);grade=prev.grade;buildGrades();buildUnits();$("unit").value=prev.unit;$("search").value=prev.search;$("resource").value=prev.resource;
+ activeLesson=prev.code;const hit=lessonIndex.get(prev.code);if(hit)openUnits.add(hit.g.grade+":"+hit.u.number);render();
+ openLesson(prev.code,false);$(prev.code)?.firstElementChild?.focus({preventScroll:true});
+}
+const imageName=image=>validUrl(image.url,"image").split("/").pop();
+function allImageNames(){return [...new Set([...lessonIndex.values()].flatMap(({l})=>l.images.map(imageName)).filter(Boolean))]}
+function setImageStatus(text){$("imageStatus").textContent=text}
+async function storedImageNames(){const response=await cloud.request("images");const result=await response.json();if(!Array.isArray(result.images))throw Error("Preview storage is not ready");return new Set(result.images)}
+async function refreshImageStatus(){
+ const epoch=saveEpoch;if(!cloud?.isReady()||savingImages)return;
+ try{const names=allImageNames(),saved=await storedImageNames();if(epoch===saveEpoch&&cloud.isReady()&&!savingImages)setImageStatus(names.filter(n=>saved.has(n)).length+" of "+names.length+" images saved privately")}
+ catch(e){if(epoch===saveEpoch&&cloud.isReady()&&!savingImages)setImageStatus("Preview storage unavailable: "+e.message)}
+}
+async function saveAllImages(){
+ if(savingImages||!cloud?.isReady())return;
+ const epoch=++saveEpoch;savingImages=true;$("saveImages").disabled=true;$("stopImages").hidden=false;
+ let done=0,missing=0,failed=0;
+ try{
+  const names=allImageNames(),saved=await storedImageNames();done=names.filter(n=>saved.has(n)).length;
+  for(const name of names){
+   if(epoch!==saveEpoch||!cloud.isReady())break;
+   if(saved.has(name))continue;
+   setImageStatus("Saving "+done+" / "+names.length+" · "+name);
+   try{await cloud.request("images/"+name,{method:"POST"});done++}
+   catch(e){if(e.status===404&&e.message==="Original preview not found")missing++;else if(e.status===429||e.status===503||e.status===404)throw e;else{failed++;if(failed>=3)throw e}}
+   if(epoch!==saveEpoch||!cloud.isReady())break;
+   await new Promise(resolve=>setTimeout(resolve,350));
+  }
+  if(epoch===saveEpoch&&cloud.isReady())setImageStatus(done+" / "+names.length+" saved · "+missing+" unavailable · "+failed+" failed"+(missing||failed?" · retry remaining anytime":""));
+ }catch(e){if(epoch===saveEpoch&&cloud.isReady())setImageStatus("Paused after "+done+" saved: "+e.message)}
+ finally{if(epoch===saveEpoch){savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true}}
+}
+$("saveImages").onclick=saveAllImages;
+$("stopImages").onclick=()=>{saveEpoch++;savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true;setImageStatus("Stopped. Saved images are retained; resume anytime.");refreshImageStatus()};
+async function loadPreview(image,l,figure,intro){
+ const name=imageName(image),epoch=previewEpoch;
+ const pending=E("div","Loading worked example…","imagePending");figure.replaceChildren(pending);
+ const current=()=>epoch===previewEpoch&&figure.isConnected&&cloud?.isReady();
+ if(!name)return;
+ try{
+  const r=await cloud.request("images/"+name),blob=await r.blob();
+  if(!current())return;
+  if(blob.type!=="image/png")throw Error("Unexpected preview format");
+  const url=URL.createObjectURL(blob);previewUrls.add(url);
+  const img=E("img");img.alt=image.alt||"Worked example for "+l.title;img.src=url;
+  const enlarge=button("",()=>{const expanded=intro.classList.toggle("enlarged");enlarge.setAttribute("aria-expanded",String(expanded));caption.textContent=expanded?"Tap to reduce":"Tap to enlarge · Private image"},"imageButton");
+  enlarge.setAttribute("aria-label","Enlarge worked example");enlarge.setAttribute("aria-expanded","false");enlarge.append(img);
+  const caption=E("figcaption","Tap to enlarge · Private image","caption");
+  img.onerror=()=>{if(current())figure.replaceChildren(E("p","Preview could not be displayed.","caption"),button("Retry",()=>loadPreview(image,l,figure,intro)))};
+  figure.replaceChildren(enlarge,caption);refreshImageStatus();
+ }catch(e){
+  if(!current())return;
+  figure.replaceChildren(E("div","Worked example unavailable","imagePending"),E("p",e.message,"caption"),button("Retry",()=>loadPreview(image,l,figure,intro)),anchor("Open original image",image.url,"image"));
+ }
+}
+function showPanel(code){
+ const hit=lessonIndex.get(code),item=$(code),host=$("panel-"+code);if(!hit||!item||!host)return;
+ const {g,u,l}=hit;
+ item.classList.add("is-open");const row=item.firstElementChild;row.setAttribute("aria-expanded","true");row.lastElementChild.textContent="▴";host.hidden=false;host.replaceChildren();
+ if(trail.length){const previous=lessonIndex.get(trail[trail.length-1].code);host.append(button("← Back to "+(previous?.l.title||"previous lesson"),goBack,"lessonBack"))}
+ const intro=E("div",undefined,"lessonIntro"+(l.images.length?"":" no-images"));
+ if(l.images.length){const images=E("div",undefined,"lessonImages");for(const image of l.images){const figure=E("figure");images.append(figure)}intro.append(images)}
+ const explanation=E("div");explanation.append(E("p",g.label+" · Unit "+u.number+" · "+l.code,"caption"),E("h2","Teaching explanation"),E("p",l.description));intro.append(explanation);host.append(intro);
+ if(l.images.length){const figures=intro.querySelectorAll("figure");l.images.forEach((image,i)=>loadPreview(image,l,figures[i],intro))}
+ if(l.prerequisites.length){
+  const prs=E("div",undefined,"lessonBlock");prs.append(E("h2","Prerequisites"));const links=grid();
+  for(const p of l.prerequisites){const target=lessonIndex.get(p.targetCode);if(target){const a=E("a",p.label+" · "+target.l.title+" ↗","btn prereqLink");a.href="#"+p.targetCode;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openLesson(p.targetCode,true)};links.append(a)}else links.append(E("span",p.label+" · Not resolved in catalogue","caption"))}
+  prs.append(links);host.append(prs);
+ }
+ const watch=E("div",undefined,"lessonBlock");watch.append(E("h2","Watch & teach"));
+ if(l.videos.length){const videos=grid();for(const v of l.videos)videos.append(anchor("▶ "+v.label,v.url,"video","btn primary"));watch.append(videos)}
+ if(l.teaching.length){const cpa=E("div",undefined,"cpaGrid");for(const [key,label] of [["c","Concrete (C)"],["p","Pictorial (P)"],["a","Abstract (A)"]]){const cell=E("div",undefined,"cpaCell"),links=grid();cell.append(E("h3",label));const tools=l.teaching.filter(t=>String(t.mode).startsWith("teach-"+key));for(const t of tools)links.append(anchor(t.label,t.url,"teach"));if(!tools.length)links.append(E("span","—","caption"));cell.append(links);cpa.append(cell)}watch.append(cpa)}
+ if(!l.videos.length&&!l.teaching.length)watch.append(E("p","No video or teaching tools listed.","caption"));
+ host.append(watch);
+ const practice=E("div",undefined,"lessonBlock");practice.append(E("h2","Practice & resources"));
+ const worksheets=pdfLinks(l.worksheets);if(l.worksheets.some(r=>r.answerKey)&&!$("keys").checked)worksheets.push(button("Show answer key",()=>{$("keys").checked=true;render()}));if(worksheets.length)practice.append(group("Worksheets",worksheets));
+ if(l.practice.length)practice.append(group("Interactive practice",l.practice.map(r=>anchor(r.label,r.url,"activity"))));
+ if(l.games.length)practice.append(group("Games",l.games.map(r=>anchor(r.label,r.url,"activity"))));
+ practice.append(group("Unit resources",[anchor("Teacher guide",u.teacherGuide,"teacher"),button("Browse unit PDFs & assessments",()=>{const details=item.closest(".unit")?.querySelector(".unitBody>details");if(details){details.open=true;details.scrollIntoView({block:"nearest"})}})]));host.append(practice);
+ const metadata=E("details",undefined,"metadata");metadata.append(E("summary","Curriculum standards & original metadata"),E("p",l.standardsRaw||"No standards recorded","muted"),E("p","Original heading","caption"),E("pre",l.headingRaw||""),E("p","Original context","caption"),E("pre",l.contextRaw||""));host.append(metadata);
+}
+function followHash(){const code=location.hash.slice(1);if(lessonIndex.has(code)){trail=[];openLesson(code,false)}else if(activeLesson)closeLesson()}
+window.addEventListener("hashchange",followHash);
+$("search").oninput=render;$("unit").onchange=render;$("resource").onchange=render;$("keys").onchange=render;
+$("reset").onclick=()=>{closeLesson();$("search").value="";$("resource").value="";$("unit").value="";openUnits.clear();render()};
+$("expand").onclick=()=>{for(const d of document.querySelectorAll(".unit")){d.open=true;openUnits.add(d.dataset.unit)}};
+$("collapse").onclick=()=>{closeLesson();for(const d of document.querySelectorAll(".unit"))d.open=false;openUnits.clear()};
 $("export").onclick=()=>{if(!data||!cloud.isReady())return;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=E("a");a.href=url;a.download="tang-curriculum-k-to-5.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
 function resetPrivate(){
  const deepLink=location.hash;
- if($("lessonDialog").open)$("lessonDialog").close();
+ releasePreviews();saveEpoch++;savingImages=false;$("saveImages").disabled=false;$("stopImages").hidden=true;$("imageControls").hidden=true;setImageStatus("");
  data=null;lessonIndex.clear();openUnits.clear();activeLesson=null;trail=[];
- for(const id of ["results","stats","grades","unit","cumulative","lessonContent"])$(id).replaceChildren();
+ for(const id of ["results","stats","grades","unit","cumulative"])$(id).replaceChildren();
  for(const id of ["browse","stats","export"])$(id).hidden=true;
  $("importHelp").textContent="Your master curriculum is stored in private Biz. Sign in to access it.";
  if(deepLink&&/^#g[0-5]l\d{3}$/.test(deepLink)&&!location.hash)history.replaceState(null,"",deepLink);
