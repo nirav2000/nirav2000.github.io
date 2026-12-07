@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Dynamic Problems · v3 Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#18312d;font:15px/1.45 system-ui,-apple-system,sans-serif}header{padding:12px 18px;background:white;border-bottom:1px solid #dde5df;display:flex;flex-wrap:wrap;align-items:center;gap:10px}a{color:#20685a}strong{font-size:1.05rem}button,.button{font:inherit;border:1px solid #cad8cf;border-radius:8px;background:white;color:inherit;padding:8px 12px;cursor:pointer;text-decoration:none}button:disabled{opacity:.55}.primary{background:#20685a;color:white;border-color:#20685a}main{max-width:760px;margin:24px auto;padding:0 18px}main p{margin:8px 0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em;margin:8px 0}small,.muted{color:#65736c}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status{font-size:.85rem;color:#65736c}#framehost{width:100%;height:calc(100dvh - 90px);min-height:420px}iframe{display:block;width:100%;height:100%;border:0}#detail{overflow-wrap:anywhere}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #d99b4c;outline-offset:3px}
+</style></head><body>
+<header><a href="index.html?v=1.8.0">← Library</a><strong>Dynamic Problems · v3 Preview</strong><small id="status" role="status">Checking passkey…</small><div class="row"><button id="signin" class="primary">Sign in with App Monitor passkey</button><button id="reload" hidden>Reload generator</button><button id="signout" hidden>Sign out</button><a id="download" class="button" download="Tang-Math-Offline-v3.html" hidden>Save offline HTML</a></div></header>
+<main id="intro"><h1>Dynamic Problems · v3 Preview</h1><p>880 lessons · 139 mapped tools · 17 alternate preschool tools</p><p id="detail" role="status">Use your existing App Monitor passkey to load the private 12.7 MB generator.</p><p class="muted">Private development preview: step-by-step Teach, C/P/A and hybrid worksheets, and local Practice for supported lessons. Some Practice configurations and legacy tools remain unsupported. Use the existing version if needed. No cloud progress tracking. You may save a personal offline copy on a trusted device.</p><p><a href="Lessons.html?v=1.7.2">Back to the curriculum</a> · <a href="Dynamic-Problems.html">Previous version</a></p></main>
+<div id="framehost" hidden></div>
+<script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),ROOT="https://tang-generator-v3-private.nirav2000-github.workers.dev",SIZE=12663978,HASH="cb1898081ac3942cade7e4e686d701a2efbf9ee620608ccfac7b2c1c055a2c67";
+let cloud,epoch=0,controller=null,objectURL=null;
+function clear(message){
+ epoch++;controller?.abort();controller=null;
+ $("framehost").replaceChildren();$("framehost").hidden=true;$("intro").hidden=false;
+ $("download").hidden=true;$("download").removeAttribute("href");
+ if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}
+ $("detail").textContent=message||"Sign in with your App Monitor passkey.";
+}
+async function load(_request,isCurrent){
+ clear("Loading private generator (12.7 MB)…");const n=epoch;controller=new AbortController();
+ try{
+  const token=cloud.resourceToken();
+  const r=await fetch(ROOT+"/generator",{headers:{"X-App-Monitor-Session":token},credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal});
+  if(!r.ok){await r.body?.cancel();throw Error(r.status===404?"The private generator import is not ready yet. Reload after the GitHub import succeeds.":r.status===401||r.status===403?"Passkey session is not authorised. Sign out and sign in again.":"Private generator service HTTP "+r.status)}
+  if(r.headers.get("Content-Type")!=="application/octet-stream"||Number(r.headers.get("Content-Length"))!==SIZE)throw Error("Unexpected generator response");
+  const bytes=await r.arrayBuffer();
+  if(n!==epoch||!isCurrent()||!cloud.isReady())return;
+  const sha=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(bytes.byteLength!==SIZE||sha!==HASH)throw Error("Generator file failed integrity verification");
+  if(n!==epoch||!isCurrent()||!cloud.isReady())return;
+  objectURL=URL.createObjectURL(new Blob([bytes],{type:"text/html;charset=utf-8"}));
+  const frame=document.createElement("iframe");frame.title="Tang Math private problem generator";frame.setAttribute("sandbox","allow-scripts allow-modals allow-forms");frame.referrerPolicy="no-referrer";frame.src=objectURL;
+  $("framehost").replaceChildren(frame);$("framehost").hidden=false;$("intro").hidden=true;
+  $("download").href=objectURL;$("download").hidden=false;
+ }catch(e){
+  if(n!==epoch||!isCurrent())return;
+  clear(e.message);throw e;
+ }
+}
+if(!window.TangPrivateCloud){$("status").textContent="Shared authentication could not load. Refresh the page.";$("signin").disabled=true}
+else cloud=TangPrivateCloud.mount({onLoad:load,onLock:()=>clear(),message:$("status"),signIn:$("signin"),signOut:$("signout"),reload:$("reload")});
+</script></body></html>
