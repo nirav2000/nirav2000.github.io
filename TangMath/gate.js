@@ -5,6 +5,11 @@
  function localFor(u,explicit){if(explicit){try{const x=new URL(explicit,location.href);if(x.origin===location.origin&&x.pathname.startsWith('/TangMath/'))return x.href}catch{}}
   const q=u.searchParams,g=q.get('grade'),n=q.get('lesson'),t=q.get('teach');
   if(u.pathname==='/tool'&&q.get('mode')==='teach'&&/^[0-5]$/.test(g||'')&&/^(00[1-9]|0[1-9]\d|1[0-2]\d|13[0-5])$/.test(n||'')&&/^teach-[cpa]\d*$/.test(t||''))return 'Dynamic-Problems-v311.html?lesson=g'+g+'l'+n+'&mode=teach&teach='+encodeURIComponent(t);
+  // Preserve the original unit URL on its icon; main action opens the saved grade PDF.
+  if((u.hostname==='tangmath.com'||u.hostname==='www.tangmath.com')&&u.pathname==='/newteacherguide'&&/^[0-5]$/.test(g||'')&&/^(?:[1-9]|1[0-2])$/.test(q.get('unit')||'')){
+   const grade=g==='0'?'K':g;
+   return 'Indexed-Files.html?v=1.7.3&file='+encodeURIComponent('Tang-Math-'+grade+'-Teacher-Guide.pdf')+'&unit='+q.get('unit')+'#tang-grade-'+grade.toLowerCase();
+  }
   const m=/^\/wb2026\/(g([0-5])[ul][A-Za-z0-9-]+\.pdf)$/.exec(u.pathname);
   if(u.hostname==='cdn.tangmath.com'&&m&&!location.pathname.endsWith('/Indexed-Files.html'))return 'Indexed-Files.html?file='+encodeURIComponent(m[1])+'#tang-grade-'+(m[2]==='0'?'k':m[2]);
   if(!location.pathname.endsWith('/Videos.html')&&(/^\/vaplayer\/[0-5]\d_\d{3}m?$/.test(u.pathname)||u.pathname==='/videos'&&/^[A-Za-z0-9]+$/.test(q.get('v')||'')))return 'Videos.html?watch='+encodeURIComponent(u.href);
