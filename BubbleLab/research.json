@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.1",
   "reviewed": "2026-12-08",
   "sources": {
     "nber": {
@@ -39,7 +39,7 @@
     "shiller": {
       "title": "Robert Shiller historical data",
       "url": "https://www.econ.yale.edu/~shiller/data.htm",
-      "license": "Review source and third-party rights before bundling."
+      "license": "Original research download only; no blanket republication licence verified. Private research copy; interpolated dividends and earnings, historical estimates; no original vintages."
     },
     "bis": {
       "title": "BIS Data Portal",
@@ -116,6 +116,18 @@
       "title": "Drehmann & Juselius: Early warning indicators",
       "url": "https://www.bis.org/publications/working-paper-421-evaluating-early-warning-indicators-banking-crises-satisfying-policy-requirements",
       "license": "Link and original summary."
+    },
+    "ipsos": {
+      "title": "Ipsos Economic Optimism Index (1978–1997)",
+      "url": "https://www.ipsos.com/en-uk/economic-optimism-index-eoi-state-economy-1978-1997",
+      "coverage": "UK poll waves from 1978; historic table assembled later",
+      "license": "Link only until permission and original poll publication dates are established. Do not treat survey fieldwork as release dates."
+    },
+    "hat": {
+      "title": "History of Advertising Trust — British Gas commercial",
+      "url": "https://www.hatads.org.uk/catalogue/record/edc2902a-a0c8-4f48-bf0b-6a9ecbc4108e",
+      "coverage": "1986–87 catalogue dating",
+      "license": "Link to archive only; no copied audiovisual content. Exact broadcast date unknown."
     }
   },
   "events": [
@@ -1009,13 +1021,493 @@
   ],
   "replay": [
     {
+      "id": "uk-1972-budget",
+      "published": "1972-06-01",
+      "availableOn": "1972-06-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Commentary · expansion policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1972/q2/commentary",
+      "summary": "The Bank describes weak demand before the Budget, unemployment still rising, fast bank lending and the Chancellor's higher growth objective of 5%. A miners' strike had disrupted output.",
+      "prompt": "Does faster credit and fiscal expansion restore sustainable growth?",
+      "perspectives": [
+        "employee",
+        "business owner",
+        "banker",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1972-demand",
+      "published": "1972-12-01",
+      "availableOn": "1972-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Commentary · consumption and wages",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1972/q4/commentary",
+      "summary": "Consumption was buoyant and unemployment declining, but investment remained weak. Wage and price inflation concerned the authorities; sterling weakened and rates rose.",
+      "prompt": "Are companies increasing productive capacity as demand rises?",
+      "perspectives": [
+        "employee",
+        "business owner",
+        "investor",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1973-tight",
+      "published": "1973-12-01",
+      "availableOn": "1973-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · monetary tightening",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1973/q4/economic-commentary",
+      "summary": "The November monetary measures were aimed more directly at domestic economic and monetary conditions than earlier action directed at the balance of payments.",
+      "prompt": "What might tightening mean for borrowers and investors?",
+      "perspectives": [
+        "banker",
+        "homeowner",
+        "investor",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1974-oil",
+      "published": "1974-03-01",
+      "availableOn": "1974-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · oil and production",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1974/q1/economic-commentary",
+      "summary": "Higher oil import costs and restricted production during the coal dispute were imposing exceptional pressure on the economy.",
+      "prompt": "How do supply shocks differ from a financial-price reversal?",
+      "perspectives": [
+        "employee",
+        "renter",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1974-firms",
+      "published": "1974-12-01",
+      "availableOn": "1974-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · working capital",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1974/q4/economic-commentary",
+      "summary": "Costs remained under pressure and companies were cutting investment as expensive inventories and financing strained their finances. Budget tax relief was intended to help.",
+      "prompt": "Which businesses can withstand the combination of weak output and rising costs?",
+      "perspectives": [
+        "business owner",
+        "banker",
+        "employee"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1975-output",
+      "published": "1975-03-01",
+      "availableOn": "1975-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · weak activity",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1975/q1/economic-commentary",
+      "summary": "The Bank reported falling output, faster increases in unemployment and pressure on corporate finances. Investment plans were being curtailed even after Budget relief.",
+      "prompt": "Would lower commodity prices immediately restore purchasing power and confidence?",
+      "perspectives": [
+        "employee",
+        "renter",
+        "business owner",
+        "investor"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1975-stabilise",
+      "published": "1975-12-01",
+      "availableOn": "1975-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · tentative stabilisation",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1975/q4/economic-commentary",
+      "summary": "The Bank saw possible signs that output had stopped declining as inventory reductions slowed, and expected a gradual expansion.",
+      "prompt": "Is stabilisation enough to begin investing again?",
+      "perspectives": [
+        "investor",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1976-recovery",
+      "published": "1976-03-01",
+      "availableOn": "1976-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · recovery prospects",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1976/q1/economic-commentary",
+      "summary": "Exports appeared promising, but weak profitability and investment remained serious concerns. Consumption was expected to increase little and inflation was still a major problem.",
+      "prompt": "Can a recovery endure without stronger private investment?",
+      "perspectives": [
+        "employee",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1976-trade",
+      "published": "1976-06-01",
+      "availableOn": "1976-06-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · demand and inflation",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1976/q2/economic-commentary",
+      "summary": "Activity and exports had improved early in the year; further household spending depended partly on saving behaviour because real incomes remained constrained. Inflation remained high relative to competitors.",
+      "prompt": "What would a sterling depreciation mean for real incomes and exporters?",
+      "perspectives": [
+        "renter",
+        "employee",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1976-sterling",
+      "published": "1976-09-01",
+      "availableOn": "1976-09-30",
+      "publisher": "Bank of England",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1976/q3/the-balance-of-payments-and-the-exchange-rate---developments-in-the-first-half-of-1976",
+      "title": "Sterling and balance of payments",
+      "summary": "The Bank found recurrent pressure on the pound from March to June, about a 12% exchange-rate decline and nearly £2,800m in official borrowing and reserve drawings. It cautioned that the precise sources of pressure were difficult to establish.",
+      "prompt": "How do perceptions of an overvalued currency create demands for official financing?",
+      "perspectives": [
+        "banker",
+        "investor",
+        "policymaker"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "archive issue date; conservative month-end availability"
+    },
+    {
+      "id": "uk-1976-rates",
+      "published": "1976-12-01",
+      "availableOn": "1976-12-31",
+      "publisher": "Bank of England",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1976/q4/financial-review",
+      "title": "Financial review · rates and sterling",
+      "summary": "The minimum lending rate rose to 13% in September and 15% in October. Sterling was under pressure and equity prices and turnover had declined over the review period.",
+      "prompt": "Does raising rates help stabilise the currency at the expense of domestic borrowers?",
+      "perspectives": [
+        "homeowner",
+        "banker",
+        "business owner",
+        "investor",
+        "policymaker"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "archive issue date; conservative month-end availability"
+    },
+    {
+      "id": "uk-1976-statement",
+      "published": "1976-12-15",
+      "availableOn": "1976-12-15",
+      "publisher": "Hansard",
+      "source": "https://api.parliament.uk/historic-hansard/commons/1976/dec/15/sterling-balances",
+      "title": "Chancellor's statement on sterling balances",
+      "summary": "The Chancellor announced prospective official support involving the US and West Germany alongside the IMF agreement. He anticipated that it would help confidence recover.",
+      "prompt": "Would additional reserves restore confidence without changes in underlying economic conditions?",
+      "perspectives": [
+        "banker",
+        "policymaker",
+        "business owner"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "dated parliamentary record"
+    },
+    {
+      "id": "uk-1979-industrial",
+      "published": "1979-01-22",
+      "availableOn": "1979-01-22",
+      "publisher": "Hansard",
+      "source": "https://api.parliament.uk/historic-hansard/commons/1979/jan/22/industrial-situation-1",
+      "title": "Parliament debates industrial unrest",
+      "summary": "MPs described hardship and disruption affecting constituents during widespread industrial action. Statements reflect individual speakers' accounts and political arguments, not a nationally representative household survey.",
+      "prompt": "How might disrupted deliveries, services and work change the experience of inflation and household security?",
+      "perspectives": [
+        "employee",
+        "renter",
+        "homeowner",
+        "business owner",
+        "policymaker"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "dated parliamentary record"
+    },
+    {
+      "id": "uk-1979-costs",
+      "published": "1979-12-01",
+      "availableOn": "1979-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary and assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1979/q4/economic-commentary-and-assessment",
+      "summary": "Output had fallen and the world outlook was poor. The Bank was concerned about further oil-price increases and weaker labour demand.",
+      "prompt": "What happens to household and business cash flow if costs rise while demand falls?",
+      "perspectives": [
+        "employee",
+        "homeowner",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1980-output",
+      "published": "1980-03-01",
+      "availableOn": "1980-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Economic commentary · demand and competitiveness",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1980/q1/economic-commentary",
+      "summary": "Consumer-demand growth had slowed as real income growth weakened; manufacturing competitiveness, output and profitability were under pressure.",
+      "prompt": "Is a lower valuation attractive if profits and employment are weakening?",
+      "perspectives": [
+        "employee",
+        "renter",
+        "business owner",
+        "investor"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1981-level",
+      "published": "1981-09-01",
+      "availableOn": "1981-09-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · output levels out",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1981/q3/general-assessment",
+      "summary": "The Bank observed that output had broadly levelled after the preceding year's fall and sterling had reversed its earlier appreciation.",
+      "prompt": "What would convince you that the downturn has ended?",
+      "perspectives": [
+        "employee",
+        "business owner",
+        "investor",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1981-credit",
+      "published": "1981-12-01",
+      "availableOn": "1981-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · monetary conditions",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1981/q4/general-assessment",
+      "summary": "Falling foreign interest rates strengthened sterling; rapid private-sector lending accounted for underlying growth in broad monetary aggregates.",
+      "prompt": "Can credit grow while the international economy remains weak?",
+      "perspectives": [
+        "banker",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1982-rally",
+      "published": "1982-08-18",
+      "availableOn": "1982-08-18",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "US stocks surge as rates ease",
+      "source": "https://www.washingtonpost.com/archive/politics/1982/08/18/stock-market-records-its-largest-jump-ever/de2c73a8-7b8b-4c31-93ef-85d9c2c6236e/",
+      "summary": "A record Dow point gain accompanied falling bank prime rates and a prominent economist's changed view on future interest rates. The Dow closed at 831.24.",
+      "prompt": "Would you commit savings now, while the economic outlook remains uncertain?",
+      "perspectives": [
+        "investor",
+        "banker",
+        "business owner"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1982-follow",
+      "published": "1982-08-24",
+      "availableOn": "1982-08-24",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "Further stock gains draw in funds",
+      "source": "https://www.washingtonpost.com/archive/business/1982/08/24/stocks-continue-climb/420e49ef-9db1-4b81-9baa-95b0ef51cd3e/",
+      "summary": "Another substantial rise put the Dow at 891.17. Analysts interpreted strong transport shares as a possible sign of industrial recovery.",
+      "prompt": "Is this price rise supported by future demand or a shift in discount rates?",
+      "perspectives": [
+        "investor",
+        "business owner"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1982-rates",
+      "published": "1982-09-01",
+      "availableOn": "1982-09-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · inflation and rates",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1982/q3/general-assessment",
+      "summary": "The Bank described disappointing international recovery prospects but improving inflation and falling rates, especially in America.",
+      "prompt": "Does disinflation change the relative attraction of equities, bonds and cash?",
+      "perspectives": [
+        "investor",
+        "homeowner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1982-outlook",
+      "published": "1982-12-01",
+      "availableOn": "1982-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · recovery uncertain",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1982/q4/general-assessment",
+      "summary": "UK output in 1982 had disappointed while inflation had improved. The Bank considered a stronger world economy and continued disinflation important to the next year's prospects.",
+      "prompt": "What would you need to see before concluding recovery was sustainable?",
+      "perspectives": [
+        "employee",
+        "investor",
+        "business owner"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1983-growth",
+      "published": "1983-12-01",
+      "availableOn": "1983-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · returning growth",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1983/q4/general-assessment",
+      "summary": "The UK was recovering comparatively strongly. Lower inflation helped household spending; brisk retail activity and mortgage borrowing supported demand.",
+      "prompt": "Is the improvement in purchasing power sufficient without rising borrowing?",
+      "perspectives": [
+        "homeowner",
+        "renter",
+        "employee",
+        "business owner",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1984-credit",
+      "published": "1984-03-01",
+      "availableOn": "1984-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · spending and borrowing",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1984/q1/general-assessment",
+      "summary": "Consumer demand had benefited from reduced saving and rising borrowing, and both households and companies were accumulating financial assets as well.",
+      "prompt": "Where is the additional money entering asset markets coming from?",
+      "perspectives": [
+        "homeowner",
+        "investor",
+        "banker",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1984-turbulence",
+      "published": "1984-06-01",
+      "availableOn": "1984-06-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "General assessment · financial stability",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1984/q2/general-assessment",
+      "summary": "The Bank noted that intense market turbulence in May had subsided, although confidence and underlying problems had not fully recovered.",
+      "prompt": "Is market turbulence a reason to expect an economic recession?",
+      "perspectives": [
+        "investor",
+        "banker",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
       "published": "1985-03-01",
       "title": "General assessment",
       "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1985/q1/general-assessment",
       "kind": "contemporary publication",
       "summary": "The dollar had risen sharply and sterling had been under pressure. Policymakers acted to protect disinflation, while expecting continued underlying growth.",
       "prompt": "Would a currency defence require an interest-rate decision that works against domestic recovery?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-01",
+      "availableOn": "1985-03-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1985-12-01",
@@ -1024,7 +1516,33 @@
       "kind": "contemporary publication",
       "summary": "UK recovery and disinflation appeared likely to continue; labour costs and international trade imbalances remained concerns.",
       "prompt": "Would you expect continued growth or tighter policy?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-02",
+      "availableOn": "1985-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "tell-sid-archive",
+      "published": "1986",
+      "availableOn": null,
+      "country": "GBR",
+      "publisher": "History of Advertising Trust",
+      "kind": "archival commercial; broadcast date unresolved",
+      "title": "British Gas commercial: The Word",
+      "source": "https://www.hatads.org.uk/catalogue/record/edc2902a-a0c8-4f48-bf0b-6a9ecbc4108e",
+      "summary": "An original-period commercial for the British Gas share offer. The catalogue dates the material 1986–87, not its exact first transmission.",
+      "prompt": "Consider the appeal to new retail shareholders.",
+      "perspectives": [
+        "investor"
+      ],
+      "strictEligible": false,
+      "datePrecision": "1986–87 catalogue range only"
     },
     {
       "published": "1986-03-01",
@@ -1033,7 +1551,16 @@
       "kind": "contemporary publication",
       "summary": "Oil prices had collapsed. Cheaper energy was expected to support importing economies, although UK oil income and government revenue faced losses; oil-exporting debtors faced particular difficulties.",
       "prompt": "Who benefits from lower oil prices, and who is made financially vulnerable?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-03",
+      "availableOn": "1986-03-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1986-06-01",
@@ -1042,7 +1569,36 @@
       "kind": "contemporary publication",
       "summary": "Cheaper oil was helping inflation and interest rates before producing an obvious acceleration in output. Rapid UK earnings and liquidity growth complicated the policy decision.",
       "prompt": "Could low inflation conceal a build-up of financial vulnerability?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-04",
+      "availableOn": "1986-06-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-gas-1986",
+      "published": "1986-07-07",
+      "availableOn": "1986-07-07",
+      "country": "GBR",
+      "publisher": "Hansard",
+      "datePrecision": "debate or written-answer date",
+      "kind": "contemporary parliamentary record",
+      "title": "British Gas: privatisation debate",
+      "source": "https://api.parliament.uk/historic-hansard/commons/1986/jul/07/british-gas-1",
+      "summary": "Parliament discussed the proposed privatisation, including connection costs, competition and regulatory safeguards.",
+      "prompt": "What might change for customers, potential shareholders and taxpayers?",
+      "perspectives": [
+        "renter",
+        "homeowner",
+        "investor",
+        "policymaker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1986-12-01",
@@ -1051,7 +1607,16 @@
       "kind": "contemporary publication",
       "summary": "Output and personal consumption were recovering as real incomes rose. Imports expanded more quickly than domestic supply, weakening the current account; the Bank was conditionally optimistic.",
       "prompt": "Is the recovery supported by productive capacity, household demand, or credit?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-05",
+      "availableOn": "1986-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1987-03-01",
@@ -1060,7 +1625,35 @@
       "kind": "contemporary publication",
       "summary": "Overseas private consumption was expanding, industrial output lagged, inflation was subdued and profitability was improving. The UK recovery looked relatively strong.",
       "prompt": "Would you see improving profitability as a durable reason for rising equity prices?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-06",
+      "availableOn": "1987-03-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1987-reform",
+      "published": "1987-03-01",
+      "availableOn": "1987-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Stock Exchange reforms",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1987/q1/change-in-the-stock-exchange-and-regulation-of-the-city",
+      "summary": "The Bank reported more competition, lower dealing costs, increased liquidity and new British and foreign financial firms following the October reforms.",
+      "prompt": "Could market access and lower trading costs justify higher valuations?",
+      "perspectives": [
+        "investor",
+        "banker",
+        "policymaker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1987-06-01",
@@ -1069,7 +1662,89 @@
       "kind": "contemporary publication",
       "summary": "UK growth was outperforming overseas growth. The Bank believed the Budget and lower rates could support expansion, but weak international demand and trade tensions were concerns.",
       "prompt": "What would make these optimistic growth expectations fail?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-07",
+      "availableOn": "1987-06-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-gas-1987",
+      "published": "1987-07-23",
+      "availableOn": "1987-07-23",
+      "country": "GBR",
+      "publisher": "Hansard",
+      "datePrecision": "debate or written-answer date",
+      "kind": "contemporary parliamentary record",
+      "title": "British Gas: marketing costs",
+      "source": "https://api.parliament.uk/historic-hansard/written-answers/1987/jul/23/british-gas-privatisation",
+      "summary": "The minister reported £35m in overall marketing costs, including prospectus distribution, customer mailing and advertising. He argued the campaign helped prepare the share market.",
+      "prompt": "Did widening share ownership increase market participation or simply transfer existing wealth?",
+      "perspectives": [
+        "investor",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1987-record",
+      "published": "1987-08-12",
+      "availableOn": "1987-08-12",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "A succession of market records",
+      "source": "https://www.washingtonpost.com/archive/business/1987/08/12/stocks-set-a-record-_again/a648e497-3dfe-412b-987f-0e35c1e9ec1e/",
+      "summary": "The Dow had reached 2,680.48, up 41.4% since the start of the year. Analysts described buyers who had waited for a correction joining the rally.",
+      "prompt": "Would you interpret the momentum as confirmation or as a sign of speculative demand?",
+      "perspectives": [
+        "investor",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1987-wealth",
+      "published": "1987-08-13",
+      "availableOn": "1987-08-13",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "Five years of equity wealth creation",
+      "source": "https://www.washingtonpost.com/archive/politics/1987/08/13/5-year-old-bull-market-leaves-a-trail-of-riches/a7ef953f-4bc6-4d2a-a475-75652082243e/",
+      "summary": "The report put the broad Wilshire stock-market value at $3.257 trillion, versus $1.051 trillion five years earlier, alongside sustained investor scepticism.",
+      "prompt": "How much of the increased wealth reflects corporate earnings rather than willingness to pay more for them?",
+      "perspectives": [
+        "investor",
+        "business owner",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1987-profit",
+      "published": "1987-08-26",
+      "availableOn": "1987-08-26",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "Another high as profit expectations rise",
+      "source": "https://www.washingtonpost.com/archive/business/1987/08/26/bull-market-rages-on-to-new-high/a9975e3b-afc6-42ac-9adc-d772f789a57b/",
+      "summary": "Optimism about company profits, stronger bonds and dollar strength supported buying; the Dow closed at 2,722.42. Some observers questioned self-reinforcing demand.",
+      "prompt": "What evidence would make you reduce exposure?",
+      "perspectives": [
+        "investor",
+        "business owner"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1987-09-01",
@@ -1078,7 +1753,55 @@
       "kind": "contemporary publication",
       "summary": "UK demand and output had exceeded expectations and unemployment continued to fall. The Bank expected expansion to continue, while flagging rapid credit growth, strong spending and weaker trade figures.",
       "prompt": "Based only on today's information, how exposed is the economy to a financial or policy shock?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-08",
+      "availableOn": "1987-09-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1987-crash",
+      "published": "1987-10-20",
+      "availableOn": "1987-10-20",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "Massive stock-market decline",
+      "source": "https://www.washingtonpost.com/archive/politics/1987/10/20/stock-market-suffers-largest-loss-in-history-as-dow-industrial-average-drops-508-points/f06f3131-6d4a-485f-b05e-d3278ed953db/",
+      "summary": "The Dow lost 22.6% the previous day. Reported explanations included inflation and rate concerns, selling feedback, computerised trading and investors demanding cash.",
+      "prompt": "Is this a liquidity shock, a lasting decline in expected earnings or the beginning of an economic crisis?",
+      "perspectives": [
+        "investor",
+        "banker",
+        "employee",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1987-investors",
+      "published": "1987-10-20",
+      "availableOn": "1987-10-20",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "Local investors watch the decline",
+      "source": "https://www.washingtonpost.com/archive/business/1987/10/20/plunge-stuns-local-investors/01248413-db6e-42e1-b8d7-7ed4d5e1555c/",
+      "summary": "The newspaper described investors gathering at brokerage offices to follow market quotes. The reporting describes individual losses and reactions, not a representative survey.",
+      "prompt": "How might investment losses affect households with and without debt?",
+      "perspectives": [
+        "investor",
+        "homeowner",
+        "employee"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1987-12-01",
@@ -1087,7 +1810,16 @@
       "kind": "contemporary publication",
       "summary": "The Bank described a dramatic international equity correction and explained why central banks had adopted a supportive liquidity stance. It questioned whether the scale of the fall matched the new fundamental information.",
       "prompt": "Is this primarily a market-liquidity event or a threat to credit and employment?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-09",
+      "availableOn": "1987-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1988-03-01",
@@ -1096,7 +1828,16 @@
       "kind": "contemporary publication",
       "summary": "The Bank now viewed the fall in the dollar as more consequential for US trading partners than the equity-price fall. UK demand had exceeded output as the saving ratio fell.",
       "prompt": "Has the equity crash damaged the real economy or are different domestic vulnerabilities growing?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-10",
+      "availableOn": "1988-03-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1988-06-01",
@@ -1105,7 +1846,16 @@
       "kind": "contemporary publication",
       "summary": "Domestic demand remained strong despite continuing unease in international markets. The Bank weighed inflation risks against growth.",
       "prompt": "Would you raise rates or protect the recovery?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-11",
+      "availableOn": "1988-06-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1988-09-01",
@@ -1114,7 +1864,16 @@
       "kind": "contemporary publication",
       "summary": "Strong demand, rising costs, fast credit expansion and exceptional mortgage lending were evident. Monetary easing gave way to tightening.",
       "prompt": "What would higher mortgage costs do to housing demand?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-12",
+      "availableOn": "1988-09-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1988-12-01",
@@ -1123,7 +1882,16 @@
       "kind": "contemporary publication",
       "summary": "Domestic output remained strong, but spending was expanding faster and wage growth had accelerated. The Bank considered how monetary tightening was affecting the housing market.",
       "prompt": "Can tighter money restrain inflation without a serious housing downturn?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-13",
+      "availableOn": "1988-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1988-12-01",
@@ -1132,7 +1900,16 @@
       "kind": "contemporary publication",
       "summary": "Bank base rates reached 12% in the July–September quarter. Domestic demand and monetary aggregates were still growing rapidly.",
       "prompt": "Is inflation control creating a separate financial vulnerability?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-14",
+      "availableOn": "1988-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1989-03-01",
@@ -1141,7 +1918,16 @@
       "kind": "contemporary publication",
       "summary": "Housing transactions had slowed in several regions, mortgage lending had fallen and higher mortgage costs were contributing to measured inflation. Base rates had reached 13% in November.",
       "prompt": "Which indicators distinguish cooling from an impending recession?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-15",
+      "availableOn": "1989-03-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1990-12-01",
@@ -1150,7 +1936,16 @@
       "kind": "contemporary publication",
       "summary": "The Bank reported clear evidence of slowing real activity. Rates were 15% through the third quarter; ERM entry brought a reduction to 14%.",
       "prompt": "Can the exchange-rate commitment coexist with domestic recovery?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-16",
+      "availableOn": "1990-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1991-06-01",
@@ -1159,7 +1954,36 @@
       "kind": "contemporary publication",
       "summary": "Available data confirmed a recession in the second half of 1990 and further weakening in 1991. Rate cuts were cautious because of inflation and confidence concerns.",
       "prompt": "Would falling rates suffice to revive households and businesses?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-17",
+      "availableOn": "1991-06-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1991-default",
+      "published": "1991-12-01",
+      "availableOn": "1991-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Patterns of default",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1991/q4/patterns-of-default-in-the-non-financial-private-sectors",
+      "summary": "Household and company loan defaults had risen sharply. The Bank examined whether increased gearing during the preceding decade helped explain the severity.",
+      "prompt": "Why might lower interest rates fail to immediately reverse defaults?",
+      "perspectives": [
+        "homeowner",
+        "business owner",
+        "banker",
+        "employee"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1992-03-01",
@@ -1168,7 +1992,36 @@
       "kind": "contemporary publication",
       "summary": "Survey optimism had not translated into a sustained output recovery. Further easing was constrained by inflation convergence and the ERM.",
       "prompt": "How long can domestic weakness coexist with the exchange-rate policy?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-18",
+      "availableOn": "1992-03-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1992-income",
+      "published": "1992-03-01",
+      "availableOn": "1992-03-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Domestic economy · household adjustment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1992/q1/the-domestic-economy",
+      "summary": "Expected recovery had not appeared. Real income and consumption were broadly flat, and the Bank considered whether borrowers were correcting earlier debt-financed spending.",
+      "prompt": "Will households spend lower interest costs or repay debt?",
+      "perspectives": [
+        "homeowner",
+        "renter",
+        "employee",
+        "banker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1992-06-01",
@@ -1177,7 +2030,54 @@
       "kind": "contemporary publication",
       "summary": "Weak demand and rising unemployment persisted. A rate cut could put sterling's position in the ERM at risk.",
       "prompt": "What options remain when policy objectives conflict?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-19",
+      "availableOn": "1992-06-30",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1992-equity",
+      "published": "1992-09-01",
+      "availableOn": "1992-09-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Domestic economy · housing and debt",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1992/q3/the-domestic-economy",
+      "summary": "Weak major purchases, falling home prices and cautious borrowers were weighing on demand even as lower rates reduced some servicing costs. Inflation was easing.",
+      "prompt": "If the value of a house falls below its mortgage, how does that change the household's choices?",
+      "perspectives": [
+        "homeowner",
+        "renter",
+        "employee",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-gas-1992",
+      "published": "1992-10-19",
+      "availableOn": "1992-10-19",
+      "country": "GBR",
+      "publisher": "Hansard",
+      "datePrecision": "debate or written-answer date",
+      "kind": "contemporary parliamentary record",
+      "title": "Privatisation: published share registers and advertising costs",
+      "source": "https://api.parliament.uk/historic-hansard/written-answers/1992/oct/19/privatisation",
+      "summary": "A parliamentary answer recorded 4,407,079 entries on the British Gas share register at flotation and £21.4m of advertising expenditure. Share register size is not a count of unique individuals across companies.",
+      "prompt": "How can we distinguish initial participation from long-term household share ownership?",
+      "perspectives": [
+        "investor",
+        "policymaker"
+      ],
+      "strictEligible": true
     },
     {
       "published": "1992-12-01",
@@ -1186,7 +2086,135 @@
       "kind": "contemporary publication",
       "summary": "The Bank reviewed sterling's September suspension from the ERM, German reunification pressures and the conflict between exchange-rate obligations and UK domestic conditions.",
       "prompt": "How does a change in monetary regime alter the recovery?",
-      "country": "GBR"
+      "country": "GBR",
+      "id": "legacy-20",
+      "availableOn": "1992-12-31",
+      "publisher": "Bank of England",
+      "datePrecision": "quarterly archive issue; conservative month-end availability",
+      "perspectives": [
+        "policymaker",
+        "banker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1992-regime",
+      "published": "1992-12-01",
+      "availableOn": "1992-12-31",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "Domestic economy · monetary regime change",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1992/q4/the-domestic-economy",
+      "summary": "The Bank reported fragile demand, discounting, job reductions and renewed housing weakness. It expected monetary easing after sterling left the ERM to support growth.",
+      "prompt": "Which evidence would distinguish a sustainable recovery from a temporary currency-related boost?",
+      "perspectives": [
+        "homeowner",
+        "employee",
+        "business owner",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "us-1993-market",
+      "published": "1993-10-20",
+      "availableOn": "1993-10-20",
+      "country": "USA",
+      "publisher": "The Washington Post",
+      "datePrecision": "archive issue date; where display and URL differ use the later date",
+      "kind": "contemporary newspaper",
+      "title": "US market update",
+      "source": "https://www.washingtonpost.com/archive/business/1993/10/20/dow-nasdaq-drop-on-profit-taking/c83cc7a8-8cba-492f-bcc3-e8f1e283b09a/",
+      "summary": "The Dow was reported at 3,635.32 after a modest decline; the report noted the anniversary of the 1987 market fall.",
+      "prompt": "Does a market recovery tell us whether the economy or households have recovered?",
+      "perspectives": [
+        "investor",
+        "employee"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1993-policy",
+      "published": "1993-12-01",
+      "availableOn": "1993-12-31",
+      "publisher": "Bank of England",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1993/q4/operation-of-monetary-policy",
+      "title": "Monetary policy · broadening recovery",
+      "summary": "The Bank believed recovery was becoming broader and left rates unchanged during the third quarter. Its August forecast projected inflation still within the target range in early 1994 despite announced tax increases.",
+      "prompt": "What evidence would confirm that demand and employment are recovering without renewed inflation?",
+      "perspectives": [
+        "employee",
+        "business owner",
+        "investor",
+        "policymaker"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "archive issue date; conservative month-end availability"
+    },
+    {
+      "id": "uk-1994-policy",
+      "published": "1994-12-01",
+      "availableOn": "1994-12-31",
+      "publisher": "Bank of England",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1994/q4/operation-of-monetary-policy",
+      "title": "Monetary policy · stronger activity",
+      "summary": "Output growth and increasing signs of price pressure led to an official half-point rate increase in September. The Bank reported initial gains in sterling and lower long-term bond yields.",
+      "prompt": "When can tighter policy support rather than undermine market confidence?",
+      "perspectives": [
+        "investor",
+        "business owner",
+        "banker",
+        "homeowner",
+        "policymaker"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "archive issue date; conservative month-end availability"
+    },
+    {
+      "id": "uk-1995-housing",
+      "published": "1995-09-01",
+      "availableOn": "1995-09-30",
+      "country": "GBR",
+      "publisher": "Bank of England",
+      "datePrecision": "archive issue date; conservative month-end availability",
+      "kind": "contemporary publication",
+      "title": "The housing market and the economy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1995/q3/the-housing-market-and-the-economy",
+      "summary": "The Bank considered alternative explanations for links between housing, consumption and the wider economy under low inflation.",
+      "prompt": "What lasting constraints can a housing downturn leave after monetary conditions improve?",
+      "perspectives": [
+        "homeowner",
+        "renter",
+        "banker",
+        "policymaker"
+      ],
+      "strictEligible": true
+    },
+    {
+      "id": "uk-1995-policy",
+      "published": "1995-12-01",
+      "availableOn": "1995-12-31",
+      "publisher": "Bank of England",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1995/q4/operation-of-monetary-policy",
+      "title": "Monetary policy · changing inflation expectations",
+      "summary": "Rates had been unchanged in the third quarter. Expectations of near-term inflation fell but longer-term expectations remained above the official target.",
+      "prompt": "Is the economy experiencing a durable shift towards low inflation?",
+      "perspectives": [
+        "investor",
+        "employee",
+        "homeowner",
+        "policymaker"
+      ],
+      "country": "GBR",
+      "kind": "contemporary publication",
+      "strictEligible": true,
+      "datePrecision": "archive issue date; conservative month-end availability"
     }
   ],
   "indicators": {
@@ -1242,7 +2270,10 @@
       "published": "1988-12-01",
       "revision": null,
       "quality": "contemporary reported level",
-      "source": "replay:1988-12-01"
+      "source": "replay:legacy-13",
+      "availableOn": "1988-12-31",
+      "strictEligible": true,
+      "retrieved": null
     },
     {
       "country": "GBR",
@@ -1254,7 +2285,10 @@
       "published": "1990-12-01",
       "revision": null,
       "quality": "contemporary reported level",
-      "source": "replay:1990-12-01"
+      "source": "replay:legacy-16",
+      "availableOn": "1990-12-31",
+      "strictEligible": true,
+      "retrieved": null
     },
     {
       "country": "GBR",
@@ -1266,7 +2300,10 @@
       "published": "1990-12-01",
       "revision": null,
       "quality": "contemporary reported level",
-      "source": "replay:1990-12-01"
+      "source": "replay:legacy-16",
+      "availableOn": "1990-12-31",
+      "strictEligible": true,
+      "retrieved": null
     },
     {
       "country": "GBR",
@@ -1278,7 +2315,190 @@
       "published": "1989-03-01",
       "revision": null,
       "quality": "contemporary reported level",
-      "source": "replay:1989-03-01"
+      "source": "replay:legacy-15",
+      "availableOn": "1989-03-31",
+      "strictEligible": true,
+      "retrieved": null
+    },
+    {
+      "country": "USA",
+      "metric": "djia-close",
+      "date": "1982-08-17",
+      "value": 831.24,
+      "unit": "index points",
+      "frequency": "event",
+      "published": "1982-08-18",
+      "availableOn": "1982-08-18",
+      "revision": null,
+      "source": "replay:us-1982-rally",
+      "quality": "reported observation",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "USA",
+      "metric": "djia-close",
+      "date": "1982-08-23",
+      "value": 891.17,
+      "unit": "index points",
+      "frequency": "event",
+      "published": "1982-08-24",
+      "availableOn": "1982-08-24",
+      "revision": null,
+      "source": "replay:us-1982-follow",
+      "quality": "reported observation",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "USA",
+      "metric": "djia-close",
+      "date": "1987-08-11",
+      "value": 2680.48,
+      "unit": "index points",
+      "frequency": "event",
+      "published": "1987-08-12",
+      "availableOn": "1987-08-12",
+      "revision": null,
+      "source": "replay:us-1987-record",
+      "quality": "reported observation",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "USA",
+      "metric": "djia-close",
+      "date": "1987-08-25",
+      "value": 2722.42,
+      "unit": "index points",
+      "frequency": "event",
+      "published": "1987-08-26",
+      "availableOn": "1987-08-26",
+      "revision": null,
+      "source": "replay:us-1987-profit",
+      "quality": "reported observation",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "USA",
+      "metric": "djia-close",
+      "date": "1987-10-19",
+      "value": 1738,
+      "unit": "index points",
+      "frequency": "event",
+      "published": "1987-10-20",
+      "availableOn": "1987-10-20",
+      "revision": null,
+      "source": "replay:us-1987-crash",
+      "quality": "reported rounded index level",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "USA",
+      "metric": "djia-daily-return",
+      "date": "1987-10-19",
+      "value": -22.6,
+      "unit": "%",
+      "frequency": "event",
+      "published": "1987-10-20",
+      "availableOn": "1987-10-20",
+      "revision": null,
+      "source": "replay:us-1987-crash",
+      "quality": "reported observation",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "USA",
+      "metric": "djia-close",
+      "date": "1993-10-19",
+      "value": 3635.32,
+      "unit": "index points",
+      "frequency": "event",
+      "published": "1993-10-20",
+      "availableOn": "1993-10-20",
+      "revision": null,
+      "source": "replay:us-1993-market",
+      "quality": "reported observation",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "GBR",
+      "metric": "privatisation-marketing-gbp-m",
+      "date": "1987-07-23",
+      "value": 35,
+      "unit": "million GBP, ex VAT",
+      "frequency": "event",
+      "published": "1987-07-23",
+      "availableOn": "1987-07-23",
+      "revision": null,
+      "source": "replay:uk-gas-1987",
+      "quality": "reported marketing costs, not advertising alone",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "GBR",
+      "metric": "british-gas-share-register",
+      "date": "1986-12-31",
+      "value": 4407079,
+      "unit": "register entries",
+      "frequency": "event",
+      "published": "1992-10-19",
+      "availableOn": "1992-10-19",
+      "revision": null,
+      "source": "replay:uk-gas-1992",
+      "quality": "reported retrospectively in parliamentary answer; not unique people",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "GBR",
+      "metric": "british-gas-advertising-gbp-m",
+      "date": "1986-12-31",
+      "value": 21.4,
+      "unit": "million GBP ex VAT",
+      "frequency": "event",
+      "published": "1992-10-19",
+      "availableOn": "1992-10-19",
+      "revision": null,
+      "source": "replay:uk-gas-1992",
+      "quality": "reported retrospectively in parliamentary answer",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "GBR",
+      "metric": "minimum-lending-rate",
+      "date": "1976-09-10",
+      "value": 13,
+      "unit": "%",
+      "frequency": "event",
+      "published": "1976-12-01",
+      "availableOn": "1976-12-31",
+      "revision": null,
+      "source": "replay:uk-1976-rates",
+      "quality": "original reported policy change; archival issue availability conservative",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
+    },
+    {
+      "country": "GBR",
+      "metric": "minimum-lending-rate",
+      "date": "1976-10-07",
+      "value": 15,
+      "unit": "%",
+      "frequency": "event",
+      "published": "1976-12-01",
+      "availableOn": "1976-12-31",
+      "revision": null,
+      "source": "replay:uk-1976-rates",
+      "quality": "original reported policy change; archival issue availability conservative",
+      "retrieved": "2026-12-08",
+      "strictEligible": true
     }
   ]
 }
