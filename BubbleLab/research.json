@@ -1,0 +1,1203 @@
+{
+  "version": "0.1.0",
+  "reviewed": "2026-12-08",
+  "sources": {
+    "nber": {
+      "title": "NBER business-cycle chronology via FRED",
+      "url": "https://fred.stlouisfed.org/help/data/understanding-the-data/recession-bars/",
+      "license": "Published recession dates; cite NBER/FRED. Retrospective chronology, not vintage data."
+    },
+    "nberAnnouncement": {
+      "title": "NBER dating procedure and announcement delays",
+      "url": "https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions",
+      "license": "Link and original summaries."
+    },
+    "jst": {
+      "title": "Jordà–Schularick–Taylor Macrohistory R6",
+      "url": "https://www.macrohistory.net/database/",
+      "license": "Non-commercial only, attribution and identical terms for sharing; review constituent series. Private acquisition pending; no redistribution.",
+      "coverage": "18 advanced economies, annual from 1870, 48 variables"
+    },
+    "boe": {
+      "title": "Bank of England Millennium of Macroeconomic Data",
+      "url": "https://www.bankofengland.co.uk/statistics/research-datasets",
+      "license": "Check workbook/series terms and attribution before acquisition or redistribution.",
+      "coverage": "UK historical series, some from 13th century; version 3.1 to 2016"
+    },
+    "wdi": {
+      "title": "World Bank World Development Indicators",
+      "url": "https://data.worldbank.org/",
+      "license": "Default CC BY 4.0 plus World Bank terms; third-party exceptions must be checked by indicator.",
+      "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "coverage": "Annual, broadly since 1960; current revised data, not historical vintages"
+    },
+    "fred": {
+      "title": "FRED and ALFRED",
+      "url": "https://alfred.stlouisfed.org/",
+      "license": "Series-specific rights; Nasdaq/S&P and other commercial series not bundled; vintage coverage varies."
+    },
+    "shiller": {
+      "title": "Robert Shiller historical data",
+      "url": "https://www.econ.yale.edu/~shiller/data.htm",
+      "license": "Review source and third-party rights before bundling."
+    },
+    "bis": {
+      "title": "BIS Data Portal",
+      "url": "https://data.bis.org/",
+      "license": "Check series rights and coverage.",
+      "coverage": "Credit, debt-service ratios, financial conditions"
+    },
+    "imf": {
+      "title": "IMF Data",
+      "url": "https://data.imf.org/",
+      "license": "Check terms and individual crisis dataset."
+    },
+    "ons": {
+      "title": "Office for National Statistics",
+      "url": "https://www.ons.gov.uk/",
+      "license": "Check OGL and exceptions."
+    },
+    "oecd": {
+      "title": "OECD Data Explorer",
+      "url": "https://data-explorer.oecd.org/",
+      "license": "Check dataset terms."
+    },
+    "eurostat": {
+      "title": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/",
+      "license": "Check reuse notices."
+    },
+    "fed29": {
+      "title": "Federal Reserve History: stock market crash of 1929",
+      "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+      "license": "Link and original summaries; not contemporary."
+    },
+    "feddep": {
+      "title": "Federal Reserve History: Great Depression",
+      "url": "https://www.federalreservehistory.org/essays/great-depression",
+      "license": "Link and original summaries; not contemporary."
+    },
+    "fed87": {
+      "title": "Federal Reserve History: Black Monday",
+      "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987",
+      "license": "Link and original summaries; not contemporary."
+    },
+    "fed08": {
+      "title": "Federal Reserve History: Great Recession",
+      "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709",
+      "license": "Link and reported statistics; retrospective October 2013 data."
+    },
+    "fed08b": {
+      "title": "Federal Reserve History: Great Recession and aftermath",
+      "url": "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath",
+      "license": "Link and original summaries."
+    },
+    "erp02": {
+      "title": "Economic Report of the President, 2002 (FRASER)",
+      "url": "https://fraser.stlouisfed.org/title/economic-report-president-45/2002-8101/fulltext",
+      "license": "Original US government report; link, reported statistic and original summary."
+    },
+    "boehist": {
+      "title": "Bank of England history: ERM exit",
+      "url": "https://www.bankofengland.co.uk/about/history",
+      "license": "Link and original summary; retrospective."
+    },
+    "leveraged": {
+      "title": "Jordà, Schularick & Taylor: Leveraged Bubbles (2015)",
+      "url": "https://www.nber.org/papers/w21486",
+      "license": "Link and original summary."
+    },
+    "credit": {
+      "title": "Schularick & Taylor: Credit Booms Gone Bust",
+      "url": "https://www.nber.org/papers/w15512",
+      "license": "Link and original summary."
+    },
+    "bis421": {
+      "title": "Drehmann & Juselius: Early warning indicators",
+      "url": "https://www.bis.org/publications/working-paper-421-evaluating-early-warning-indicators-banking-crises-satisfying-policy-requirements",
+      "license": "Link and original summary."
+    }
+  },
+  "events": [
+    {
+      "id": "tulip",
+      "title": "Dutch tulip speculation",
+      "start": "1637",
+      "country": "NLD",
+      "categories": [
+        "speculation"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "southsea",
+      "title": "South Sea bubble",
+      "start": "1720",
+      "country": "GBR",
+      "categories": [
+        "equity",
+        "speculation"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "mississippi",
+      "title": "Mississippi bubble",
+      "start": "1720",
+      "country": "FRA",
+      "categories": [
+        "equity",
+        "currency"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "railway",
+      "title": "British railway mania",
+      "start": "1845",
+      "country": "GBR",
+      "categories": [
+        "equity",
+        "investment"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "1873",
+      "title": "Panic of 1873",
+      "start": "1873",
+      "country": "USA",
+      "categories": [
+        "banking",
+        "equity",
+        "recession"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "1893",
+      "title": "Panic of 1893",
+      "start": "1893",
+      "country": "USA",
+      "categories": [
+        "banking",
+        "recession"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "1907",
+      "title": "Panic of 1907",
+      "start": "1907",
+      "country": "USA",
+      "categories": [
+        "banking",
+        "liquidity"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "1929",
+      "title": "1929 crash and Great Depression",
+      "start": "1929",
+      "country": "USA",
+      "categories": [
+        "equity",
+        "banking",
+        "depression"
+      ],
+      "drivers": [
+        "Mass-market equity optimism and strong price appreciation",
+        "Margin lending and dependence on continued rising asset prices",
+        "Reversal of equity prices and investor confidence",
+        "Bank panics, monetary contraction and debt-deflation spread the damage; international gold-standard constraints mattered",
+        "Major banking and monetary regime changes followed; recovery was uneven"
+      ],
+      "metrics": [
+        {
+          "label": "DJIA level",
+          "value": 63,
+          "unit": "index points",
+          "window": "August 1921",
+          "source": "fed29"
+        },
+        {
+          "label": "DJIA peak",
+          "value": 381,
+          "unit": "index points",
+          "window": "September 1929",
+          "source": "fed29"
+        },
+        {
+          "label": "NBER recession duration",
+          "value": 43,
+          "unit": "months",
+          "window": "August 1929–March 1933",
+          "source": "nber"
+        }
+      ],
+      "refs": [
+        "fed29",
+        "feddep",
+        "nber"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "1937",
+      "title": "1937–38 US recession",
+      "start": "1937",
+      "country": "USA",
+      "categories": [
+        "recession"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "oil",
+      "title": "Oil shocks and stagflation",
+      "start": "1973",
+      "country": "Global",
+      "categories": [
+        "supply shock",
+        "inflation",
+        "recession"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "volcker",
+      "title": "1980–82 US recessions",
+      "start": "1980",
+      "country": "USA",
+      "categories": [
+        "monetary tightening",
+        "recession"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "1987",
+      "title": "Black Monday",
+      "start": "1987",
+      "country": "USA",
+      "categories": [
+        "equity",
+        "liquidity"
+      ],
+      "drivers": [
+        "Strong equity gains and optimism through mid-1987",
+        "Portfolio insurance and interconnected markets increased feedback; not the same balance-sheet configuration as 2008",
+        "Trade/currency concerns and falling prices overwhelmed market liquidity",
+        "Sell orders cascaded, but the US did not enter a recession immediately; market dysfunction was not a general banking collapse",
+        "Central-bank liquidity support and later market safeguards"
+      ],
+      "metrics": [
+        {
+          "label": "DJIA rise",
+          "value": 44,
+          "unit": "%",
+          "window": "first seven months to late August 1987",
+          "source": "fed87"
+        },
+        {
+          "label": "DJIA one-day fall",
+          "value": -22.6,
+          "unit": "%",
+          "window": "19 October 1987, NOT peak-to-trough",
+          "source": "fed87"
+        }
+      ],
+      "refs": [
+        "fed87",
+        "nber"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "lawson",
+      "title": "Lawson boom and UK recession",
+      "start": "1988",
+      "country": "GBR",
+      "categories": [
+        "property",
+        "credit",
+        "recession",
+        "monetary tightening"
+      ],
+      "drivers": [
+        "Strong domestic demand, financial liberalisation and optimistic growth expectations",
+        "Rapid credit and mortgage expansion; exposure to floating-rate borrowing",
+        "Monetary tightening to address domestic inflation and external pressures",
+        "Higher debt service, housing weakness and contraction in domestic spending; ERM constraint complicated later easing",
+        "Rate reductions, then a change in exchange-rate regime; economic recovery requires separate measurement"
+      ],
+      "metrics": [
+        {
+          "label": "Bank base rate",
+          "value": 12,
+          "unit": "%",
+          "window": "July–September 1988 quarter",
+          "source": "replay:1988-12-01"
+        },
+        {
+          "label": "Bank base rate",
+          "value": 15,
+          "unit": "%",
+          "window": "1990 Q3",
+          "source": "replay:1990-12-01"
+        }
+      ],
+      "refs": [
+        "replay:1988-09-01",
+        "replay:1988-12-01",
+        "replay:1990-12-01",
+        "replay:1991-06-01",
+        "replay:1992-12-01"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "japan",
+      "title": "Japanese property and equity bubble",
+      "start": "1989",
+      "country": "JPN",
+      "categories": [
+        "property",
+        "equity",
+        "banking",
+        "credit"
+      ],
+      "drivers": [
+        "Optimism over Japanese growth, rising equity and land prices",
+        "Property-backed bank lending and rising collateral values",
+        "Monetary tightening and reversal in asset prices",
+        "Falling collateral, impaired bank assets and prolonged balance-sheet repair",
+        "Delayed recognition and repair of banking losses; prolonged weak growth"
+      ],
+      "metrics": [],
+      "refs": [
+        "leveraged",
+        "bis421"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "erm",
+      "title": "Black Wednesday",
+      "start": "1992",
+      "country": "GBR",
+      "categories": [
+        "currency",
+        "monetary regime"
+      ],
+      "drivers": [
+        "Sterling exchange-rate commitment under the ERM",
+        "UK domestic weakness alongside relatively tight German monetary policy",
+        "Pressure on sterling and unsustainable defence",
+        "Conflict between exchange-rate commitment and domestic interest-rate needs",
+        "Suspension of ERM membership restored greater domestic monetary flexibility"
+      ],
+      "metrics": [],
+      "refs": [
+        "boehist",
+        "replay:1992-12-01"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "soft94",
+      "title": "US 1994–95 tightening / soft landing candidate",
+      "start": "1994",
+      "country": "USA",
+      "categories": [
+        "control",
+        "monetary tightening"
+      ],
+      "drivers": [
+        "Expansion and rising rates without an immediate NBER recession",
+        "Not coded as a bubble; leverage and valuations require measurement",
+        "Monetary tightening",
+        "No NBER recession dated in 1994–95; bond-market stress is a distinct outcome",
+        "Control episode: test false alarms"
+      ],
+      "metrics": [],
+      "refs": [
+        "nber"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "mexico",
+      "title": "Mexican peso crisis",
+      "start": "1994",
+      "country": "MEX",
+      "categories": [
+        "currency",
+        "sovereign"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "asian",
+      "title": "Asian financial crisis",
+      "start": "1997",
+      "country": "Asia",
+      "categories": [
+        "currency",
+        "banking",
+        "credit"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "russia",
+      "title": "Russian default / LTCM",
+      "start": "1998",
+      "country": "Global",
+      "categories": [
+        "sovereign",
+        "liquidity"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "dotcom",
+      "title": "Dot-com bubble",
+      "start": "2000",
+      "country": "USA",
+      "categories": [
+        "equity",
+        "investment",
+        "recession"
+      ],
+      "drivers": [
+        "Real internet innovation supported expectations of very large future profits",
+        "Speculative equity financing and heavy technology investment; sector-level leverage needs measurement",
+        "Earnings and business models failed to justify many valuations",
+        "Equity wealth loss and investment retrenchment; smaller broad-market declines than technology shares; other shocks also contributed",
+        "Monetary easing and economic recovery; market and economic recovery dates differ"
+      ],
+      "metrics": [
+        {
+          "label": "NASDAQ monthly decline",
+          "value": -67,
+          "unit": "%",
+          "window": "March 2000 to October 2001 only; not full 2000–02 drawdown",
+          "source": "erp02"
+        },
+        {
+          "label": "Wilshire 5000 monthly decline",
+          "value": -32,
+          "unit": "%",
+          "window": "same period as NASDAQ",
+          "source": "erp02"
+        },
+        {
+          "label": "NBER recession duration",
+          "value": 8,
+          "unit": "months",
+          "window": "March–November 2001",
+          "source": "nber"
+        }
+      ],
+      "refs": [
+        "erp02",
+        "nber"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "gfc",
+      "title": "Global financial crisis",
+      "start": "2007",
+      "country": "USA",
+      "categories": [
+        "property",
+        "banking",
+        "equity",
+        "credit",
+        "recession"
+      ],
+      "drivers": [
+        "Rising housing prices and expectations of continued appreciation",
+        "Mortgage underwriting, securitisation, leveraged financial institutions and wholesale funding",
+        "Mortgage defaults and doubts over mortgage-linked assets",
+        "Funding stress, bank losses, credit contraction and falling household wealth magnified the downturn",
+        "Liquidity interventions, monetary easing and fiscal support; slow recovery"
+      ],
+      "metrics": [
+        {
+          "label": "S&P 500 peak-to-trough",
+          "value": -57,
+          "unit": "%",
+          "window": "October 2007–March 2009",
+          "source": "fed08"
+        },
+        {
+          "label": "Real GDP peak-to-trough",
+          "value": -4.3,
+          "unit": "%",
+          "window": "2007 Q4–2009 Q2, 2013 vintage",
+          "source": "fed08"
+        },
+        {
+          "label": "Unemployment peak",
+          "value": 10,
+          "unit": "%",
+          "window": "October 2009",
+          "source": "fed08"
+        },
+        {
+          "label": "Household and nonprofit net worth at peak",
+          "value": 69,
+          "unit": "USD trillion",
+          "window": "2007 approximate, 2013 source",
+          "source": "fed08"
+        },
+        {
+          "label": "Household and nonprofit net worth at trough",
+          "value": 55,
+          "unit": "USD trillion",
+          "window": "2009 approximate, not GDP loss",
+          "source": "fed08"
+        },
+        {
+          "label": "Recession duration",
+          "value": 18,
+          "unit": "months",
+          "window": "December 2007–June 2009",
+          "source": "nber"
+        }
+      ],
+      "refs": [
+        "fed08",
+        "fed08b",
+        "nber"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "euro",
+      "title": "European sovereign debt crisis",
+      "start": "2010",
+      "country": "Europe",
+      "categories": [
+        "sovereign",
+        "banking"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "china15",
+      "title": "Chinese equity downturn",
+      "start": "2015",
+      "country": "CHN",
+      "categories": [
+        "equity"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "covid",
+      "title": "COVID-19 market crash and recession",
+      "start": "2020",
+      "country": "Global",
+      "categories": [
+        "external shock",
+        "equity",
+        "recession"
+      ],
+      "drivers": [
+        "Pandemic external shock rather than a necessary speculative boom",
+        "Pre-existing exposures varied by household, firm and market",
+        "Containment and uncertainty interrupted activity and cash flows",
+        "Abrupt shutdowns and financial volatility; direct real-economy shock",
+        "Unusual fiscal and monetary interventions; US recession dated two months by NBER"
+      ],
+      "metrics": [
+        {
+          "label": "NBER US recession duration",
+          "value": 2,
+          "unit": "months",
+          "window": "February–April 2020",
+          "source": "nber"
+        }
+      ],
+      "refs": [
+        "nber"
+      ],
+      "status": "initial evidence-based interpretation"
+    },
+    {
+      "id": "china",
+      "title": "Chinese property sector stress",
+      "start": "2021",
+      "country": "CHN",
+      "categories": [
+        "property",
+        "credit"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptocurrency boom and bust",
+      "start": "2021",
+      "country": "Global",
+      "categories": [
+        "speculation",
+        "liquidity"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "inflation",
+      "title": "2021–22 inflation and asset downturn",
+      "start": "2022",
+      "country": "Global",
+      "categories": [
+        "inflation",
+        "monetary tightening",
+        "equity"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    },
+    {
+      "id": "ai",
+      "title": "AI investment cycle",
+      "start": "2023",
+      "country": "Global",
+      "categories": [
+        "monitoring",
+        "investment",
+        "equity"
+      ],
+      "drivers": null,
+      "metrics": [],
+      "refs": [],
+      "status": "catalogue candidate; research pending"
+    }
+  ],
+  "recessions": [
+    {
+      "peak": "1857-06",
+      "trough": "1858-12",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1860-10",
+      "trough": "1861-06",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1865-04",
+      "trough": "1867-12",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1869-06",
+      "trough": "1870-12",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1873-10",
+      "trough": "1879-03",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1882-03",
+      "trough": "1885-05",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1887-03",
+      "trough": "1888-04",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1890-07",
+      "trough": "1891-05",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1893-01",
+      "trough": "1894-06",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1895-12",
+      "trough": "1897-06",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1899-06",
+      "trough": "1900-12",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1902-09",
+      "trough": "1904-08",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1907-05",
+      "trough": "1908-06",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1910-01",
+      "trough": "1912-01",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1913-01",
+      "trough": "1914-12",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1918-08",
+      "trough": "1919-03",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1920-01",
+      "trough": "1921-07",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1923-05",
+      "trough": "1924-07",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1926-10",
+      "trough": "1927-11",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1929-08",
+      "trough": "1933-03",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1937-05",
+      "trough": "1938-06",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1945-02",
+      "trough": "1945-10",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1948-11",
+      "trough": "1949-10",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1953-07",
+      "trough": "1954-05",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1957-08",
+      "trough": "1958-04",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1960-04",
+      "trough": "1961-02",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1969-12",
+      "trough": "1970-11",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1973-11",
+      "trough": "1975-03",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1980-01",
+      "trough": "1980-07",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1981-07",
+      "trough": "1982-11",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "1990-07",
+      "trough": "1991-03",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "2001-03",
+      "trough": "2001-11",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "2007-12",
+      "trough": "2009-06",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    },
+    {
+      "peak": "2020-02",
+      "trough": "2020-04",
+      "country": "USA",
+      "source": "nber",
+      "publicationDate": null,
+      "quality": "retrospective chronology; not point-in-time label"
+    }
+  ],
+  "replay": [
+    {
+      "published": "1985-12-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1985/q4/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "UK recovery and disinflation appeared likely to continue; labour costs and international trade imbalances remained concerns.",
+      "prompt": "Would you expect continued growth or tighter policy?",
+      "country": "GBR"
+    },
+    {
+      "published": "1987-12-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1987/q4/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "The Bank described a dramatic international equity correction and explained why central banks had adopted a supportive liquidity stance. It questioned whether the scale of the fall matched the new fundamental information.",
+      "prompt": "Is this primarily a market-liquidity event or a threat to credit and employment?",
+      "country": "GBR"
+    },
+    {
+      "published": "1988-06-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1988/q2/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "Domestic demand remained strong despite continuing unease in international markets. The Bank weighed inflation risks against growth.",
+      "prompt": "Would you raise rates or protect the recovery?",
+      "country": "GBR"
+    },
+    {
+      "published": "1988-09-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1988/q3/operation-of-monetary-policy",
+      "kind": "contemporary publication",
+      "summary": "Strong demand, rising costs, fast credit expansion and exceptional mortgage lending were evident. Monetary easing gave way to tightening.",
+      "prompt": "What would higher mortgage costs do to housing demand?",
+      "country": "GBR"
+    },
+    {
+      "published": "1988-12-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1988/q4/operation-of-monetary-policy",
+      "kind": "contemporary publication",
+      "summary": "Bank base rates reached 12% in the July–September quarter. Domestic demand and monetary aggregates were still growing rapidly.",
+      "prompt": "Is inflation control creating a separate financial vulnerability?",
+      "country": "GBR"
+    },
+    {
+      "published": "1989-03-01",
+      "title": "Economic commentary",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1989/q1/economic-commentary",
+      "kind": "contemporary publication",
+      "summary": "Housing transactions had slowed in several regions, mortgage lending had fallen and higher mortgage costs were contributing to measured inflation. Base rates had reached 13% in November.",
+      "prompt": "Which indicators distinguish cooling from an impending recession?",
+      "country": "GBR"
+    },
+    {
+      "published": "1990-12-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1990/q4/operation-of-monetary-policy",
+      "kind": "contemporary publication",
+      "summary": "The Bank reported clear evidence of slowing real activity. Rates were 15% through the third quarter; ERM entry brought a reduction to 14%.",
+      "prompt": "Can the exchange-rate commitment coexist with domestic recovery?",
+      "country": "GBR"
+    },
+    {
+      "published": "1991-06-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1991/q2/operation-of-monetary-policy-1991-q2",
+      "kind": "contemporary publication",
+      "summary": "Available data confirmed a recession in the second half of 1990 and further weakening in 1991. Rate cuts were cautious because of inflation and confidence concerns.",
+      "prompt": "Would falling rates suffice to revive households and businesses?",
+      "country": "GBR"
+    },
+    {
+      "published": "1992-03-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1992/q1/operation-of-monetary-policy",
+      "kind": "contemporary publication",
+      "summary": "Survey optimism had not translated into a sustained output recovery. Further easing was constrained by inflation convergence and the ERM.",
+      "prompt": "How long can domestic weakness coexist with the exchange-rate policy?",
+      "country": "GBR"
+    },
+    {
+      "published": "1992-06-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1992/q2/operation-of-monetary-policy",
+      "kind": "contemporary publication",
+      "summary": "Weak demand and rising unemployment persisted. A rate cut could put sterling's position in the ERM at risk.",
+      "prompt": "What options remain when policy objectives conflict?",
+      "country": "GBR"
+    },
+    {
+      "published": "1992-12-01",
+      "title": "Operation of monetary policy",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1992/q4/operation-of-monetary-policy",
+      "kind": "contemporary publication",
+      "summary": "The Bank reviewed sterling's September suspension from the ERM, German reunification pressures and the conflict between exchange-rate obligations and UK domestic conditions.",
+      "prompt": "How does a change in monetary regime alter the recovery?",
+      "country": "GBR"
+    }
+  ],
+  "indicators": {
+    "NY.GDP.MKTP.KD.ZG": [
+      "Real GDP growth",
+      "% annual",
+      "Growth in constant-price GDP; revised annual series."
+    ],
+    "NY.GDP.MKTP.KD": [
+      "Real GDP",
+      "constant 2015 US$",
+      "Constant-price output; cross-country dollar conversion does not measure PPP."
+    ],
+    "FP.CPI.TOTL.ZG": [
+      "Consumer inflation",
+      "% annual",
+      "Annual consumer-price change; national definitions vary."
+    ],
+    "SL.UEM.TOTL.ZS": [
+      "Unemployment",
+      "% labour force",
+      "ILO modelled estimate, not a raw survey observation."
+    ],
+    "FS.AST.PRVT.GD.ZS": [
+      "Domestic credit to private sector",
+      "% GDP",
+      "Credit from financial corporations; composition varies."
+    ],
+    "NE.GDI.TOTL.ZS": [
+      "Gross capital formation",
+      "% GDP",
+      "Investment share of output."
+    ],
+    "BN.CAB.XOKA.GD.ZS": [
+      "Current account balance",
+      "% GDP",
+      "External financing balance."
+    ],
+    "NY.GNS.ICTR.ZS": [
+      "Gross savings",
+      "% GDP",
+      "Savings relative to GDP."
+    ]
+  },
+  "observations": [
+    {
+      "country": "GBR",
+      "metric": "base-rate",
+      "date": "1988-09-30",
+      "value": 12,
+      "unit": "%",
+      "frequency": "quarter-end",
+      "published": "1988-12-01",
+      "revision": null,
+      "quality": "contemporary reported level",
+      "source": "replay:1988-12-01"
+    },
+    {
+      "country": "GBR",
+      "metric": "base-rate",
+      "date": "1990-09-30",
+      "value": 15,
+      "unit": "%",
+      "frequency": "quarter-end",
+      "published": "1990-12-01",
+      "revision": null,
+      "quality": "contemporary reported level",
+      "source": "replay:1990-12-01"
+    },
+    {
+      "country": "GBR",
+      "metric": "base-rate",
+      "date": "1990-10-01",
+      "value": 14,
+      "unit": "%",
+      "frequency": "month (entry; day not specified)",
+      "published": "1990-12-01",
+      "revision": null,
+      "quality": "contemporary reported level",
+      "source": "replay:1990-12-01"
+    },
+    {
+      "country": "GBR",
+      "metric": "base-rate",
+      "date": "1988-11-25",
+      "value": 13,
+      "unit": "%",
+      "frequency": "event",
+      "published": "1989-03-01",
+      "revision": null,
+      "quality": "contemporary reported level",
+      "source": "replay:1989-03-01"
+    }
+  ]
+}
