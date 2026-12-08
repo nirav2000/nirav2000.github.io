@@ -122,6 +122,7 @@ async function refreshImageStatus(force=false){
  const job=(async()=>{
   try{
    const names=allImageNames(),saved=new Set();let unavailable=0;
+   try{const index=await indexedIndex("tang-images-all");if(epoch!==saveEpoch||!cloud.isReady())return;const count=names.filter(n=>Object.hasOwn(index.entries,n)).length;if(count===names.length){setImageStatus(count+" of "+names.length+" worked examples in combined private ZIP");return;}}catch(e){if(e.status===401||e.status===403)throw e;}
    // Two grades at a time; never download the ZIP or any image to count coverage.
    const queue=[0,1,2,3,4,5];
    await Promise.all([0,1].map(async()=>{while(queue.length){
@@ -209,6 +210,8 @@ function indexedIndex(collection){
  return indexedIndexes.get(collection);
 }
 async function indexedPreview(name){
+ const combined="tang-images-all";
+ try{const client=await getIndexedClient(),version=await indexedVersion(combined),index=await indexedIndex(combined);if(Object.hasOwn(index.entries,name))return {blob:await client.getFile(combined,version,name),source:"Combined private ZIP"};}catch(e){if(e.status===401||e.status===403)throw e;if(e.status!==404)throw e;}
  const collection="tang-images-"+name[1];
  try{const client=await getIndexedClient(),version=await indexedVersion(collection);return {blob:await client.getFile(collection,version,name),source:"Private ZIP"};}
  catch(e){
@@ -220,7 +223,7 @@ async function indexedPreview(name){
 async function preloadNextPreview(code){
  if(!cloud?.isReady()||activeLesson!==code)return;
  const next=[...lessonIndex.keys()],i=next.indexOf(code),n=lessonIndex.get(next[i+1]);if(i<0||!n)return;
- try{const client=await getIndexedClient(),paths=n.l.images.map(imageName).filter(Boolean);if(!paths.length)return;const collection="tang-images-"+paths[0][1],version=await indexedVersion(collection);if(activeLesson===code&&cloud.isReady())await client.preload(paths.slice(0,2).map(path=>({collection,version,path})));}catch{}
+ try{const client=await getIndexedClient(),paths=n.l.images.map(imageName).filter(Boolean);if(!paths.length)return;const collection="tang-images-all",version=await indexedVersion(collection);if(activeLesson===code&&cloud.isReady())await client.preload(paths.slice(0,2).map(path=>({collection,version,path})));}catch{}
 }
 function resetPrivate(){
  const old=indexedClient;indexedClient=null;indexedVersions.clear();indexedIndexes.clear();imageStatusPromise=null;if(old)old.then(c=>c.close()).catch(()=>{});
