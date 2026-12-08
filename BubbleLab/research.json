@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed": "2026-12-08",
   "sources": {
     "nber": {
@@ -15,8 +15,8 @@
     "jst": {
       "title": "Jordà–Schularick–Taylor Macrohistory R6",
       "url": "https://www.macrohistory.net/database/",
-      "license": "Non-commercial only, attribution and identical terms for sharing; review constituent series. Private acquisition pending; no redistribution.",
-      "coverage": "18 advanced economies, annual from 1870, 48 variables"
+      "license": "CC BY-NC-SA 4.0; private non-commercial research only, credit original authors and release, identical terms for any permitted sharing. No public data export.",
+      "coverage": "18 advanced economies since 1870; annual retrospective R6 panel, observation-vintage dates unavailable."
     },
     "boe": {
       "title": "Bank of England Millennium of Macroeconomic Data",
@@ -1009,6 +1009,15 @@
   ],
   "replay": [
     {
+      "published": "1985-03-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1985/q1/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "The dollar had risen sharply and sterling had been under pressure. Policymakers acted to protect disinflation, while expecting continued underlying growth.",
+      "prompt": "Would a currency defence require an interest-rate decision that works against domestic recovery?",
+      "country": "GBR"
+    },
+    {
       "published": "1985-12-01",
       "title": "General assessment",
       "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1985/q4/general-assessment",
@@ -1018,12 +1027,75 @@
       "country": "GBR"
     },
     {
+      "published": "1986-03-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1986/q1/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "Oil prices had collapsed. Cheaper energy was expected to support importing economies, although UK oil income and government revenue faced losses; oil-exporting debtors faced particular difficulties.",
+      "prompt": "Who benefits from lower oil prices, and who is made financially vulnerable?",
+      "country": "GBR"
+    },
+    {
+      "published": "1986-06-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1986/q2/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "Cheaper oil was helping inflation and interest rates before producing an obvious acceleration in output. Rapid UK earnings and liquidity growth complicated the policy decision.",
+      "prompt": "Could low inflation conceal a build-up of financial vulnerability?",
+      "country": "GBR"
+    },
+    {
+      "published": "1986-12-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1986/q4/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "Output and personal consumption were recovering as real incomes rose. Imports expanded more quickly than domestic supply, weakening the current account; the Bank was conditionally optimistic.",
+      "prompt": "Is the recovery supported by productive capacity, household demand, or credit?",
+      "country": "GBR"
+    },
+    {
+      "published": "1987-03-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1987/q1/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "Overseas private consumption was expanding, industrial output lagged, inflation was subdued and profitability was improving. The UK recovery looked relatively strong.",
+      "prompt": "Would you see improving profitability as a durable reason for rising equity prices?",
+      "country": "GBR"
+    },
+    {
+      "published": "1987-06-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1987/q2/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "UK growth was outperforming overseas growth. The Bank believed the Budget and lower rates could support expansion, but weak international demand and trade tensions were concerns.",
+      "prompt": "What would make these optimistic growth expectations fail?",
+      "country": "GBR"
+    },
+    {
+      "published": "1987-09-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1987/q3/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "UK demand and output had exceeded expectations and unemployment continued to fall. The Bank expected expansion to continue, while flagging rapid credit growth, strong spending and weaker trade figures.",
+      "prompt": "Based only on today's information, how exposed is the economy to a financial or policy shock?",
+      "country": "GBR"
+    },
+    {
       "published": "1987-12-01",
       "title": "General assessment",
       "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1987/q4/general-assessment",
       "kind": "contemporary publication",
       "summary": "The Bank described a dramatic international equity correction and explained why central banks had adopted a supportive liquidity stance. It questioned whether the scale of the fall matched the new fundamental information.",
       "prompt": "Is this primarily a market-liquidity event or a threat to credit and employment?",
+      "country": "GBR"
+    },
+    {
+      "published": "1988-03-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1988/q1/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "The Bank now viewed the fall in the dollar as more consequential for US trading partners than the equity-price fall. UK demand had exceeded output as the saving ratio fell.",
+      "prompt": "Has the equity crash damaged the real economy or are different domestic vulnerabilities growing?",
       "country": "GBR"
     },
     {
@@ -1042,6 +1114,15 @@
       "kind": "contemporary publication",
       "summary": "Strong demand, rising costs, fast credit expansion and exceptional mortgage lending were evident. Monetary easing gave way to tightening.",
       "prompt": "What would higher mortgage costs do to housing demand?",
+      "country": "GBR"
+    },
+    {
+      "published": "1988-12-01",
+      "title": "General assessment",
+      "source": "https://www.bankofengland.co.uk/quarterly-bulletin/1988/q4/general-assessment",
+      "kind": "contemporary publication",
+      "summary": "Domestic output remained strong, but spending was expanding faster and wage growth had accelerated. The Bank considered how monetary tightening was affecting the housing market.",
+      "prompt": "Can tighter money restrain inflation without a serious housing downturn?",
       "country": "GBR"
     },
     {
