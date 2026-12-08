@@ -16,7 +16,7 @@
 const $=id=>document.getElementById(id),E=(t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;return n};
 const btn=(s,fn)=>{const b=E("button",s);b.type="button";b.onclick=fn;return b};
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.ceil(n/1024)+" KB";
-const opts=[["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
+const opts=[["tang-images-all","All saved images (STORE ZIP)"],["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
 for(const [id,label] of opts)$("collection").append(new Option(label,id));
 let requestedFile=new URLSearchParams(location.search).get("file")||"";if(!/^g[0-5][ul][A-Za-z0-9-]+\.pdf$/i.test(requestedFile))requestedFile="";const requested=location.hash.slice(1);$("collection").value=opts.some(([id])=>id===requested)?requested:"tang-grade-4";
 let clientPromise=null,active=null,generation=0,dispose=null,urls=new Set(),cloud,offline=false,cleanup=Promise.resolve();
