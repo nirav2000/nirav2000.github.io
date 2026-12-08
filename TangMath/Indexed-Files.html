@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><style id="tang-gate-style">html:not(.tang-unlocked) body>*:not(#tang-gate){display:none!important}html:not(.tang-unlocked):not(.tang-gate-ready) body:before{content:"Checking passkey…";display:block;padding:32px;font:16px system-ui}#tang-gate{box-sizing:border-box;max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:inherit}#tang-gate button{font:inherit;background:#20685a;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}#tang-gate[hidden]{display:none!important}</style><script defer src="gate.js?v=1.9.3"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Indexed resources</title>
+<html lang="en"><head><style id="tang-gate-style">html:not(.tang-unlocked) body>*:not(#tang-gate){display:none!important}html:not(.tang-unlocked):not(.tang-gate-ready) body:before{content:"Checking passkey…";display:block;padding:32px;font:16px system-ui}#tang-gate{box-sizing:border-box;max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:inherit}#tang-gate button{font:inherit;background:#20685a;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}#tang-gate[hidden]{display:none!important}</style><script defer src="gate.js?v=1.9.3-guides"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Indexed resources</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#172b2a;font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:920px;margin:auto;padding:clamp(14px,3vw,32px)}a{color:#17685e}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;margin:.4em 0}h2{font-size:1.15rem;margin:0 0 12px}.muted,small{color:#65736c}section{background:#fff;border:1px solid #dce3dd;border-radius:14px;padding:16px;margin:12px 0}button,.btn,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #ccd9d0;border-radius:9px;padding:9px 12px}button,.btn{cursor:pointer;text-decoration:none}button:disabled{opacity:.55;cursor:default}.primary{background:#20685a;border-color:#20685a;color:white}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #e4e9e5}.file div{flex:1;min-width:0;overflow-wrap:anywhere}.file small{display:block}input[type=search]{width:100%;margin:10px 0}#viewer img{max-width:100%;height:auto}iframe{width:100%;height:65vh;border:0}#viewer{overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d99b4c;outline-offset:3px}[hidden]{display:none!important}
 </style></head><body><main>
 <nav class="row"><a href="index.html">← Tang Math Library</a><a href="Lessons.html?v=1.7.2">Curriculum</a><a href="Private-Files.html?v=1.5.1">Original file reader</a></nav>
-<h1>PDFs &amp; images</h1><p class="muted">Indexed archives · v1.7.2 · Individual files are loaded on demand.</p>
+<h1>PDFs &amp; images</h1><p class="muted">Indexed archives · v1.7.3 · Individual files are loaded on demand.</p>
 <section><p id="status" role="status">Checking existing passkey session…</p><div class="row"><button class="primary" id="signin">Sign in with App Monitor passkey</button><button id="signout" hidden>Sign out</button><button id="reload" hidden>Refresh</button></div></section>
-<div id="content" hidden><section><h2>Resource collection</h2><div class="row"><select id="collection" aria-label="Resource collection"></select><button id="download" disabled>Download ZIP</button></div>
+<div id="content" hidden><section><h2>Resource collection</h2><div class="row"><select id="collection" aria-label="Resource collection"></select><button id="openGuide" class="primary" hidden disabled>Open saved teacher guide</button><button id="download" disabled>Download ZIP</button></div>
 <p id="summary" role="status" class="muted"></p><div id="offlineControls"><label><input id="offline" type="checkbox"> Enable private device cache</label><p class="muted"><small>Only enable on a trusted device. Offline copies are not encrypted by this app. In-app reading requires a currently verified session; after reopening online, enable the cache again. Downloaded ZIP files can always be opened offline with an ordinary unzip app.</small></p><div class="row"><button id="keep" disabled>Keep ZIP on this device</button><button id="remove" disabled>Remove offline ZIP</button><label><input id="useOffline" type="checkbox" disabled> Read cached resources offline</label></div></div><input id="search" type="search" placeholder="Search files" aria-label="Search files"><div id="files"></div></section>
-<section id="reader" hidden><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><div id="viewer"></div><p id="readerStatus" role="status" class="muted"></p></section>
+<section id="reader" hidden><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><p id="guideContext" class="muted" hidden></p><div id="viewer"></div><p id="readerStatus" role="status" class="muted"></p></section>
 <section><h2>Originals and migration</h2><p>If a collection has not been indexed yet, use your original private reader. The old files are retained.</p><a class="btn" href="Private-Files.html?v=1.5.1#migration">Import original ZIPs and PDFs</a></section></div>
 </main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script>
 <script>
@@ -18,11 +18,27 @@ const btn=(s,fn)=>{const b=E("button",s);b.type="button";b.onclick=fn;return b};
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.ceil(n/1024)+" KB";
 const opts=[["tang-images-all","All saved images (STORE ZIP)"],["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
 for(const [id,label] of opts)$("collection").append(new Option(label,id));
-let requestedFile=new URLSearchParams(location.search).get("file")||"";if(!/^g[0-5][ul][A-Za-z0-9-]+\.pdf$/i.test(requestedFile))requestedFile="";const requested=location.hash.slice(1);$("collection").value=opts.some(([id])=>id===requested)?requested:"tang-grade-4";
+function guideForCollection(collection){
+ const grade=/^tang-grade-(pre-k|k|[1-5])$/.exec(collection)?.[1];
+ return grade==="pre-k"?"Tang-Math-Pre-K-Lesson-Notes.pdf":grade?"Tang-Math-"+grade.toUpperCase()+"-Teacher-Guide.pdf":"";
+}
+function guideCollection(filename){
+ if(/^Tang-Math-Pre-K-Lesson-Notes\.pdf$/i.test(filename))return "tang-grade-pre-k";
+ const g=/^Tang-Math-(K|[1-5])-Teacher-Guide\.pdf$/i.exec(filename)?.[1];
+ return g?"tang-grade-"+g.toLowerCase():"";
+}
+function parseResourceRequest(search,hash){
+ const q=new URLSearchParams(search),file=q.get("file")||"",gradeGuide=guideCollection(file),requested=hash.replace(/^#/,"");
+ const collection=gradeGuide||(opts.some(([id])=>id===requested)?requested:"tang-grade-4");
+ const unit=gradeGuide&&gradeGuide!=="tang-grade-pre-k"&&/^(?:[1-9]|1[0-2])$/.test(q.get("unit")||"")?Number(q.get("unit")):null;
+ return {collection,file:gradeGuide||/^g[0-5][ul][A-Za-z0-9-]+\.pdf$/i.test(file)?file:"",unit};
+}
+const initial=parseResourceRequest(location.search,location.hash);
+let requestedFile=initial.file,requestedUnit=initial.unit;$("collection").value=initial.collection;
 let clientPromise=null,active=null,generation=0,dispose=null,urls=new Set(),cloud,offline=false,cleanup=Promise.resolve();
 function message(s){$("summary").textContent=s}
-function closeReader(){dispose?.();dispose=null;for(const u of urls)URL.revokeObjectURL(u);urls.clear();$("viewer").replaceChildren();$("reader").hidden=true}
-function clearView(){generation++;active=null;closeReader();$("files").replaceChildren();for(const id of ["download","keep","remove","useOffline"])$(id).disabled=true}
+function closeReader(){dispose?.();dispose=null;for(const u of urls)URL.revokeObjectURL(u);urls.clear();$("viewer").replaceChildren();$("guideContext").hidden=true;$("guideContext").textContent="";$("reader").hidden=true}
+function clearView(){generation++;active=null;closeReader();$("files").replaceChildren();for(const id of ["download","keep","remove","useOffline","openGuide"])$(id).disabled=true}
 function retire(purge=true){const old=clientPromise;clientPromise=null;if(old)cleanup=cleanup.then(()=>old.then(c=>purge?c.clearLocal():c.close()).catch(()=>{}));return cleanup}
 function lock(reason){clearView();$("content").hidden=true;retire(reason!=="navigation");offline=false;$("offline").checked=false;$("useOffline").checked=false;message("")}
 async function getClient(){await cleanup;if(!cloud?.isReady())throw Error("Passkey required");return clientPromise||(clientPromise=window.TangIndexedResources.create(()=>cloud.resourceToken(),()=>cloud.isReady(),{offline,onCacheError:e=>message("Device cache: "+e.message)}).catch(e=>{clientPromise=null;throw e}))}
@@ -32,19 +48,26 @@ async function load(){
  try{
   const client=await getClient(),v=await client.latest(c,{offline:offlineRead()}),index=await client.getIndex(c,v,{offline:offlineRead()});
   if(at!==generation||!cloud.isReady())return;
-  active={client,c,v,index};$("download").disabled=offlineRead();$("keep").disabled=!offline||offlineRead();$("remove").disabled=!offline;$("useOffline").disabled=!offline;
-  message(Object.keys(index.entries).length+" files · ZIP "+fmt(index.archiveSize)+" · "+(offlineRead()?"offline cache":"private cloud"));render();if(requestedFile){const name=requestedFile;requestedFile="";const hits=Object.keys(index.entries).filter(p=>p.split("/").pop().toLowerCase()===name.toLowerCase());$("search").value=name;render();if(hits.length===1)await view(hits[0]);else message(hits.length?"Multiple files match this worksheet; choose the correct file.":"Exact worksheet filename not found in this private index. Clear search to browse available PDFs; no external redirect.");}
+  active={client,c,v,index};const guide=guideForCollection(c);$("openGuide").hidden=!guide;$("openGuide").disabled=!guide;$("openGuide").textContent=c==="tang-grade-pre-k"?"Open saved lesson notes":"Open saved teacher guide";$("download").disabled=offlineRead();$("keep").disabled=!offline||offlineRead();$("remove").disabled=!offline;$("useOffline").disabled=!offline;
+  message(Object.keys(index.entries).length+" files · ZIP "+fmt(index.archiveSize)+" · "+(offlineRead()?"offline cache":"private cloud"));render();if(requestedFile){const name=requestedFile,unit=requestedUnit;requestedFile="";requestedUnit=null;await openNamedPdf(name,unit);}
  }catch(e){if(at!==generation)return;message(e.status===404?"This collection has not been indexed yet. Use the original file reader.":e.message);$("useOffline").disabled=!offline;}
 }
 function render(){const host=$("files");host.replaceChildren();if(!active)return;const q=$("search").value.toLowerCase();const {index}=active;for(const [p,e] of Object.entries(index.entries)){if(q&&!p.toLowerCase().includes(q))continue;const row=E("div");row.className="file";const label=E("div");label.append(E("span",p.split("/").pop()),E("small",fmt(e.length)));const open=btn(e.type==="application/pdf"?"View PDF":e.type?.startsWith("image/")?"View image":"Open",()=>view(p));row.append(label,open);host.append(row)}if(!host.children.length)host.append(E("p","No matching files."))}
-async function view(p){if(!active)return;closeReader();const a=active,at=generation;$("reader").hidden=false;$("title").textContent=p.split("/").pop();$("readerStatus").textContent="Loading individual file…";
+function matchingPdfs(index,name){return Object.entries(index.entries).filter(([path,e])=>path.split("/").pop().toLowerCase()===name.toLowerCase()&&e.type==="application/pdf").map(([path])=>path)}
+async function openNamedPdf(name,unit=null){
+ if(!active||!name)return;const hits=matchingPdfs(active.index,name);$("search").value=name;render();
+ if(hits.length===1)await view(hits[0],unit);
+ else message(hits.length?"Multiple PDFs match this filename; choose the correct file.":"Exact saved PDF not found in this private index. Clear search to browse available files; no external redirect.");
+}
+async function view(p,unit=null){if(!active)return;closeReader();const a=active,at=generation;$("reader").hidden=false;$("title").textContent=p.split("/").pop();$("readerStatus").textContent="Loading individual file…";
+ const isGuide=!!guideCollection(p.split("/").pop());if(isGuide){$("guideContext").hidden=false;$("guideContext").textContent=(unit?"Requested unit "+unit+" · ":"")+"Saved "+(a.c==="tang-grade-pre-k"?"Pre-K lesson notes":"full-grade teacher guide")+". Use the PDF contents to find the relevant section."}
  const viewer=$("viewer");try{dispose=a.client.mount(viewer,a.c,a.v,p,{lazy:false,offline:offlineRead(),onError:e=>{if(at===generation)$("readerStatus").textContent=e.message}});$("readerStatus").textContent="";$("reader").scrollIntoView({block:"start"});
- if(!offlineRead()){const paths=Object.keys(a.index.entries),i=paths.indexOf(p);if(i>=0&&paths[i+1])void a.client.preload([{collection:a.c,version:a.v,path:paths[i+1]}]).catch(()=>{})}
+ if(!isGuide&&!offlineRead()){const paths=Object.keys(a.index.entries),i=paths.indexOf(p);if(i>=0&&paths[i+1])void a.client.preload([{collection:a.c,version:a.v,path:paths[i+1]}]).catch(()=>{})}
  }catch(e){if(at===generation)$("readerStatus").textContent=e.message}}
 async function download(keep){const a=active;if(!a)return;const at=generation;const b=$(keep?"keep":"download");b.disabled=true;message(keep?"Saving the archive privately on this device…":"Preparing your standard ZIP…");
  try{const blob=await a.client.downloadArchive(a.c,a.v,{keepOffline:keep});if(at!==generation||!cloud.isReady())return;if(!keep){const u=URL.createObjectURL(blob),link=E("a");urls.add(u);link.href=u;link.download=a.c+".zip";link.textContent="Save "+a.c+".zip";link.className="btn";$("summary").replaceChildren(link);link.addEventListener("click",()=>setTimeout(()=>{URL.revokeObjectURL(u);urls.delete(u)},60000),{once:true})}else message("Archive saved. Select Read cached resources offline to use it during this verified session.");
  }catch(e){if(at===generation)message(e.message)}finally{if(at===generation)b.disabled=false}}
-$("collection").onchange=()=>{history.replaceState(null,"","#"+$("collection").value);load()};$("search").oninput=render;$("close").onclick=closeReader;$("download").onclick=()=>download(false);$("keep").onclick=()=>download(true);
+$("collection").onchange=()=>{requestedFile="";requestedUnit=null;const url=new URL(location.href);url.searchParams.delete("file");url.searchParams.delete("unit");url.hash=$("collection").value;history.replaceState(null,"",url.href);$("search").value="";load()};$("openGuide").onclick=()=>openNamedPdf(guideForCollection($("collection").value));$("search").oninput=render;$("close").onclick=closeReader;$("download").onclick=()=>download(false);$("keep").onclick=()=>download(true);
 $("remove").onclick=async()=>{const a=active;if(a){try{await a.client.removeOfflineArchive(a.c,a.v);$("useOffline").checked=false;message("Offline archive removed.")}catch(e){message(e.message)}}};
 $("offline").onchange=async()=>{offline=$("offline").checked;$("useOffline").checked=false;clearView();await retire(!offline);if(cloud?.isReady())load()};
 $("useOffline").onchange=load;
