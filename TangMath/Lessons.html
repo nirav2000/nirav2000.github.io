@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Complete curriculum</title>
+<html lang="en"><head><style id="tang-gate-style">html:not(.tang-unlocked) body>*:not(#tang-gate){display:none!important}html:not(.tang-unlocked):not(.tang-gate-ready) body:before{content:"Checking passkey…";display:block;padding:32px;font:16px system-ui}#tang-gate{box-sizing:border-box;max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:inherit}#tang-gate button{font:inherit;background:#20685a;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}#tang-gate[hidden]{display:none!important}</style><script defer src="gate.js?v=1.9.1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Complete curriculum</title>
 <style>
 :root{color-scheme:light;--ink:#18312d;--muted:#65736c;--line:#dce4dd;--brand:#20685a;--bg:#f7f7f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(14px,4vw,40px)}a{color:var(--brand)}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.12;margin:.35em 0}h2{font-size:1.2rem;margin:0 0 .6em}h3{font-size:1rem;margin:0}p{margin:.4em 0 .8em}small,.muted{color:var(--muted)}button,input,select,.btn{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:10px;padding:.65em .85em}button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:left}button:disabled{opacity:.55;cursor:default}.primary,button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d99b4c;outline-offset:2px}section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,22px);margin:14px 0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.space{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat{padding:12px;background:#eaf0eb;border-radius:12px;min-width:0}.stat strong{display:block;font-size:clamp(23px,5vw,32px);font-variant-numeric:tabular-nums;line-height:1.15}.stat small{font-size:.8rem}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin:12px 0}.filters label{display:flex;flex-direction:column;gap:4px;font-size:.88rem}select,input[type=search]{width:100%;min-width:0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--brand)}.grades{display:flex;gap:6px;flex-wrap:wrap}.grades button{min-width:42px;text-align:center}.unit{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:white}.unit>summary{padding:14px;cursor:pointer;font-weight:650}.unitBody{padding:0 14px 14px}.lessons{display:grid;gap:5px}.lessonRow{display:flex;gap:10px;align-items:center;width:100%;border-radius:8px;background:#f9fbf9;padding:11px 10px}.lessonRow:hover{background:#eaf0eb}.num{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:2em}.lessonName{flex:1;font-weight:550;overflow-wrap:anywhere}.mark{font-size:.74rem;color:var(--muted);white-space:nowrap}.resGroup{margin:15px 0}.resGroup h3{margin-bottom:8px}.resourceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:6px}.resourceGrid .btn,.resourceGrid button{overflow-wrap:anywhere;font-size:.88rem;min-width:0}.key{border-style:dashed;background:#fbfaf5}.caption{font-size:.78rem;color:var(--muted)}details summary{cursor:pointer}details.metadata{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 system-ui,sans-serif}.lessonHead{padding:0 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}.lessonHead h1{font-size:clamp(23px,4vw,32px)}dialog{width:min(900px,calc(100% - 20px));max-height:90vh;overflow:auto;padding:clamp(14px,3vw,24px);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px}dialog::backdrop{background:#112b24bb}.preview{display:block;width:100%;max-height:420px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0}.groupLabel{font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}#status{min-height:1.5em;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:480px){.mark{display:none}.stat{padding:8px}.stat small{font-size:.72rem}.unitBody{padding:0 9px 9px}.lessonRow{padding:10px 7px}.resourceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.resourceGrid .btn{padding:10px 7px}}
 
@@ -37,8 +37,8 @@
 .imageControls button{font-size:.82rem;padding:6px 10px}
 @media(max-width:620px){.lessonIntro{grid-template-columns:minmax(0,1fr)}.lessonImages img{max-height:240px}.lessonPanel{padding:10px}.cpaCell{padding:6px}.lessonPanel .btn,.lessonPanel button{font-size:.8rem;padding:7px}.cpaCell h3{font-size:.73rem}}
 </style></head><body><main>
-<nav class="row"><a href="index.html">← Tang Math Library</a><a href="Videos.html">Video library</a><a href="Indexed-Files.html?v=1.7.2">PDFs &amp; guides</a><a href="Curriculum.html">Original index / Pre-K</a></nav>
-<p class="caption">Personal curriculum catalogue · v1.7.2</p><h1>Complete curriculum</h1><p class="muted">Explore grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
+<nav class="row"><a href="index.html">← Tang Math Library</a><a href="Topics.html?v=1.9.1">Topics &amp; learning map</a><a href="Videos.html">Video library</a><a href="Indexed-Files.html?v=1.7.2">PDFs &amp; guides</a><a href="Curriculum.html">Original index / Pre-K</a></nav>
+<p class="caption">Personal curriculum catalogue · v1.9.1</p><h1>Complete curriculum</h1><p class="muted">Explore grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
 <div id="stats" class="stats" hidden></div>
 <section><div class="row space"><h2>Private catalogue</h2><span id="storage" class="caption">Passkey-protected cloud</span></div><p id="importHelp">Your master curriculum is stored in private Biz. Sign in once using your existing passkey to view it on any device.</p><div class="row"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><div class="row" style="margin-top:8px"><button id="export" hidden>Export private JSON backup</button></div><p id="status" role="status" class="muted"></p><div id="imageControls" class="imageControls" hidden><span id="imageStatus" class="caption" role="status"></span><button id="checkImages">Check image storage</button><a class="btn" href="Indexed-Files.html?v=1.7.2#tang-images-4">Image archives</a></div><small>Official resources may require your Tang Math subscription. Worked examples load directly from private indexed ZIPs when you open a lesson. The original resource links remain available.</small></section>
 <div id="browse" hidden><section><h2>Find a lesson</h2><div class="grades" id="grades" role="group" aria-label="Choose grade"></div><div class="filters"><label>Search<input id="search" type="search" placeholder="e.g. fractions, regrouping, g4l035"></label><label>Unit<select id="unit"></select></label><label>Resource<select id="resource"><option value="">Any resource</option><option value="modeled">Modelled lesson video</option><option value="c">Concrete teaching</option><option value="p">Pictorial teaching</option><option value="a">Abstract teaching</option><option value="game">Game</option><option value="prereq">Prerequisites</option></select></label></div><div class="row space"><label><input id="keys" type="checkbox"> Show answer keys</label><button id="reset">Reset filters</button></div><p id="match" role="status" class="caption"></p></section><section id="cumulative" hidden></section>
@@ -46,7 +46,7 @@
 <p class="caption">Standards retain the original mixed curriculum codes; they have not been mapped to UK year groups. The reader cannot verify live resource availability.</p></div></main>
 
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
-<script src="private-cloud.js?v=1.7.2"></script>
+<script src="private-cloud.js?v=1.7.2"></script><script src="progress.js?v=1.9.1"></script>
 <script src="indexed-resources.js?v=1.7.2"></script>
 <script>
 "use strict";
@@ -234,10 +234,33 @@ function resetPrivate(){
 }
 // Remove the old automatically cached catalogue without touching other applications.
 try{indexedDB.deleteDatabase(DB)}catch{}
+
+let tpRecords={},tpMessage='';
+const tp=window.TangProgress.create({token:()=>cloud.resourceToken(),ready:()=>!!cloud?.isReady(),status:t=>{tpMessage=t;const e=$('tp-status');if(e)e.textContent=t},changed:v=>{if(v?.lesson)tpRecords[v.lesson]=v;refreshTP()}});
+function refreshTP(){
+ const h=$('tp-controls');if(!h||!activeLesson)return;
+ const s=tpRecords[activeLesson],current=tp.current(),is=current?.lesson===activeLesson;
+ h.replaceChildren(E('h3','Learning progress'),E('p',is?'In progress · active reading time recorded':s?'Last recorded: '+s.status+' · '+new Date(s.updatedAt).toLocaleString('en-GB'):'No prior session recorded','caption'));
+ const r=E('div',undefined,'row');
+ if(is){for(const [t,v]of [['Mark complete','completed'],['Finding this difficult','difficult'],['Pause','paused']])r.append(button(t,async()=>{const code=activeLesson;await tp.finish(v);refreshTP();if(v!=='paused')location.href='Topics.html?view=map&lesson='+code},v==='completed'?'primary':''))}
+ else r.append(button('Start / resume lesson',()=>{tp.start(activeLesson);refreshTP()},'primary'));
+ const a=E('a','Open Practice generator','btn');a.href='Dynamic-Problems-v311.html?lesson='+activeLesson+'&mode=practice';
+ const m=E('a','Prerequisites & next choices','btn');m.href='Topics.html?view=map&lesson='+activeLesson;
+ for(const link of [a,m])link.addEventListener('click',()=>{if(tp.current())tp.checkpoint()});
+ r.append(a,m,button('Retry sync',()=>tp.retry()));
+ const st=E('p',tpMessage,'caption');st.id='tp-status';st.setAttribute('role','status');
+ h.append(r,st,E('p','Completion is not mastery. Time in external resources is not inferred.','caption'));
+}
+async function readTP(){try{const d=await tp.read();if(!cloud?.isReady())return;tpRecords={...d.lessons,...(tp.current()?{[tp.current().lesson]:tp.current()}: {})};refreshTP()}catch{tpMessage='Cloud progress unavailable. No cloud save confirmed.';refreshTP()}}
+const oldPanel=showPanel;showPanel=function(code){oldPanel(code);const h=$('panel-'+code);if(h){const box=E('div');box.id='tp-controls';box.className='lessonBlock';h.prepend(box);refreshTP()}};
+const oldOpen=openLesson;openLesson=function(code,...args){oldOpen(code,...args);if(cloud?.isReady()&&activeLesson===code&&tp.current()?.lesson!==code){tp.start(code);refreshTP()}};
+const oldClose=closeLesson;closeLesson=function(...args){if(tp.current())tp.finish('paused');return oldClose(...args)};
+const oldReset=resetPrivate;resetPrivate=function(){tp.lock();tpRecords={};tpMessage='';oldReset()};
+
 const cloud=window.TangPrivateCloud?.mount({
  message:$("status"),signIn:$("cloudSignIn"),signOut:$("cloudSignOut"),reload:$("cloudReload"),
  onLock:resetPrivate,
- onLoad:async(request,current)=>{const d=await(await request("curriculum")).json();if(current()){setData(d);$("storage").textContent="Private Biz · loaded";}}
+ onLoad:async(request,current)=>{const d=await(await request("curriculum")).json();if(current()){setData(d);$("storage").textContent="Private Biz · loaded";tp.retry().then(readTP);}}
 });
 if(!cloud){resetPrivate();status("Shared authentication did not load. Refresh this page.")}
 </script></body></html>
