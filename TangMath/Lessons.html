@@ -47,7 +47,7 @@
 
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
 <script src="private-cloud.js?v=1.7.2"></script><script src="progress.js?v=1.9.9"></script>
-<script src="indexed-resources.js?v=1.7.2"></script><script src="saved-pdfs.js?v=1.9.10"></script><script src="local-prerequisites.js?v=1.9.11"></script>
+<script src="indexed-resources.js?v=1.7.2"></script><script src="saved-pdfs.js?v=1.9.12"></script><script src="local-prerequisites.js?v=1.9.11"></script>
 <script>
 "use strict";
 function validUrl(value,kind){
@@ -197,7 +197,7 @@ function showPanel(code){
  if(!l.videos.length&&!l.teaching.length)watch.append(E("p","No video or teaching tools listed.","caption"));
  host.append(watch);
  const practice=E("div",undefined,"lessonBlock");practice.append(E("h2","Practice & resources"));
- const worksheets=pdfLinks(l.worksheets);if(l.worksheets.some(r=>r.answerKey)&&!$("keys").checked)worksheets.push(button("Show answer key",()=>{$("keys").checked=true;render()}));if(worksheets.length)practice.append(group("Worksheets",worksheets));
+ const worksheets=pdfLinks(l.worksheets);for(const [suffix,label]of [["pod","Problem of the Day · lesson only"],["bb","Brain Builder · lesson only"]])worksheets.push(localLink(label,"Indexed-Files.html?v=1.9.12&file="+l.code+suffix+".pdf#tang-grade-"+(g.grade===0?"k":g.grade)));if(l.worksheets.some(r=>r.answerKey)&&!$("keys").checked)worksheets.push(button("Show answer key",()=>{$("keys").checked=true;render()}));if(worksheets.length)practice.append(group("Worksheets",worksheets));
  if(l.practice.length)practice.append(group("Interactive practice",l.practice.map(r=>anchor(r.label,r.url,"activity","btn","Dynamic-Problems-v311.html?v=1.9.6&lesson="+l.code+"&mode=practice"))));
  if(l.games.length)practice.append(group("Games & Brain Builders",l.games.map(r=>anchor(r.label,r.url,"activity","btn","Games.html?v=1.9.8&task="+encodeURIComponent(r.taskId)+"&lesson="+l.code))));
  practice.append(group("Unit resources",[anchor("Teacher guide",u.teacherGuide,"teacher"),button("Browse unit PDFs & assessments",()=>{const details=item.closest(".unit")?.querySelector(".unitBody>details");if(details){details.open=true;details.scrollIntoView({block:"nearest"})}})]));host.append(practice);
