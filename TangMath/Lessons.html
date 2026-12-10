@@ -38,7 +38,7 @@
 @media(max-width:620px){.lessonIntro{grid-template-columns:minmax(0,1fr)}.lessonImages img{max-height:240px}.lessonPanel{padding:10px}.cpaCell{padding:6px}.lessonPanel .btn,.lessonPanel button{font-size:.8rem;padding:7px}.cpaCell h3{font-size:.73rem}}
 </style></head><body><main>
 <nav class="row"><a href="index.html">← Tang Math Library</a><a href="Topics.html?v=1.9.1">Topics &amp; learning map</a><a href="Videos.html">Video library</a><a href="Indexed-Files.html?v=1.7.4">PDFs &amp; guides</a><a href="Curriculum.html">Original index / Pre-K</a></nav>
-<p class="caption">Personal curriculum catalogue · v1.9.8</p><h1>Complete curriculum</h1><p class="muted">Explore Pre-K and grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
+<p class="caption">Personal curriculum catalogue · v1.9.11</p><h1>Complete curriculum</h1><p class="muted">Explore Pre-K and grades K–5, find a lesson, follow its prerequisites and open its teaching, practice and assessment resources.</p>
 <div id="stats" class="stats" hidden></div>
 <section><div class="row space"><h2>Private catalogue</h2><span id="storage" class="caption">Passkey-protected cloud</span></div><p id="importHelp">Your master curriculum is stored in private Biz. Sign in once using your existing passkey to view it on any device.</p><div class="row"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><div class="row" style="margin-top:8px"><button id="export" hidden>Export private JSON backup</button></div><p id="status" role="status" class="muted"></p><div id="imageControls" class="imageControls" hidden><span id="imageStatus" class="caption" role="status"></span><button id="checkImages">Check image storage</button><a class="btn" href="Indexed-Files.html?v=1.7.2#tang-images-4">Image archives</a></div><small>Official resources may require your Tang Math subscription. Worked examples load directly from private indexed ZIPs when you open a lesson. Teach and Practice open our private solver. Games open the local game library, which reports actual saved-game availability. The small external-link icon opens the original Tang Math page; online-only resources have no local action.</small></section>
 <div id="browse" hidden><section><h2>Find a lesson</h2><div class="grades" id="grades" role="group" aria-label="Choose grade"></div><div class="filters"><label>Search<input id="search" type="search" placeholder="e.g. fractions, regrouping, g4l035"></label><label>Unit<select id="unit"></select></label><label>Resource<select id="resource"><option value="">Any resource</option><option value="modeled">Modelled lesson video</option><option value="c">Concrete teaching</option><option value="p">Pictorial teaching</option><option value="a">Abstract teaching</option><option value="game">Game</option><option value="prereq">Prerequisites</option></select></label></div><div class="row space"><label><input id="keys" type="checkbox"> Show answer keys</label><button id="reset">Reset filters</button></div><p id="match" role="status" class="caption"></p></section><section id="cumulative" hidden></section>
@@ -47,7 +47,7 @@
 
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
 <script src="private-cloud.js?v=1.7.2"></script><script src="progress.js?v=1.9.9"></script>
-<script src="indexed-resources.js?v=1.7.2"></script><script src="saved-pdfs.js?v=1.9.10"></script>
+<script src="indexed-resources.js?v=1.7.2"></script><script src="saved-pdfs.js?v=1.9.10"></script><script src="local-prerequisites.js?v=1.9.11"></script>
 <script>
 "use strict";
 function validUrl(value,kind){
@@ -187,7 +187,7 @@ function showPanel(code){
  if(l.images.length){const figures=intro.querySelectorAll("figure");l.images.forEach((image,i)=>loadPreview(image,l,figures[i],intro))}
  if(l.prerequisites.length){
   const prs=E("div",undefined,"lessonBlock");prs.append(E("h2","Prerequisites"));const links=grid();
-  for(const p of l.prerequisites){const target=lessonIndex.get(p.targetCode);if(target){const a=E("a",p.label+" · "+target.l.title+" ↗","btn prereqLink");a.href="#"+p.targetCode;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openLesson(p.targetCode,true)};links.append(a)}else links.append(E("span",p.label+" · Not resolved in catalogue","caption"))}
+  for(const raw of l.prerequisites){const p=TangPrerequisites.resolve(l.code,raw);const target=lessonIndex.get(p.targetCode);if(target){const a=E("a",p.label+" · "+target.l.title+(p.localRecommendation?" (local recommendation)":"")+" ↗","btn prereqLink");a.href="#"+p.targetCode;a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openLesson(p.targetCode,true)};links.append(a);if(p.localRecommendation)links.append(E("span",p.note,"caption"))}else links.append(E("span",p.label+" · Not resolved in catalogue","caption"))}
   prs.append(links);host.append(prs);
  }
  const watch=E("div",undefined,"lessonBlock");watch.append(E("h2","Watch & teach"));
