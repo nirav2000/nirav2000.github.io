@@ -11,7 +11,7 @@
 <p id="summary" role="status" class="muted"></p><div id="offlineControls"><label><input id="offline" type="checkbox"> Enable private device cache</label><p class="muted"><small>Only enable on a trusted device. Offline copies are not encrypted by this app. In-app reading requires a currently verified session; after reopening online, enable the cache again. Downloaded ZIP files can always be opened offline with an ordinary unzip app.</small></p><div class="row"><button id="keep" disabled>Keep ZIP on this device</button><button id="remove" disabled>Remove offline ZIP</button><label><input id="useOffline" type="checkbox" disabled> Read cached resources offline</label></div></div><div id="puzzleControls" hidden><p class="puzzle-summary" id="puzzleCoverage" role="status"></p><div class="puzzle-filters"><label>Week<select id="puzzleWeek"></select></label><label>Grade<select id="puzzleGrade"></select></label><label>Pack<select id="puzzlePack"></select></label></div><p id="puzzleMatch" class="puzzle-count"></p><p id="puzzleNote" class="muted"><small>Worksheet and answer sheet open separately. Only the selected PDF is fetched from the private archive. No full ZIP download is needed.</small></p></div><input id="search" type="search" placeholder="Search files" aria-label="Search files"><div id="files"></div></section>
 <section id="reader" hidden><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><p id="guideContext" class="muted" hidden></p><div class="row" id="guideNavigation" hidden><label>Unit <select id="guideUnit" aria-label="Jump to unit"></select></label><a class="btn" id="openGuidePage" target="_blank" rel="noopener noreferrer">Open PDF at selected page</a><a class="btn" id="openFullGuide" target="_blank" rel="noopener noreferrer">Open complete PDF</a></div><div id="viewer"></div><p id="readerStatus" role="status" class="muted"></p></section>
 <section><h2>Originals and migration</h2><p>If a collection has not been indexed yet, use your original private reader. The old files are retained.</p><a class="btn" href="Private-Files.html?v=1.5.1#migration">Import original ZIPs and PDFs</a></section></div>
-</main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script><script src="puzzle-packs.js?v=1.9.4"></script>
+</main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script><script src="puzzle-packs.js?v=1.9.4"></script><script src="saved-pdfs.js?v=1.9.10"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),E=(t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;return n};
@@ -112,7 +112,34 @@ function matchingPdfs(index,name){return Object.entries(index.entries).filter(([
 async function openNamedPdf(name,unit=null){
  if(!active||!name)return;const p=active.puzzleData&&puzzles.parse(name);if(p){$("puzzleWeek").value=String(p.week);$("puzzleGrade").value=String(p.grade);$("puzzlePack").value=p.pack;const hit=active.puzzleData.files.get(puzzles.filename(p.week,p.pack,p.grade,p.answer));$("search").value="";render();if(hit)await view(hit.path);else message("Exact saved puzzle PDF is missing or ambiguous. No external redirect.");return}const hits=matchingPdfs(active.index,name);$("search").value=name;render();
  if(hits.length===1)await view(hits[0],unit);
- else message(hits.length?"Multiple PDFs match this filename; choose the correct file.":"Exact saved PDF not found in this private index. Clear search to browse available files; no external redirect.");
+ else if(hits.length)message("Multiple PDFs match this filename; choose the correct file.");else await openRelatedPdf(name);
+}
+
+async function openRelatedPdf(name){
+ const a=active,at=generation,p=window.TangSavedPDF?.plan(name);$("search").value="";render();
+ if(!p||a.c!==p.collection||a.v!==p.version){message("Exact saved PDF not found; no verified related mapping for this archive version. Browse the saved files below. No external redirect.");return}
+ if(p.status==="related"){await mountSavedPdf(a,p.choices[0]);return}
+ message("Original individual PDF has no verified saved equivalent. These related saved resources are NOT the requested answer key or assessment.");
+ const options=E("div");options.className="row";for(const ch of p.choices)options.append(btn(ch.label,()=>{if(a===active&&at===generation&&cloud.isReady())mountSavedPdf(a,ch)}));$("files").prepend(options);
+}
+async function mountSavedPdf(a,ch){
+ if(a!==active||!cloud.isReady())return;closeReader();const at=generation,abort=new AbortController();let objectURL="",stopped=false;
+ dispose=()=>{stopped=true;abort.abort();if(objectURL)URL.revokeObjectURL(objectURL);objectURL=""};
+ $("reader").hidden=false;$("title").textContent=ch.label;$("readerStatus").textContent="Verifying saved PDF…";
+ const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",typeof b==="string"?new TextEncoder().encode(b):b)),x=>x.toString(16).padStart(2,"0")).join("");
+ const current=()=>!stopped&&at===generation&&a===active&&cloud.isReady();
+ try{
+  const path=await TangSavedPDF.pathFor(a.index,ch.file,digest);if(!current())return;
+  const blob=await a.client.getFile(a.c,a.v,path,{offline:offlineRead(),signal:abort.signal});
+  if(!current())return;
+  if(blob.type!=="application/pdf"||blob.size!==ch.file.bytes||await digest(await blob.arrayBuffer())!==ch.file.sha256)throw Error("Saved resource no longer matches the verified archive.");
+  if(!current())return;
+  objectURL=URL.createObjectURL(blob);const page=objectURL+"#page="+ch.page,frame=E("iframe"),links=E("div");links.className="row";
+  for(const [label,href]of [["Open PDF at page "+ch.page,page],["Open complete saved PDF",objectURL]]){const l=E("a",label);l.className="btn";l.href=href;l.target="_blank";l.rel="noopener noreferrer";links.append(l)}
+  frame.title=ch.label;frame.src=page;$("viewer").replaceChildren(links,frame);
+  $("guideContext").hidden=false;$("guideContext").textContent="Related saved resource, not the exact original individual PDF. "+(ch.verifiedPage?"Lesson section starts at verified PDF page "+ch.page+".":ch.file.role==="workbook"?"Opened the verified unit contents; use it to select the lesson.":"Saved unit resource.")+" "+ch.file.pages+" pages. Archive and PDF checksums verified.";
+  $("readerStatus").textContent="";message("Opened a related saved resource, not the original individual PDF.");$("reader").scrollIntoView({block:"start"});
+ }catch(e){if(current())$("readerStatus").textContent=e.message}
 }
 async function mountGuide(a,p,unit){
  const filename=p.split("/").pop(),map=guideMap(filename),abort=new AbortController(),viewer=$("viewer");

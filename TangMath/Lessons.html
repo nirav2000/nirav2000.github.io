@@ -47,7 +47,7 @@
 
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
 <script src="private-cloud.js?v=1.7.2"></script><script src="progress.js?v=1.9.9"></script>
-<script src="indexed-resources.js?v=1.7.2"></script>
+<script src="indexed-resources.js?v=1.7.2"></script><script src="saved-pdfs.js?v=1.9.10"></script>
 <script>
 "use strict";
 function validUrl(value,kind){
@@ -71,7 +71,7 @@ const button=(t,fn,cls)=>{const b=E("button",t,cls);b.type="button";b.onclick=fn
 function anchor(t,url,kind,cls="btn",local=""){const safe=validUrl(url,kind);if(!safe)return E("span","Unavailable: "+t,"muted");const a=E("a",t,cls);a.href=safe;a.target="_blank";a.rel="noopener noreferrer";if(local)a.dataset.tangLocal=local;return window.TangLinks?TangLinks.wrap(a,local):a}
 function grid(){return E("div",undefined,"resourceGrid")}
 function group(title,items){const s=E("div",undefined,"resGroup");s.append(E("h3",title));const g=grid();for(const i of items)g.append(i);s.append(g);return s}
-function pdfLinks(resources){return resources.filter(r=>$("keys").checked||!r.answerKey).map(r=>anchor(r.label,r.url,"pdf",r.answerKey?"btn key":"btn"))}
+function pdfLinks(resources){return resources.filter(r=>$("keys").checked||!r.answerKey).map(r=>{const p=window.TangSavedPDF?.plan(r.url.split("/").pop()),label=p?.status==="related"?p.choices[0].label:p?.status==="unverified"?r.label+" · no verified saved equivalent":r.label;return anchor(label,r.url,"pdf",r.answerKey?"btn key":"btn")})}
 function status(t){$("status").textContent=t}
 let displayGrades=[],capturedByLesson=new Map();
 function localLink(text,url,cls="btn"){const a=E("a",text,cls);a.href=url;return a}
