@@ -5,6 +5,8 @@
  function localFor(u,explicit){if(explicit){try{const x=new URL(explicit,location.href);if(x.origin===location.origin&&x.pathname.startsWith('/TangMath/'))return x.href}catch{}}
   const q=u.searchParams,g=q.get('grade'),n=q.get('lesson'),t=q.get('teach');
   if(u.pathname==='/tool'&&q.get('mode')==='teach'&&/^[0-5]$/.test(g||'')&&/^(00[1-9]|0[1-9]\d|1[0-2]\d|13[0-5])$/.test(n||'')&&/^teach-[cpa]\d*$/.test(t||''))return 'Dynamic-Problems-v311.html?lesson=g'+g+'l'+n+'&mode=teach&teach='+encodeURIComponent(t);
+  const legacy={"/rodtraining?param=cubes":"cubes","/rodtraining?param=rods":"rods","/rodtraining?param=blocks":"blocks","/rodtraining?param=discs":"discs","/rodtraining?param=joinAdd10":"join","/rodtraining?param=add10&rd=number&ru=unit":"addsub","/rodtraining?param=fr0":"fractions","/rodtraining?param=nlf2":"fractionline","/measurement?param=rect&operation=lpa":"measurement","/stalg?operation=Multiplication&num=1.1d1.0":"decimal"};
+  if(u.origin==='https://tangmath.com'&&Object.hasOwn(legacy,u.pathname+u.search))return 'Legacy-Tools.html?v=1.9.9&tool='+legacy[u.pathname+u.search];
   // Preserve the original unit URL on its icon; main action opens the saved grade PDF.
   if((u.hostname==='tangmath.com'||u.hostname==='www.tangmath.com')&&u.pathname==='/newteacherguide'&&/^[0-5]$/.test(g||'')&&/^(?:[1-9]|1[0-2])$/.test(q.get('unit')||'')){
    const grade=g==='0'?'K':g;
