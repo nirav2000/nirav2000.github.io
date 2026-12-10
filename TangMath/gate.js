@@ -10,6 +10,10 @@
    const grade=g==='0'?'K':g;
    return 'Indexed-Files.html?v=1.7.4&file='+encodeURIComponent('Tang-Math-'+grade+'-Teacher-Guide.pdf')+'&unit='+q.get('unit')+'#tang-grade-'+grade.toLowerCase();
   }
+  // Acquired puzzle pack URLs point to the private indexed archive; only the icon opens the original site.
+  if((u.hostname==='tangmath.com'||u.hostname==='www.tangmath.com')&&u.pathname==='/puzzles')return 'Indexed-Files.html?v=1.9.4#rd-tang-math-puzzles-2026';
+  const puzzle=/^\/2026puzzlepacks\/((?:0[1-9]|1[0-9])(?:tt[1-3][0-5]|ww1[0-6])a?\.pdf)$/i.exec(u.pathname);
+  if(u.hostname==='cdn.tangmath.com'&&puzzle)return 'Indexed-Files.html?v=1.9.4&file='+encodeURIComponent(puzzle[1])+'#rd-tang-math-puzzles-2026';
   const m=/^\/wb2026\/(g([0-5])[ul][A-Za-z0-9-]+\.pdf)$/.exec(u.pathname);
   if(u.hostname==='cdn.tangmath.com'&&m&&!location.pathname.endsWith('/Indexed-Files.html'))return 'Indexed-Files.html?file='+encodeURIComponent(m[1])+'#tang-grade-'+(m[2]==='0'?'k':m[2]);
   if(!location.pathname.endsWith('/Videos.html')&&(/^\/vaplayer\/[0-5]\d_\d{3}m?$/.test(u.pathname)||u.pathname==='/videos'&&/^[A-Za-z0-9]+$/.test(q.get('v')||'')))return 'Videos.html?watch='+encodeURIComponent(u.href);

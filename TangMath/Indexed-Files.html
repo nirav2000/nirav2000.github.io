@@ -1,23 +1,48 @@
 <!doctype html>
-<html lang="en"><head><style id="tang-gate-style">html:not(.tang-unlocked) body>*:not(#tang-gate){display:none!important}html:not(.tang-unlocked):not(.tang-gate-ready) body:before{content:"Checking passkey…";display:block;padding:32px;font:16px system-ui}#tang-gate{box-sizing:border-box;max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:inherit}#tang-gate button{font:inherit;background:#20685a;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}#tang-gate[hidden]{display:none!important}</style><script defer src="gate.js?v=1.9.3-guide-pages"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Indexed resources</title>
+<html lang="en"><head><style id="tang-gate-style">html:not(.tang-unlocked) body>*:not(#tang-gate){display:none!important}html:not(.tang-unlocked):not(.tang-gate-ready) body:before{content:"Checking passkey…";display:block;padding:32px;font:16px system-ui}#tang-gate{box-sizing:border-box;max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:inherit}#tang-gate button{font:inherit;background:#20685a;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}#tang-gate[hidden]{display:none!important}</style><script defer src="gate.js?v=1.9.4-puzzle-packs"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Tang Math · Indexed resources</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#172b2a;font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:920px;margin:auto;padding:clamp(14px,3vw,32px)}a{color:#17685e}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;margin:.4em 0}h2{font-size:1.15rem;margin:0 0 12px}.muted,small{color:#65736c}section{background:#fff;border:1px solid #dce3dd;border-radius:14px;padding:16px;margin:12px 0}button,.btn,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #ccd9d0;border-radius:9px;padding:9px 12px}button,.btn{cursor:pointer;text-decoration:none}button:disabled{opacity:.55;cursor:default}.primary{background:#20685a;border-color:#20685a;color:white}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #e4e9e5}.file div{flex:1;min-width:0;overflow-wrap:anywhere}.file small{display:block}input[type=search]{width:100%;margin:10px 0}#viewer img{max-width:100%;height:auto}iframe{width:100%;height:65vh;border:0}#viewer{overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d99b4c;outline-offset:3px}[hidden]{display:none!important}
-</style></head><body><main>
+
+.puzzle-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.puzzle-filters label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:650;color:#405d54}.puzzle-filters select{width:100%;min-width:0}.puzzle-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e4e9e5}.puzzle-row strong{display:block}.puzzle-actions{display:flex;gap:7px;flex-wrap:wrap}.puzzle-actions button{font-size:.9rem}.puzzle-count{font-size:.85rem;color:#405d54}.puzzle-warning{background:#f7f4e7;padding:10px 12px;border-radius:8px;font-size:.88rem}.puzzle-heading{margin:15px 0 8px;font-size:1rem;color:#20685a}.puzzle-summary{font-size:.88rem;font-weight:600;color:#20685a}.puzzle-meta{font-size:.8rem;color:#65736c;margin-top:2px}@media(max-width:600px){.puzzle-filters{grid-template-columns:1fr 1fr}.puzzle-filters label:last-child{grid-column:1/-1}.puzzle-row{grid-template-columns:1fr}.puzzle-actions button{flex:1}}</style></head><body><main>
 <nav class="row"><a href="index.html">← Tang Math Library</a><a href="Lessons.html?v=1.7.2">Curriculum</a><a href="Private-Files.html?v=1.5.1">Original file reader</a></nav>
-<h1>PDFs &amp; images</h1><p class="muted">Indexed archives · v1.7.5 · Individual files are loaded on demand.</p>
+<h1 id="pageTitle">PDFs &amp; images</h1><p class="muted">Indexed archives · v1.9.4 · Individual files are loaded on demand.</p>
 <section><p id="status" role="status">Checking existing passkey session…</p><div class="row"><button class="primary" id="signin">Sign in with App Monitor passkey</button><button id="signout" hidden>Sign out</button><button id="reload" hidden>Refresh</button></div></section>
 <div id="content" hidden><section><h2>Resource collection</h2><div class="row"><select id="collection" aria-label="Resource collection"></select><button id="openGuide" class="primary" hidden disabled>Open saved teacher guide</button><button id="download" disabled>Download ZIP</button></div>
-<p id="summary" role="status" class="muted"></p><div id="offlineControls"><label><input id="offline" type="checkbox"> Enable private device cache</label><p class="muted"><small>Only enable on a trusted device. Offline copies are not encrypted by this app. In-app reading requires a currently verified session; after reopening online, enable the cache again. Downloaded ZIP files can always be opened offline with an ordinary unzip app.</small></p><div class="row"><button id="keep" disabled>Keep ZIP on this device</button><button id="remove" disabled>Remove offline ZIP</button><label><input id="useOffline" type="checkbox" disabled> Read cached resources offline</label></div></div><input id="search" type="search" placeholder="Search files" aria-label="Search files"><div id="files"></div></section>
+<p id="summary" role="status" class="muted"></p><div id="offlineControls"><label><input id="offline" type="checkbox"> Enable private device cache</label><p class="muted"><small>Only enable on a trusted device. Offline copies are not encrypted by this app. In-app reading requires a currently verified session; after reopening online, enable the cache again. Downloaded ZIP files can always be opened offline with an ordinary unzip app.</small></p><div class="row"><button id="keep" disabled>Keep ZIP on this device</button><button id="remove" disabled>Remove offline ZIP</button><label><input id="useOffline" type="checkbox" disabled> Read cached resources offline</label></div></div><div id="puzzleControls" hidden><p class="puzzle-summary" id="puzzleCoverage" role="status"></p><div class="puzzle-filters"><label>Week<select id="puzzleWeek"></select></label><label>Grade<select id="puzzleGrade"></select></label><label>Pack<select id="puzzlePack"></select></label></div><p id="puzzleMatch" class="puzzle-count"></p><p id="puzzleNote" class="muted"><small>Worksheet and answer sheet open separately. Only the selected PDF is fetched from the private archive. No full ZIP download is needed.</small></p></div><input id="search" type="search" placeholder="Search files" aria-label="Search files"><div id="files"></div></section>
 <section id="reader" hidden><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><p id="guideContext" class="muted" hidden></p><div class="row" id="guideNavigation" hidden><label>Unit <select id="guideUnit" aria-label="Jump to unit"></select></label><a class="btn" id="openGuidePage" target="_blank" rel="noopener noreferrer">Open PDF at selected page</a><a class="btn" id="openFullGuide" target="_blank" rel="noopener noreferrer">Open complete PDF</a></div><div id="viewer"></div><p id="readerStatus" role="status" class="muted"></p></section>
 <section><h2>Originals and migration</h2><p>If a collection has not been indexed yet, use your original private reader. The old files are retained.</p><a class="btn" href="Private-Files.html?v=1.5.1#migration">Import original ZIPs and PDFs</a></section></div>
-</main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script>
+</main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script><script src="puzzle-packs.js?v=1.9.4"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),E=(t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;return n};
 const btn=(s,fn)=>{const b=E("button",s);b.type="button";b.onclick=fn;return b};
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.ceil(n/1024)+" KB";
-const opts=[["tang-images-all","All saved images (STORE ZIP)"],["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
+const puzzles=window.TangPuzzlePacks;
+const opts=[[puzzles.collection,"Puzzle Packs · 2026 · Weeks 1–19"],["tang-images-all","All saved images (STORE ZIP)"],["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
 for(const [id,label] of opts)$("collection").append(new Option(label,id));
+for(let w=19;w>=1;w--)$("puzzleWeek").append(new Option("Week "+w,String(w)));
+$("puzzleGrade").append(new Option("All grades","all"));puzzles.grades.forEach((g,i)=>$("puzzleGrade").append(new Option(g,String(i))));
+$("puzzlePack").append(new Option("All packs","all"));puzzles.packs.forEach(p=>$("puzzlePack").append(new Option(p.label,p.id)));
+const initialFilters=puzzles.filters(location.search);
+$("puzzleWeek").value=String(initialFilters.week);$("puzzleGrade").value=initialFilters.grade;$("puzzlePack").value=initialFilters.pack;
+function setPuzzleMode(c){
+ const is=c===puzzles.collection;
+ $("puzzleControls").hidden=!is;$("search").placeholder=is?"Search selected puzzle packs":"Search files";
+ $("pageTitle").textContent=is?"Puzzle Packs":"PDFs & images";
+ $("offlineControls").hidden=is;
+ $("download").textContent=is?"Download complete ZIP":"Download ZIP";
+}
+function rememberPuzzleFilters(){
+ const url=new URL(location.href);
+ url.hash=puzzles.collection;
+ url.searchParams.set("week",$("puzzleWeek").value);
+ url.searchParams.set("grade",$("puzzleGrade").value);
+ url.searchParams.set("pack",$("puzzlePack").value);
+ url.searchParams.delete("file");
+ history.replaceState(null,"",url.href);
+}
+for(const id of ["puzzleWeek","puzzleGrade","puzzlePack"])$(id).onchange=()=>{closeReader();rememberPuzzleFilters();render()};
+
 // Verified on 8 December 2026 from the seven original private PDFs.
  // Each 1-based page matches both its top-level PDF bookmark, contents entry,
  // and the actual unit heading. Bind page maps to exact SHA-256 of saved bytes.
@@ -39,31 +64,53 @@ function parseResourceRequest(search,hash){
  const wanted=/^(?:[1-9]|1[0-2])$/.test(q.get("unit")||"")?Number(q.get("unit")):null;
  const unit=gradeGuide&&guidePage(file,wanted)?wanted:null;
  const preKUnit=collection==="tang-grade-pre-k"&&["01-Tune-Up.pdf","02-Number-Sense-to-5.pdf","03-Add-Subtract-to-5.pdf","04-Word-Problems-to-5.pdf","05-Number-Sense-to-20.pdf","06-Geometry.pdf"].includes(file);
- return {collection,file:gradeGuide||preKUnit||/^g[0-5][ul][A-Za-z0-9-]+\.pdf$/i.test(file)?file:"",unit};
+ const puzzleFile=collection===puzzles.collection&&puzzles.parse(file)&&!file.includes("/")?file:"";
+ return {collection,file:puzzleFile||((gradeGuide||preKUnit||/^g[0-5][ul][A-Za-z0-9-]+\.pdf$/i.test(file))?file:""),unit};
 }
 const initial=parseResourceRequest(location.search,location.hash);
-let requestedFile=initial.file,requestedUnit=initial.unit;$("collection").value=initial.collection;
+let requestedFile=initial.file,requestedUnit=initial.unit;$("collection").value=initial.collection;setPuzzleMode(initial.collection);
+if(initial.collection===puzzles.collection&&puzzles.parse(initial.file)){const p=puzzles.parse(initial.file);$("puzzleWeek").value=String(p.week);$("puzzleGrade").value=String(p.grade);$("puzzlePack").value=p.pack;}
 let clientPromise=null,active=null,generation=0,dispose=null,urls=new Set(),cloud,offline=false,cleanup=Promise.resolve();
 function message(s){$("summary").textContent=s}
 function closeReader(){dispose?.();dispose=null;for(const u of urls)URL.revokeObjectURL(u);urls.clear();$("viewer").replaceChildren();$("guideContext").hidden=true;$("guideContext").textContent="";$("guideNavigation").hidden=true;$("guideUnit").onchange=null;$("guideUnit").replaceChildren();$("openGuidePage").removeAttribute("href");$("openFullGuide").removeAttribute("href");$("reader").hidden=true}
-function clearView(){generation++;active=null;closeReader();$("files").replaceChildren();for(const id of ["download","keep","remove","useOffline","openGuide"])$(id).disabled=true}
+function clearView(){generation++;active=null;closeReader();$("files").replaceChildren();$("puzzleCoverage").textContent="";$("puzzleMatch").textContent="";for(const id of ["download","keep","remove","useOffline","openGuide"])$(id).disabled=true}
 function retire(purge=true){const old=clientPromise;clientPromise=null;if(old)cleanup=cleanup.then(()=>old.then(c=>purge?c.clearLocal():c.close()).catch(()=>{}));return cleanup}
 function lock(reason){clearView();$("content").hidden=true;retire(reason!=="navigation");offline=false;$("offline").checked=false;$("useOffline").checked=false;message("")}
 async function getClient(){await cleanup;if(!cloud?.isReady())throw Error("Passkey required");return clientPromise||(clientPromise=window.TangIndexedResources.create(()=>cloud.resourceToken(),()=>cloud.isReady(),{offline,onCacheError:e=>message("Device cache: "+e.message)}).catch(e=>{clientPromise=null;throw e}))}
 function offlineRead(){return offline&&$("useOffline").checked}
 async function load(){
- clearView();const at=generation,c=$("collection").value;message("Loading collection index…");
+ clearView();const at=generation,c=$("collection").value;setPuzzleMode(c);message("Loading collection index…");
  try{
   const client=await getClient(),v=await client.latest(c,{offline:offlineRead()}),index=await client.getIndex(c,v,{offline:offlineRead()});
   if(at!==generation||!cloud.isReady())return;
-  active={client,c,v,index};const guide=guideForCollection(c);$("openGuide").hidden=!guide;$("openGuide").disabled=!guide;$("openGuide").textContent=c==="tang-grade-pre-k"?"Open saved lesson notes":"Open saved teacher guide";$("download").disabled=offlineRead();$("keep").disabled=!offline||offlineRead();$("remove").disabled=!offline;$("useOffline").disabled=!offline;
-  message(Object.keys(index.entries).length+" files · ZIP "+fmt(index.archiveSize)+" · "+(offlineRead()?"offline cache":"private cloud"));render();if(requestedFile){const name=requestedFile,unit=requestedUnit;requestedFile="";requestedUnit=null;await openNamedPdf(name,unit);}
- }catch(e){if(at!==generation)return;message(e.status===404?"This collection has not been indexed yet. Use the original file reader.":e.message);$("useOffline").disabled=!offline;}
+  active={client,c,v,index,puzzleData:c===puzzles.collection?puzzles.catalogue(index):null};const guide=guideForCollection(c);$("openGuide").hidden=!guide;$("openGuide").disabled=!guide;$("openGuide").textContent=c==="tang-grade-pre-k"?"Open saved lesson notes":"Open saved teacher guide";$("download").disabled=offlineRead();$("keep").disabled=!offline||offlineRead()||index.archiveSize>256*1024*1024;$("remove").disabled=!offline;$("useOffline").disabled=!offline;
+  message((active.puzzleData?active.puzzleData.available+" puzzle PDFs":Object.keys(index.entries).length+" files")+" · ZIP "+fmt(index.archiveSize)+" · "+(offlineRead()?"offline cache":"private cloud"));render();if(requestedFile){const name=requestedFile,unit=requestedUnit;requestedFile="";requestedUnit=null;await openNamedPdf(name,unit);}
+ }catch(e){if(at!==generation)return;message(e.status===404?(c===puzzles.collection?"Puzzle archive not found in private storage. Refresh or check the published collection.":"This collection has not been indexed yet. Use the original file reader."):e.message);$("useOffline").disabled=!offline;}
 }
-function render(){const host=$("files");host.replaceChildren();if(!active)return;const q=$("search").value.toLowerCase();const {index}=active;for(const [p,e] of Object.entries(index.entries)){if(q&&!p.toLowerCase().includes(q))continue;const row=E("div");row.className="file";const label=E("div");label.append(E("span",p.split("/").pop()),E("small",fmt(e.length)));const open=btn(e.type==="application/pdf"?"View PDF":e.type?.startsWith("image/")?"View image":"Open",()=>view(p));row.append(label,open);host.append(row)}if(!host.children.length)host.append(E("p","No matching files."))}
+function renderPuzzles(host){
+ const data=active.puzzleData,q=$("search").value.trim().toLowerCase(),week=Number($("puzzleWeek").value),grade=$("puzzleGrade").value,pack=$("puzzlePack").value;
+ $("puzzleCoverage").textContent=data.available+" of "+data.expected+" expected PDFs available"+(data.missing?" · "+data.missing+" missing":" · Complete");
+ if(data.duplicates)$("puzzleCoverage").textContent+=" · "+data.duplicates+" ambiguous filenames excluded";
+ const groups=data.groups.filter(g=>g.week===week&&(grade==="all"||String(g.grade)===grade)&&(pack==="all"||g.pack===pack)&&(!q||[g.packLabel,g.gradeLabel,"Week "+g.week,g.worksheet?.meta.name,g.answer?.meta.name].join(" ").toLowerCase().includes(q)));
+ const available=groups.reduce((n,g)=>n+Number(!!g.worksheet)+Number(!!g.answer),0);
+ $("puzzleMatch").textContent="Week "+week+" · "+groups.length+" sets · "+available+" of "+(groups.length*2)+" files";
+ if(!groups.length){host.append(E("p","No matching puzzle sets. Try another grade or pack."));return}
+ let previous="";
+ for(const g of groups){
+  if(g.pack!==previous){const h=E("h3",g.packLabel);h.className="puzzle-heading";host.append(h);previous=g.pack}
+  const row=E("div"),label=E("div"),actions=E("div");row.className="puzzle-row";actions.className="puzzle-actions";
+  const meta=E("div",[g.worksheet?fmt(g.worksheet.bytes)+" worksheet":"Worksheet missing",g.answer?fmt(g.answer.bytes)+" answers":"Answers missing"].join(" · "));meta.className="puzzle-meta";
+  label.append(E("strong",g.gradeLabel),meta);
+  const worksheet=btn(g.worksheet?"Worksheet":"Worksheet unavailable",()=>g.worksheet&&view(g.worksheet.path));
+  worksheet.className="primary";worksheet.disabled=!g.worksheet;
+  const answer=btn(g.answer?"Answers":"Answers unavailable",()=>g.answer&&view(g.answer.path));answer.disabled=!g.answer;
+  actions.append(worksheet,answer);row.append(label,actions);host.append(row);
+ }
+}
+function render(){const host=$("files");host.replaceChildren();if(!active)return;if(active.puzzleData){renderPuzzles(host);return}const q=$("search").value.toLowerCase();const {index}=active;for(const [p,e] of Object.entries(index.entries)){if(q&&!p.toLowerCase().includes(q))continue;const row=E("div");row.className="file";const label=E("div");label.append(E("span",p.split("/").pop()),E("small",fmt(e.length)));const open=btn(e.type==="application/pdf"?"View PDF":e.type?.startsWith("image/")?"View image":"Open",()=>view(p));row.append(label,open);host.append(row)}if(!host.children.length)host.append(E("p","No matching files."))}
 function matchingPdfs(index,name){return Object.entries(index.entries).filter(([path,e])=>path.split("/").pop().toLowerCase()===name.toLowerCase()&&e.type==="application/pdf").map(([path])=>path)}
 async function openNamedPdf(name,unit=null){
- if(!active||!name)return;const hits=matchingPdfs(active.index,name);$("search").value=name;render();
+ if(!active||!name)return;const p=active.puzzleData&&puzzles.parse(name);if(p){$("puzzleWeek").value=String(p.week);$("puzzleGrade").value=String(p.grade);$("puzzlePack").value=p.pack;const hit=active.puzzleData.files.get(puzzles.filename(p.week,p.pack,p.grade,p.answer));$("search").value="";render();if(hit)await view(hit.path);else message("Exact saved puzzle PDF is missing or ambiguous. No external redirect.");return}const hits=matchingPdfs(active.index,name);$("search").value=name;render();
  if(hits.length===1)await view(hits[0],unit);
  else message(hits.length?"Multiple PDFs match this filename; choose the correct file.":"Exact saved PDF not found in this private index. Clear search to browse available files; no external redirect.");
 }
@@ -100,15 +147,15 @@ async function mountGuide(a,p,unit){
   $("reader").scrollIntoView({block:"start"});
  }catch(e){if(!stopped&&a===active)$("readerStatus").textContent=e.message}
 }
-async function view(p,unit=null){if(!active)return;closeReader();const a=active,at=generation;$("reader").hidden=false;$("title").textContent=p.split("/").pop();$("readerStatus").textContent="Loading individual file…";
+async function view(p,unit=null){if(!active)return;closeReader();const a=active,at=generation;$("reader").hidden=false;const meta=a.puzzleData&&puzzles.parse(p);$("title").textContent=meta?"Week "+meta.week+" · "+puzzles.packs.find(x=>x.id===meta.pack).label+" · "+puzzles.grades[meta.grade]+" · "+(meta.answer?"Answers":"Worksheet"):p.split("/").pop();$("readerStatus").textContent="Loading individual file…";
  const isGuide=!!guideCollection(p.split("/").pop());if(isGuide){await mountGuide(a,p,unit);return;}
  const viewer=$("viewer");try{dispose=a.client.mount(viewer,a.c,a.v,p,{lazy:false,offline:offlineRead(),onError:e=>{if(at===generation)$("readerStatus").textContent=e.message}});$("readerStatus").textContent="";$("reader").scrollIntoView({block:"start"});
- if(!isGuide&&!offlineRead()){const paths=Object.keys(a.index.entries),i=paths.indexOf(p);if(i>=0&&paths[i+1])void a.client.preload([{collection:a.c,version:a.v,path:paths[i+1]}]).catch(()=>{})}
+ if(!isGuide&&!a.puzzleData&&!offlineRead()){const paths=Object.keys(a.index.entries),i=paths.indexOf(p);if(i>=0&&paths[i+1])void a.client.preload([{collection:a.c,version:a.v,path:paths[i+1]}]).catch(()=>{})}
  }catch(e){if(at===generation)$("readerStatus").textContent=e.message}}
-async function download(keep){const a=active;if(!a)return;const at=generation;const b=$(keep?"keep":"download");b.disabled=true;message(keep?"Saving the archive privately on this device…":"Preparing your standard ZIP…");
+async function download(keep){const a=active;if(!a)return;if(keep&&a.index.archiveSize>256*1024*1024){message("This ZIP exceeds the private device-cache budget. Download individual PDFs instead.");return}if(!keep&&a.puzzleData&&!confirm("Download the complete "+fmt(a.index.archiveSize)+" ZIP? Individual PDFs can be viewed without this download."))return;const at=generation;const b=$(keep?"keep":"download");b.disabled=true;message(keep?"Saving the archive privately on this device…":"Preparing your standard ZIP…");
  try{const blob=await a.client.downloadArchive(a.c,a.v,{keepOffline:keep});if(at!==generation||!cloud.isReady())return;if(!keep){const u=URL.createObjectURL(blob),link=E("a");urls.add(u);link.href=u;link.download=a.c+".zip";link.textContent="Save "+a.c+".zip";link.className="btn";$("summary").replaceChildren(link);link.addEventListener("click",()=>setTimeout(()=>{URL.revokeObjectURL(u);urls.delete(u)},60000),{once:true})}else message("Archive saved. Select Read cached resources offline to use it during this verified session.");
  }catch(e){if(at===generation)message(e.message)}finally{if(at===generation)b.disabled=false}}
-$("collection").onchange=()=>{requestedFile="";requestedUnit=null;const url=new URL(location.href);url.searchParams.delete("file");url.searchParams.delete("unit");url.hash=$("collection").value;history.replaceState(null,"",url.href);$("search").value="";load()};$("openGuide").onclick=()=>openNamedPdf(guideForCollection($("collection").value));$("search").oninput=render;$("close").onclick=closeReader;$("download").onclick=()=>download(false);$("keep").onclick=()=>download(true);
+$("collection").onchange=async()=>{requestedFile="";requestedUnit=null;const url=new URL(location.href);for(const k of ["file","unit","week","grade","pack"])url.searchParams.delete(k);url.hash=$("collection").value;history.replaceState(null,"",url.href);$("search").value="";if($("collection").value===puzzles.collection&&offline){offline=false;$("offline").checked=false;$("useOffline").checked=false;clearView();await retire(false)}load()};$("openGuide").onclick=()=>openNamedPdf(guideForCollection($("collection").value));$("search").oninput=render;$("close").onclick=closeReader;$("download").onclick=()=>download(false);$("keep").onclick=()=>download(true);
 $("remove").onclick=async()=>{const a=active;if(a){try{await a.client.removeOfflineArchive(a.c,a.v);$("useOffline").checked=false;message("Offline archive removed.")}catch(e){message(e.message)}}};
 $("offline").onchange=async()=>{offline=$("offline").checked;$("useOffline").checked=false;clearView();await retire(!offline);if(cloud?.isReady())load()};
 $("useOffline").onchange=load;
