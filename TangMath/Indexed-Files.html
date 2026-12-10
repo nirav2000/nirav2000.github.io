@@ -11,14 +11,14 @@
 <p id="summary" role="status" class="muted"></p><div id="offlineControls"><label><input id="offline" type="checkbox"> Enable private device cache</label><p class="muted"><small>Only enable on a trusted device. Offline copies are not encrypted by this app. In-app reading requires a currently verified session; after reopening online, enable the cache again. Downloaded ZIP files can always be opened offline with an ordinary unzip app.</small></p><div class="row"><button id="keep" disabled>Keep ZIP on this device</button><button id="remove" disabled>Remove offline ZIP</button><label><input id="useOffline" type="checkbox" disabled> Read cached resources offline</label></div></div><div id="puzzleControls" hidden><p class="puzzle-summary" id="puzzleCoverage" role="status"></p><div class="puzzle-filters"><label>Week<select id="puzzleWeek"></select></label><label>Grade<select id="puzzleGrade"></select></label><label>Pack<select id="puzzlePack"></select></label></div><p id="puzzleMatch" class="puzzle-count"></p><p id="puzzleNote" class="muted"><small>Worksheet and answer sheet open separately. Only the selected PDF is fetched from the private archive. No full ZIP download is needed.</small></p></div><input id="search" type="search" placeholder="Search files" aria-label="Search files"><div id="files"></div></section>
 <section id="reader" hidden><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><p id="guideContext" class="muted" hidden></p><div class="row" id="guideNavigation" hidden><label>Unit <select id="guideUnit" aria-label="Jump to unit"></select></label><a class="btn" id="openGuidePage" target="_blank" rel="noopener noreferrer">Open PDF at selected page</a><a class="btn" id="openFullGuide" target="_blank" rel="noopener noreferrer">Open complete PDF</a></div><div id="viewer"></div><p id="readerStatus" role="status" class="muted"></p></section>
 <section><h2>Originals and migration</h2><p>If a collection has not been indexed yet, use your original private reader. The old files are retained.</p><a class="btn" href="Private-Files.html?v=1.5.1#migration">Import original ZIPs and PDFs</a></section></div>
-</main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script><script src="puzzle-packs.js?v=1.9.4"></script><script src="pdf-lib.min.js?v=1.17.1"></script><script src="saved-pdfs.js?v=1.9.13"></script>
+</main><script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script><script src="private-cloud.js?v=1.7.2"></script><script src="indexed-resources.js?v=1.7.2"></script><script src="puzzle-packs.js?v=1.9.4"></script><script src="pdf-lib.min.js?v=1.17.1"></script><script src="saved-pdfs.js?v=1.9.14"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),E=(t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;return n};
 const btn=(s,fn)=>{const b=E("button",s);b.type="button";b.onclick=fn;return b};
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.ceil(n/1024)+" KB";
 const puzzles=window.TangPuzzlePacks;
-const opts=[[puzzles.collection,"Puzzle Packs · 2026 · Weeks 1–19"],["tang-images-all","All saved images (STORE ZIP)"],["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
+const opts=[[puzzles.collection,"Puzzle Packs · 2026 · Weeks 1–19"],[TangSavedPDF.exactCollection,"K–5 answer keys, assessments & test prep"],["tang-images-all","All saved images (STORE ZIP)"],["tang-grade-pre-k","Pre-K PDFs"],["tang-grade-k","Kindergarten PDFs"],...[1,2,3,4,5].map(n=>["tang-grade-"+n,"Grade "+n+" PDFs"]),...[0,1,2,3,4,5].map(n=>["tang-images-"+n,(n===0?"Kindergarten":"Grade "+n)+" images"])];
 for(const [id,label] of opts)$("collection").append(new Option(label,id));
 for(let w=19;w>=1;w--)$("puzzleWeek").append(new Option("Week "+w,String(w)));
 $("puzzleGrade").append(new Option("All grades","all"));puzzles.grades.forEach((g,i)=>$("puzzleGrade").append(new Option(g,String(i))));
@@ -60,7 +60,8 @@ function guideCollection(filename){
 }
 function parseResourceRequest(search,hash){
  const q=new URLSearchParams(search),file=q.get("file")||"",gradeGuide=guideCollection(file),requested=hash.replace(/^#/,"");
- const collection=gradeGuide||(opts.some(([id])=>id===requested)?requested:"tang-grade-4");
+ const exact=TangSavedPDF.exactPlan(file),legacyGrade=exact&&requested==="tang-grade-"+(exact.grade===0?"k":exact.grade);
+ const collection=gradeGuide||(exact&&(!requested||legacyGrade||requested===exact.collection)?exact.collection:opts.some(([id])=>id===requested)?requested:"tang-grade-4");
  const wanted=/^(?:[1-9]|1[0-2])$/.test(q.get("unit")||"")?Number(q.get("unit")):null;
  const unit=gradeGuide&&guidePage(file,wanted)?wanted:null;
  const preKUnit=collection==="tang-grade-pre-k"&&["01-Tune-Up.pdf","02-Number-Sense-to-5.pdf","03-Add-Subtract-to-5.pdf","04-Word-Problems-to-5.pdf","05-Number-Sense-to-20.pdf","06-Geometry.pdf"].includes(file);
@@ -112,7 +113,7 @@ function matchingPdfs(index,name){return Object.entries(index.entries).filter(([
 async function openNamedPdf(name,unit=null){
  if(!active||!name)return;const p=active.puzzleData&&puzzles.parse(name);if(p){$("puzzleWeek").value=String(p.week);$("puzzleGrade").value=String(p.grade);$("puzzlePack").value=p.pack;const hit=active.puzzleData.files.get(puzzles.filename(p.week,p.pack,p.grade,p.answer));$("search").value="";render();if(hit)await view(hit.path);else message("Exact saved puzzle PDF is missing or ambiguous. No external redirect.");return}const hits=matchingPdfs(active.index,name);$("search").value=name;render();
  if(hits.length===1)await view(hits[0],unit);
- else if(hits.length)message("Multiple PDFs match this filename; choose the correct file.");else await openRelatedPdf(name);
+ else if(hits.length)message("Multiple PDFs match this filename; choose the correct file.");else if(active.c===TangSavedPDF.exactCollection)message("Exact PDF not found in this private release. No substitute or external redirect.");else await openRelatedPdf(name);
 }
 
 async function openRelatedPdf(name){
@@ -121,7 +122,7 @@ async function openRelatedPdf(name){
  if(p.status==="related"){await mountSavedPdf(a,p.choices[0]);return}
  message("Original individual PDF has no verified saved equivalent. These related saved resources are NOT the requested answer key or assessment.");
  // A missing answer or assessment must not silently offer a student PDF as an equivalent.
- message("Original answer key or assessment is not present in audited K–5 storage. Use its separate original-source icon from the curriculum. Browse the stored library below.");
+ message("No verified related PDF is available. Use the curriculum’s separate original-source icon if needed.");
 }
 async function mountSavedPdf(a,ch){
  if(a!==active||!cloud.isReady())return;closeReader();const at=generation,abort=new AbortController();let objectURL="",stopped=false;

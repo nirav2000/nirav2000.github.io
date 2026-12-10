@@ -18,7 +18,19 @@ function planPreK(filename){
  const first=lesson?3+4*(n-file.first):null,last=lesson?first+3:null;
  return {filename:s,status:'related',grade:6,collection:preK.collection,version:preK.version,choices:[{file,page:first||1,first,last,unit:file.unit,lesson:lesson?n:null,verifiedPage:!!lesson,evidence:'all-source-page-footers-and-contents',label:'Pre-K '+(role==='answer'?'answer key':'worksheet')+' · '+(lesson?'lesson '+n:'unit '+n)}]};
 }
+const exactCollection='rd-tang-math-missing-pdfs-2026';
+// Verified R2 index: 1,596 exact original PDFs, no consolidated substitute.
+function exactPlan(filename){
+ const s=String(filename).toLowerCase();let m=/^g([0-5])l(00[1-9]|0[1-9]\d|1[0-2]\d|13[0-5])a\.pdf$/.exec(s);
+ if(!m){
+  const u=/^g([0-5])u(0[1-9]|1[0-2])(a|poda|bba|a[123]a?|saa?)\.pdf$/.exec(s);
+  if(u&&(!u[3].startsWith('sa')||(+u[1]>=3&&+u[2]>=2)))m=u;
+ }
+ if(!m)m=/^g([0-5])u(?:1-3|4-6|1-6|7-9|10-12|7-12)a3a?\.pdf$/.exec(s);
+ return m?{filename:s,status:'exact',grade:+m[1],collection:exactCollection,choices:[]}:null;
+}
 function plan(filename){
+ const exact=exactPlan(filename);if(exact)return exact;
  const pk=planPreK(filename);if(pk)return pk;
  const s=String(filename).toLowerCase();let m=/^g([0-5])l(\d{3})(a|pod|bb)?\.pdf$/.exec(s),grade,items,status='unverified';
  if(m){grade=grades.find(g=>g.grade===+m[1]);const n=+m[2],w=grade?.workbooks.find(w=>n>=w.first&&n<=w.last);if(!w)return null;status=m[3]==='a'?'unverified':'related';items=[choices(w,m[3]==='pod'?'pod':m[3]==='bb'?'bb':'workbook',m[3]==='a'?null:n)];}
@@ -32,5 +44,5 @@ async function pathFor(index,file,digest){
  for(const [p]of candidates)if(await digest(p)===file.pathHash)matches.push(p);
  if(matches.length!==1)throw Error('Saved PDF path no longer matches verified metadata.');return matches[0];
 }
-root.TangSavedPDF=Object.freeze({grades,preK,plan,pathFor});
+root.TangSavedPDF=Object.freeze({grades,preK,plan,pathFor,exactPlan,exactCollection});
 })(globalThis);
