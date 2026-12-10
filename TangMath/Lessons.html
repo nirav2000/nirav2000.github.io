@@ -179,7 +179,7 @@ function showPanel(code){
  const hit=lessonIndex.get(code),item=$(code),host=$("panel-"+code);if(!hit||!item||!host)return;
  const {g,u,l}=hit;
  item.classList.add("is-open");const row=item.firstElementChild;row.setAttribute("aria-expanded","true");row.lastElementChild.textContent="▴";host.hidden=false;host.replaceChildren();
- if(g.grade===6){host.append(E("p","Pre-K · Unit "+u.number+" · "+l.code,"caption"),group("Saved lesson notes & unit PDF",[preKGuide(u),preKPdf(u)]));if(capturedByLesson.has(code))host.append(group("Watch",[capturedLink(code)]));const tools=l.teaching.map(t=>localLink(t.label,"Dynamic-Problems-v311.html?lesson="+code+"&mode=teach&teach="+encodeURIComponent(t.mode),"btn primary"));host.append(group("Exact captured teaching presets",tools),E("p","Live Pre-K Practice and prerequisite dependencies have not been reconciled with the alternate preschool catalogue. Use Teach or the saved unit PDF. Pre-K cloud progress is not enabled.","caption"));return;}
+ if(g.grade===6){host.append(E("p","Pre-K · Unit "+u.number+" · "+l.code,"caption"),group("Saved lesson notes & unit PDF",[preKGuide(u),preKPdf(u)]));if(capturedByLesson.has(code))host.append(group("Watch",[capturedLink(code)]));const tools=l.teaching.map(t=>localLink(t.label,"Dynamic-Problems-v311.html?v=1.9.6&lesson="+code+"&mode=teach&teach="+encodeURIComponent(t.mode),"btn primary"));host.append(group("Exact captured teaching presets",tools),E("p","Live Pre-K Practice and prerequisite dependencies have not been reconciled with the alternate preschool catalogue. Use Teach or the saved unit PDF. Pre-K cloud progress is not enabled.","caption"));return;}
  if(trail.length){const previous=lessonIndex.get(trail[trail.length-1].code);host.append(button("← Back to "+(previous?.l.title||"previous lesson"),goBack,"lessonBack"))}
  const intro=E("div",undefined,"lessonIntro"+(l.images.length?"":" no-images"));
  if(l.images.length){const images=E("div",undefined,"lessonImages");for(const image of l.images){const figure=E("figure");images.append(figure)}intro.append(images)}
@@ -193,12 +193,12 @@ function showPanel(code){
  const watch=E("div",undefined,"lessonBlock");watch.append(E("h2","Watch & teach"));
  if(l.videos.length){const videos=grid();for(const v of l.videos)videos.append(anchor("▶ "+v.label,v.url,"video","btn primary"));watch.append(videos)}
  if(capturedByLesson.has(code))watch.append(group("Earlier captured lesson video",[capturedLink(code)]));
- if(l.teaching.length){const cpa=E("div",undefined,"cpaGrid");for(const [key,label] of [["c","Concrete (C)"],["p","Pictorial (P)"],["a","Abstract (A)"]]){const cell=E("div",undefined,"cpaCell"),links=grid();cell.append(E("h3",label));const tools=l.teaching.filter(t=>String(t.mode).startsWith("teach-"+key));for(const t of tools)links.append(anchor(t.label,t.url,"teach","btn","Dynamic-Problems-v311.html?lesson="+l.code+"&mode=teach&teach="+encodeURIComponent(t.mode)));if(!tools.length)links.append(E("span","—","caption"));cell.append(links);cpa.append(cell)}watch.append(cpa)}
+ if(l.teaching.length){const cpa=E("div",undefined,"cpaGrid");for(const [key,label] of [["c","Concrete (C)"],["p","Pictorial (P)"],["a","Abstract (A)"]]){const cell=E("div",undefined,"cpaCell"),links=grid();cell.append(E("h3",label));const tools=l.teaching.filter(t=>String(t.mode).startsWith("teach-"+key));for(const t of tools)links.append(anchor(t.label,t.url,"teach","btn","Dynamic-Problems-v311.html?v=1.9.6&lesson="+l.code+"&mode=teach&teach="+encodeURIComponent(t.mode)));if(!tools.length)links.append(E("span","—","caption"));cell.append(links);cpa.append(cell)}watch.append(cpa)}
  if(!l.videos.length&&!l.teaching.length)watch.append(E("p","No video or teaching tools listed.","caption"));
  host.append(watch);
  const practice=E("div",undefined,"lessonBlock");practice.append(E("h2","Practice & resources"));
  const worksheets=pdfLinks(l.worksheets);if(l.worksheets.some(r=>r.answerKey)&&!$("keys").checked)worksheets.push(button("Show answer key",()=>{$("keys").checked=true;render()}));if(worksheets.length)practice.append(group("Worksheets",worksheets));
- if(l.practice.length)practice.append(group("Interactive practice",l.practice.map(r=>anchor(r.label,r.url,"activity","btn","Dynamic-Problems-v311.html?lesson="+l.code+"&mode=practice"))));
+ if(l.practice.length)practice.append(group("Interactive practice",l.practice.map(r=>anchor(r.label,r.url,"activity","btn","Dynamic-Problems-v311.html?v=1.9.6&lesson="+l.code+"&mode=practice"))));
  if(l.games.length)practice.append(group("Games",l.games.map(r=>anchor(r.label,r.url,"activity"))));
  practice.append(group("Unit resources",[anchor("Teacher guide",u.teacherGuide,"teacher"),button("Browse unit PDFs & assessments",()=>{const details=item.closest(".unit")?.querySelector(".unitBody>details");if(details){details.open=true;details.scrollIntoView({block:"nearest"})}})]));host.append(practice);
  const metadata=E("details",undefined,"metadata");metadata.append(E("summary","Curriculum standards & original metadata"),E("p",l.standardsRaw||"No standards recorded","muted"),E("p","Original heading","caption"),E("pre",l.headingRaw||""),E("p","Original context","caption"),E("pre",l.contextRaw||""));host.append(metadata);
@@ -264,7 +264,7 @@ function refreshTP(){
  const r=E('div',undefined,'row');
  if(is){for(const [t,v]of [['Mark complete','completed'],['Finding this difficult','difficult'],['Pause','paused']])r.append(button(t,async()=>{const code=activeLesson;await tp.finish(v);refreshTP();if(v!=='paused')location.href='Topics.html?view=map&lesson='+code},v==='completed'?'primary':''))}
  else r.append(button('Start / resume lesson',()=>{tp.start(activeLesson);refreshTP()},'primary'));
- const a=E('a','Open Practice generator','btn');a.href='Dynamic-Problems-v311.html?lesson='+activeLesson+'&mode=practice';
+ const a=E('a','Open Practice generator','btn');a.href='Dynamic-Problems-v311.html?v=1.9.6&lesson='+activeLesson+'&mode=practice';
  const m=E('a','Prerequisites & next choices','btn');m.href='Topics.html?view=map&lesson='+activeLesson;
  for(const link of [a,m])link.addEventListener('click',()=>{if(tp.current())tp.checkpoint()});
  r.append(a,m,button('Retry sync',()=>tp.retry()));
