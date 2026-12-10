@@ -179,7 +179,7 @@ function showPanel(code){
  const hit=lessonIndex.get(code),item=$(code),host=$("panel-"+code);if(!hit||!item||!host)return;
  const {g,u,l}=hit;
  item.classList.add("is-open");const row=item.firstElementChild;row.setAttribute("aria-expanded","true");row.lastElementChild.textContent="▴";host.hidden=false;host.replaceChildren();
- if(g.grade===6){host.append(E("p","Pre-K · Unit "+u.number+" · "+l.code,"caption"),group("Saved lesson notes & unit PDF",[preKGuide(u),preKPdf(u)]));if(capturedByLesson.has(code))host.append(group("Watch",[capturedLink(code)]));const tools=l.teaching.map(t=>localLink(t.label,"Dynamic-Problems-v311.html?v=1.9.6&lesson="+code+"&mode=teach&teach="+encodeURIComponent(t.mode),"btn primary"));host.append(group("Exact captured teaching presets",tools),E("p","Live Pre-K Practice and prerequisite dependencies have not been reconciled with the alternate preschool catalogue. Use Teach or the saved unit PDF. Pre-K cloud progress is not enabled.","caption"));return;}
+ if(g.grade===6){host.append(E("p","Pre-K · Unit "+u.number+" · "+l.code,"caption"),group("Saved lesson notes & unit PDF",[preKGuide(u),preKPdf(u)]));if(capturedByLesson.has(code))host.append(group("Watch",[capturedLink(code)]));const tools=l.teaching.map(t=>localLink(t.label,"Dynamic-Problems-v311.html?v=1.9.6&lesson="+code+"&mode=teach&teach="+encodeURIComponent(t.mode),"btn primary"));host.append(group("Exact captured teaching presets",tools),E("p","Live Pre-K Practice and prerequisite dependencies have not been reconciled with the alternate preschool catalogue. Use Teach or the saved unit PDF. Pre-K teaching and parent assessment progress can be saved.","caption"));return;}
  if(trail.length){const previous=lessonIndex.get(trail[trail.length-1].code);host.append(button("← Back to "+(previous?.l.title||"previous lesson"),goBack,"lessonBack"))}
  const intro=E("div",undefined,"lessonIntro"+(l.images.length?"":" no-images"));
  if(l.images.length){const images=E("div",undefined,"lessonImages");for(const image of l.images){const figure=E("figure");images.append(figure)}intro.append(images)}
@@ -267,13 +267,13 @@ function refreshTP(){
  const a=E('a','Open Practice generator','btn');a.href='Dynamic-Problems-v311.html?v=1.9.6&lesson='+activeLesson+'&mode=practice';
  const m=E('a','Prerequisites & next choices','btn');m.href='Topics.html?view=map&lesson='+activeLesson;
  for(const link of [a,m])link.addEventListener('click',()=>{if(tp.current())tp.checkpoint()});
- r.append(a,m,button('Retry sync',()=>tp.retry()));
+ if(!activeLesson.startsWith('g6l'))r.append(a);r.append(m,localLink('Learning assessment','Topics.html?view=assessment&lesson='+activeLesson),button('Retry sync',()=>tp.retry()));
  const st=E('p',tpMessage,'caption');st.id='tp-status';st.setAttribute('role','status');
  h.append(r,st,E('p','Completion is not mastery. Time in external resources is not inferred.','caption'));
 }
 async function readTP(){try{const d=await tp.read();if(!cloud?.isReady())return;tpRecords={...d.lessons,...(tp.current()?{[tp.current().lesson]:tp.current()}: {})};refreshTP()}catch{tpMessage='Cloud progress unavailable. No cloud save confirmed.';refreshTP()}}
-const oldPanel=showPanel;showPanel=function(code){oldPanel(code);const h=$('panel-'+code);if(h&&!code.startsWith('g6l')){const box=E('div');box.id='tp-controls';box.className='lessonBlock';h.prepend(box);refreshTP()}};
-const oldOpen=openLesson;openLesson=function(code,...args){oldOpen(code,...args);if(!code.startsWith('g6l')&&cloud?.isReady()&&activeLesson===code&&tp.current()?.lesson!==code){tp.start(code);refreshTP()}};
+const oldPanel=showPanel;showPanel=function(code){oldPanel(code);const h=$('panel-'+code);if(h){const box=E('div');box.id='tp-controls';box.className='lessonBlock';h.prepend(box);refreshTP()}};
+const oldOpen=openLesson;openLesson=function(code,...args){oldOpen(code,...args);if(cloud?.isReady()&&activeLesson===code&&tp.current()?.lesson!==code){tp.start(code);refreshTP()}};
 const oldClose=closeLesson;closeLesson=function(...args){if(tp.current())tp.finish('paused');return oldClose(...args)};
 const oldReset=resetPrivate;resetPrivate=function(){tp.lock();tpRecords={};tpMessage='';oldReset()};
 

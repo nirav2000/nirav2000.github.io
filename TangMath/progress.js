@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 // The existing passkey-gated API now uses kk-syllabus Firestore.
-const endpoint='https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor/tang/progress',codeRE=/^g[0-5]l\d{3}$/,queueKey='tang-progress-v1.pending';
+const endpoint='https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor/tang/progress',codeRE=/^(?:g[0-5]l(?:00[1-9]|0[1-9]\d|1[0-2]\d|13[0-5])|g6l(?:00[1-9]|0[1-6]\d|070))$/,queueKey='tang-progress-v1.pending';
 const clone=x=>structuredClone(x),id=()=>Date.now()+'-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
 function create({token,ready,status=()=>{},changed=()=>{}}){
  let current=null,tick=0,epoch=0,chain=Promise.resolve(),pending=new Map(),lastActivity=Date.now(),closed=false;
