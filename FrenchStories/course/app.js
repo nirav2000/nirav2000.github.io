@@ -4,7 +4,7 @@ function decorate(kind,parent){
  const section=sourceSection()
  renderOriginal(book,kind,parent,document.body.classList.contains('dark'),kind==='lamps'&&book.presentation?.[section]?.roots?.lamps==null&&book.presentation?.[section+'Dark']?.roots?.lamps==null?'Stories':section)
 }
-import {coverage,verify,latest,catalog,asset,status,connect,push,pin,local} from './cloud.js'
+import {approve,coverage,verify,latest,catalog,asset,status,connect,push,pin,local} from './cloud.js'
 const $=q=>document.querySelector(q),main=$('#main'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const button=(text,fn,cl='')=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;b.className=cl;return b}
 const el=(tag,cl='',text='')=>{let e=document.createElement(tag);e.className=cl;e.textContent=text;return e}
@@ -282,7 +282,8 @@ function locked(){
  stop();unlocked=false;book=null;state={}
  if($('#pop').open)$('#pop').close()
  $('#inside').replaceChildren();$('#art').replaceChildren()
- main.innerHTML='<h1>Private library</h1><p>Use your App Monitor passkey to open FrenchStories.</p><button id="unlock">Unlock with passkey</button>'
+ main.innerHTML='<h1>Private library</h1><p>Use your App Monitor passkey to open FrenchStories.</p><button id="unlock">Unlock with passkey</button> <button id="approval">Request App Monitor approval</button>'
+ $('#approval').onclick=async()=>{try{await approve();await start()}catch(e){notify(e.message)}}
  $('#unlock').onclick=()=>$('#sync').click()
  $('#sync').textContent='Use passkey'
 }

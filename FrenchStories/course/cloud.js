@@ -2,6 +2,16 @@
 // The remote shell runs only on the existing shared passkey origin.
 export const local=location.hostname==='127.0.0.1'
 const origin='https://nirav2000.github.io'
+let approval
+const scope=location.pathname.endsWith('/transfer.html')?'frenchstories-sync':'frenchstories-reader'
+async function client(){
+ await import('/Apps/device-client.js')
+ return window.AppDevice.client(scope)
+}
+export async function approve(){
+ await (await client()).request()
+ await verify()
+}
 let auth,verified=false,version='',cacheName='frenchstories-private-v1',urls=new Map()
 const key=f=>new URL('./saved/'+f,location.href).href
 export function status(){return local?'Refresh library':verified?'Sync progress':'Use passkey'}
@@ -13,18 +23,24 @@ async function init(){
  auth.restoreSession()
 }
 export async function verify(){
+ approval=null
+ if(sessionStorage.getItem('approved.v1.'+scope)){
+  const c=await client()
+  try{const x=await c.check();if(x){approval=c;verified=true;firebase=null;return}}catch{c.clear()}
+ }
  await init();auth.restoreSession();const d=await auth.validateSession()
  verified=d?.ok===true&&d.method==='passkey'&&Date.parse(d.expiresAt)>Date.now()
- if(!verified){firebase=null;throw Error('Sign in required')}
+ if(!verified){firebase=null;throw Error(d?.method==='recovery'?'Recovery sign-in detected. Request approval in App Monitor.':'Sign in required')}
 }
 export async function connect(){
  if(local)return
+ if(approval)return verify()
  await init();await auth.passkeyLogin()
  await verify()
 }
 async function remote(url,opts={}){
  if(!verified)throw Error('Not signed in')
- const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+auth.session.token,...opts.headers},cache:'no-store',redirect:'error'})
+ const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+(approval?approval.token():auth.session.token),...opts.headers},cache:'no-store',redirect:'error'})
  if([401,403].includes(r.status))verified=false
  if(!r.ok)throw Error('Cloud request failed')
  return r
@@ -83,7 +99,7 @@ const hashPattern=/^[a-f0-9]{64}$/
 let parts={},firebase
 export async function latest(){
  if(!verified)throw Error('Passkey required')
- const r=await fetch(readURL+catalogId+'/latest',{headers:{Authorization:'Bearer '+auth.session.token},cache:'no-store',redirect:'error'})
+ const r=await fetch(readURL+catalogId+'/latest',{headers:{Authorization:'Bearer '+(approval?approval.token():auth.session.token)},cache:'no-store',redirect:'error'})
  if(r.status===404)return ''
  if(!r.ok)throw Error('Cannot verify the cloud catalogue')
  const v=(await r.json()).version
@@ -131,6 +147,7 @@ async function loginFirebase(){
  return firebase={base,until:Date.now()+Math.min(3300,Number(id.expiresIn)||3000)*1000,headers:{Authorization:'Bearer '+id.idToken,'Content-Type':'application/json'}}
 }
 async function doc(name,method='GET',data,condition=''){
+ if(approval)return approval.progress({name,method,data,condition})
  const {base,headers}=await loginFirebase()
  const raw=JSON.stringify(data)
  if(raw&&new TextEncoder().encode(raw).length>800000)throw Error('Progress too large')

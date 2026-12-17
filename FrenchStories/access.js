@@ -4,6 +4,12 @@ const api='https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor';
 const key='app-monitor.admin-session.v2', $=x=>document.getElementById(x), bar=document.querySelector('header');
 if(!window.AppsPasskeyAuth){$('status').textContent='Passkey service unavailable. Reload when online.';$('login').disabled=true;return}
 const auth=AppsPasskeyAuth.create({baseUrl:api,sessionStoreKey:key});
+let approval;
+import('/Apps/device-client.js').then(()=>{
+ approval=AppDevice.client('frenchstories-dashboard');
+ approval.button($('login'),()=>open(false));
+ if(approval.token())open(false)
+}).catch(()=>{});
 let generation=0,frame,expiry,poll,loading;
 function hide(message,retry=false){
   generation++;clearTimeout(expiry);clearInterval(poll);loading?.abort();
@@ -11,7 +17,7 @@ function hide(message,retry=false){
   $('retry').hidden=!retry;$('retry').disabled=false;$('status').textContent=message;
 }
 async function request(path,signal){
-  const r=await fetch(api+path,{headers:auth.authHeaders(),cache:'no-store',redirect:'error',credentials:'omit',signal});
+  const r=await fetch(api+path,{headers:approval?.token()?{'X-App-Monitor-Session':approval.token()}:auth.authHeaders(),cache:'no-store',redirect:'error',credentials:'omit',signal});
   if(r.status===401||r.status===403)throw Error('session');
   if(!r.ok){
     const reason=(await r.text()).trim();
@@ -20,6 +26,7 @@ async function request(path,signal){
   return r
 }
 async function session(signal){
+  if(approval?.token())return approval.check();
   const s=await (await request('/auth/session',signal)).json();
   if(s.method!=='passkey'||!(Date.parse(s.expiresAt)>Date.now()))throw Error('session');
   return s
@@ -60,7 +67,7 @@ async function open(prompt){
   const controller=loading=new AbortController(),signal=controller.signal;
   let stage='sign-in',timer;
   try{
-    if(prompt)await auth.passkeyLogin();
+    if(prompt){approval?.clear();await auth.passkeyLogin()}
     if(id!==generation)return;
     stage='session check';
     $('status').textContent='Confirming your App Monitor session…';
@@ -101,7 +108,7 @@ async function check(){
 }
 $('login').onclick=()=>open(true);
 $('refresh').onclick=$('retry').onclick=()=>open(false);
-$('lock').onclick=async()=>{hide('Dashboard locked.');await auth.logout().catch(()=>auth.clearCached())};
+$('lock').onclick=async()=>{hide('Dashboard locked.');if(approval?.token())approval.clear();else await auth.logout().catch(()=>auth.clearCached())};
 window.addEventListener('pagehide',()=>hide('Dashboard locked.'));
 window.addEventListener('storage',e=>{
   if(e.key!==key&&e.key!==null)return;
