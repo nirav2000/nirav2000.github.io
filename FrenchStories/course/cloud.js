@@ -23,11 +23,14 @@ async function init(){
  auth.restoreSession()
 }
 export async function verify(){
- approval=null
- if(sessionStorage.getItem('approved.v1.'+scope)){
+ // Restore a validated, scoped approval from any tab in this browser profile.
+ const key='approved.v1.'+scope
+ if(localStorage.getItem(key)||sessionStorage.getItem(key)){
   const c=await client()
-  try{const x=await c.check();if(x){approval=c;verified=true;firebase=null;return}}catch{c.clear()}
+  try{const x=await c.check();if(x){approval=c;verified=true;firebase=null;return}}
+  catch(e){if(![401,403].includes(e.status)){verified=false;throw e}}
  }
+ approval=null
  await init();auth.restoreSession();const d=await auth.validateSession()
  verified=d?.ok===true&&d.method==='passkey'&&Date.parse(d.expiresAt)>Date.now()
  if(!verified){firebase=null;throw Error(d?.method==='recovery'?'Recovery sign-in detected. Request approval in App Monitor.':'Sign in required')}
