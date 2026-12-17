@@ -2,7 +2,7 @@
   "version": "1.0.1",
   "files": {
     "app.js?v=1.0.1": "7504b37adf3f68c317900b5c0318e75e1b87bcc8",
-    "cloud.js?v=1.0.1": "ee2f2b8200dacbfd7324b5220d0173d57fb592d4",
+    "cloud.js?v=1.0.1": "90668a2efe26d76ef5c8069cede78fa2d1efc950",
     "index.html": "7407612b9830f512e448ec2dd3fd666a380fddb7",
     "service-worker.js": "ae6284affd371e33958b98add9350598ecd447c3",
     "release-check.js?v=1.0.1": "4900d68032b7b036340c2dc6bc1e0c51b8cbaa4f",

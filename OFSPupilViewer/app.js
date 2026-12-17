@@ -77,7 +77,7 @@
    }catch(e){if(token===epoch&&active)cloudState("Not saved","Upload not confirmed: "+e.message+". Your local view remains available; you can retry.");}
    finally{if(token===epoch){cloudBusy=false;requestController=null;controls();}}
  }
- let auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:"app-monitor.admin-session.v2"}),data=null,active=false,view="compare",selected=new Set(["number","recall","explain","support"]),question="supportIndependent",epoch=0;
+ let auth=window.AppsPasskeyAuth?.create({baseUrl:API,approvalScope:'ofs',approvalButton:$("login"),sessionStoreKey:"app-monitor.admin-session.v2"}),data=null,active=false,view="compare",selected=new Set(["number","recall","explain","support"]),question="supportIndependent",epoch=0;
  const themeLabel=id=>M.themes.find(x=>x.id===id)?.label||id;
  const yearLabel=y=>y===null?"Unclear year":y===0?"Reception":"Year "+y;
  const pupilLabel=p=>$("names").checked?p.name:p.id;
@@ -85,8 +85,8 @@
  const filter=()=>({year:$("year").value,term:$("term").value,academic:$("academic").value,query:$("query").value});
  function erase(){epoch++;cancelRequest();original=null;originalVerified=false;cloudSaved=false;data=null;eraseAssess();$("import").value="";$("dataArea").hidden=true;$("names").checked=true;scoreRows=[];$("scoreImport").value="";$("scoreRef").value="";$("progressOverride").value="";$("scoreStatus").textContent="No assessment scores imported. The original archive has no CAT4, PTM or PTE numerical scores.";closeDetail();for(const id of ["metrics","matches","reports","questionResults","frequencies","compareSummary","questionText","shown","coverageChart","scoreSummary","scoreDistribution"])$(id).replaceChildren();for(const id of ["query","pupilQuery",...refFields.map(([id])=>id)])$(id).value="";$("academic").replaceChildren(new Option("All cohorts","all"));$("status").textContent="Choose your original OFS export.";controls();}
  function lock(msg){active=false;erase();$("workspace").hidden=true;$("gate").hidden=false;$("authState").textContent="Locked";$("authMessage").textContent=msg||"";}
- function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Passkey verified";controls();assessControls();void loadCloud();}
- async function verified(){if(!auth)return false;try{const s=await auth.validateSession();return s?.method==="passkey";}catch{return false;}}
+ function unlock(){active=true;$("workspace").hidden=false;$("gate").hidden=true;$("authState").textContent="Access verified";controls();assessControls();void loadCloud();}
+ async function verified(){if(!auth)return false;try{const s=await auth.validateSession();return ['passkey','device'].includes(s?.method);}catch{return false;}}
  async function recheck(){if(active&&!(await verified()))lock("Session expired or could not be verified. Reopen the export after signing in.");}
  $("login").onclick=async()=>{if(!auth)return lock("Shared passkey library unavailable.");$("login").disabled=true;try{await auth.passkeyLogin();if(!(await verified()))throw Error("A server-verified passkey session is required.");unlock();}catch(e){lock("Sign-in failed. "+String(e.message||e));}finally{$("login").disabled=false;}};
  $("logout").onclick=async()=>{lock("Signed out.");try{await auth?.logout();}catch{auth?.clearCached();}};

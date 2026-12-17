@@ -5,7 +5,7 @@ const IS_LOCAL=['localhost','127.0.0.1'].includes(location.hostname);
 const KEY='nvr-review-notes-v1', SESSION_STORE='app-monitor.admin-session.v2';
 const access=$('accessGate'),review=$('reviewMain'),signin=$('signInBtn'),signout=$('signOutBtn');
 const loginMessage=$('loginMessage'),cloudStatus=$('cloudStatus'),saveBtn=$('saveNotes'),appActions=$('appActions');
-const auth=IS_LOCAL?null:window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:SESSION_STORE});
+const auth=IS_LOCAL?null:window.AppsPasskeyAuth?.create({baseUrl:API,approvalScope:'nvr',approvalButton:signin,sessionStoreKey:SESSION_STORE});
 let activities=[],assetMap={},selected=null,notes={},noteTimer=null,notesDirty=false,savingNotes=false,sessionReady=false;
 let revealed=new Set(),practiceTopic='Nets and Cubes',practiceStep=0,practiceAnswer=null,practiceHint=false,practiceReason='',netPairsVisible=false,demoRotation=0;
 const objectUrls=new Map(),pendingAssets=new Map();
@@ -107,7 +107,7 @@ async function login(){
   signin.disabled=true;loginMessage.textContent='Approve the Apps passkey on your device…';
   try{
     const result=await auth.passkeyLogin();
-    if(result.method&&result.method!=='passkey')throw Error('A verified passkey is required.');
+    if(result.method&&!['passkey','device'].includes(result.method))throw Error('A verified passkey is required.');
     await unlockAndLoad();
   }catch(error){
     if(!sessionReady)setLocked(error.name==='NotAllowedError'?'Passkey sign-in cancelled.':'Could not sign in: '+error.message);
@@ -127,7 +127,7 @@ async function start(){
   if(!existing)return setLocked();
   try{
     const verified=await auth.validateSession();
-    if(verified?.method==='passkey')return unlockAndLoad();
+    if(['passkey','device'].includes(verified?.method))return unlockAndLoad();
     return setLocked('Please sign in using a passkey rather than a recovery session.');
   }catch{return setLocked('Previous passkey session could not be verified. Sign in again.');}
 }

@@ -17,7 +17,7 @@ window.WarrantyCloud=(()=>{
   const keyOf=id=>id==='vault'?id:id.slice(2);
   const storeOf=kind=>kind==='vault'?META_STORE:kind==='appliance'?DB_STORE:ACCOUNTS_STORE;
   const connectionClient=()=>window.AppsPasskeyAuth?.create({
-    baseUrl:MONITOR,sessionStoreKey:'app-monitor.admin-session.v2',failureStoreKey:'app-monitor.auth-failures.v2'
+    baseUrl:MONITOR,approvalScope:'warranty',sessionStoreKey:'app-monitor.admin-session.v2',failureStoreKey:'app-monitor.auth-failures.v2'
   });
 
   function indication(){
@@ -32,8 +32,8 @@ window.WarrantyCloud=(()=>{
   function panel(){
     const status=indication(),disabled=(!navigator.onLine||state.busy)?'disabled':'';
     const connect=state.connected
-      ?'<p class="cloud-hint">Connected with '+esc(state.method==='passkey'?'your App Monitor passkey':'your Firebase account')+'. Sync runs while the app is open and online.</p>'
-      :`<div class="cloud-form"><button class="btn btn-dark" data-action="cloud-passkey" ${disabled}>Connect with existing passkey</button>
+      ?'<p class="cloud-hint">Connected with '+esc(state.method==='passkey'?'App Monitor':'your Firebase account')+'. Sync runs while the app is open and online.</p>'
+      :`<div class="cloud-form"><button class="btn btn-dark" data-action="cloud-passkey" ${disabled}>Connect with existing passkey</button><button class="btn btn-line" data-action="cloud-approval" ${disabled}>Request App Monitor approval</button>
        <details class="cloud-fallback"><summary>Or use existing Firebase login</summary>
        <div class="field"><label for="cloud-email">Email</label><input id="cloud-email" class="input" type="email" autocomplete="username" value="${esc(localStorage.getItem('we-cloud-email')||'')}"></div>
        <div class="field"><label for="cloud-password">Password</label><input id="cloud-password" class="input" type="password" autocomplete="current-password"></div>
@@ -144,7 +144,7 @@ window.WarrantyCloud=(()=>{
     if(interactive||retained||localStorage.getItem('app-monitor.admin-session.v2')){
       let session=await client.validateSession();
       if(interactive&&session?.method!=='passkey'){await client.passkeyLogin();session=await client.validateSession();}
-      if(session?.method==='passkey'){
+      if(session?.method==='passkey'||session?.method==='device'){
         Object.assign(state,{method:'passkey',passkeyClient:client,connected:true,error:''});
         return true;
       }
@@ -429,12 +429,19 @@ window.WarrantyCloud=(()=>{
   async function handle(action,id){
     try{
       if(action==='cloud-logout'){
+        sessionStorage.removeItem('approved.v1.warranty');
         state.connection++;
         localStorage.setItem(disconnectKey,'1');
         clearTimeout(state.timer);
         Object.assign(state,{connected:false,method:'',token:'',refresh:'',expires:0,passkeyClient:null,
           passphrase:'',migration:false,verified:false,error:'',archives:[]});
         await storeAction(META_STORE,'readwrite',store=>store.delete('cloudConnection'));
+      }else if(action==='cloud-approval'){
+        await import('/Apps/device-client.js');
+        await window.AppDevice.client('warranty').request();
+        if(!await passkeyLogin(false))throw Error('Approval could not be verified.');
+        localStorage.removeItem(disconnectKey);
+        await syncNow();
       }else if(action==='cloud-passkey'){
         if(!await passkeyLogin(true))throw Error('A verified owner passkey session is required.');
         localStorage.removeItem(disconnectKey);

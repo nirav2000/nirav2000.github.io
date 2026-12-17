@@ -3,7 +3,7 @@
 'use strict';
 const API='https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor',SESSION='app-monitor.admin-session.v2';
 function mount({onLoad,onLock,message,signIn,signOut,reload,allowOffline=()=>false}){
- const auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:SESSION});
+ const auth=window.AppsPasskeyAuth?.create({baseUrl:API,approvalScope:'tang',approvalButton:null,sessionStoreKey:SESSION});
  let version=0,ready=false,expiry=0,timer=null,loading=false;
  const msg=t=>message.textContent=t;
  function locked(t){
@@ -34,7 +34,7 @@ function mount({onLoad,onLock,message,signIn,signOut,reload,allowOffline=()=>fal
   finally{if(before===version){loading=false;reload.disabled=false;}}
  }
  async function unlock(session){
-  if(session?.method!=='passkey')throw Error('A verified administrator passkey is required');
+  if(!['passkey','device'].includes(session?.method))throw Error('A verified administrator passkey is required');
   const expires=Date.parse(session.expiresAt);
   if(!Number.isFinite(expires)||expires<=Date.now())throw Error('Session expired');
   version++;ready=true;expiry=expires;clearTimeout(timer);
@@ -60,7 +60,7 @@ function mount({onLoad,onLock,message,signIn,signOut,reload,allowOffline=()=>fal
  signOut.onclick=async()=>{locked('Signing out…');try{await auth?.logout()}catch{auth?.clearCached()}locked('Signed out. Private data cleared from this page.');};
  reload.onclick=load;
  window.addEventListener('storage',e=>{if(e.key===SESSION){locked('Shared session changed. Checking sign-in…');restore();}});
- document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&ready){const before=version;try{assertSession();if(navigator.onLine===false&&allowOffline())return;const s=await auth.validateSession();if(before!==version)return;if(s?.method!=='passkey')locked('Passkey session expired. Sign in again.');}catch{if(before===version)locked('Could not verify the passkey session. Sign in again.');}}});
+ document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&ready){const before=version;try{assertSession();if(navigator.onLine===false&&allowOffline())return;const s=await auth.validateSession();if(before!==version)return;if(!['passkey','device'].includes(s?.method))locked('Passkey session expired. Sign in again.');}catch{if(before===version)locked('Could not verify the passkey session. Sign in again.');}}});
  window.addEventListener('pagehide',()=>{version++;ready=false;clearTimeout(timer);onLock('navigation');});
  window.addEventListener('pageshow',e=>{if(e.persisted)restore();});
  locked('Checking existing passkey session…');restore();

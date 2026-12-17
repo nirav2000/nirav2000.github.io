@@ -2,14 +2,14 @@ import {parseSnapshot,filterRows,counts} from "./model.mjs?v=1";
 const API="https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor",PRIVATE="https://cbdfb-private.nirav2000-github.workers.dev/snapshot";
 const SIZE=19305844,HASH="1ee6b8ee3921f2af21e7c2f3289523508acd7f0f5cc89f209ad2ed6906762989";
 const $=id=>document.getElementById(id),set=(id,s)=>{$(id).textContent=s};
-const auth=window.AppsPasskeyAuth?.create({baseUrl:API,sessionStoreKey:"app-monitor.admin-session.v2"});
+const auth=window.AppsPasskeyAuth?.create({baseUrl:API,approvalScope:'cbdfb',approvalButton:$("login"),sessionStoreKey:"app-monitor.admin-session.v2"});
 let active=false,epoch=0,raw=null,data=null,abort=null;
 function el(tag,t){const n=document.createElement(tag);if(t!==undefined)n.textContent=String(t);return n}
 function lock(msg="Sign in with your passkey."){
  active=false;epoch++;abort?.abort();raw=null;data=null;for(const id of ["metrics","years","paths","refs","months","markers","latest"])$(id).replaceChildren();
  $("file").value="";$("viewer").hidden=true;$("analysis").hidden=true;$("save").hidden=true;$("lock").hidden=true;$("gate").hidden=false;set("status","");set("gateStatus",msg);
 }
-async function verify(){if(!auth)throw Error("Shared passkey SDK unavailable");const d=await auth.validateSession();if(!d?.ok||d.method!=="passkey"||!Number.isFinite(Date.parse(d.expiresAt))||Date.parse(d.expiresAt)<=Date.now())throw Error("Active administrator passkey required");return d}
+async function verify(){if(!auth)throw Error("Shared passkey SDK unavailable");const d=await auth.validateSession();if(!d?.ok||!['passkey','device'].includes(d.method)||!Number.isFinite(Date.parse(d.expiresAt))||Date.parse(d.expiresAt)<=Date.now())throw Error("Active administrator passkey required");return d}
 async function guard(){if(!active)throw Error("Viewer locked");const e=epoch;try{await verify()}catch(err){lock("Session expired or could not be verified.");throw err}if(e!==epoch||!active)throw Error("Viewer locked");return e}
 function unlock(){$("gate").hidden=true;$("viewer").hidden=false;$("lock").hidden=false;active=true;set("status","Load the private archive or open the original JSON.")}
 function error(e){if(active)set("status",e?.message||"Archive unavailable")}
