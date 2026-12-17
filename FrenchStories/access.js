@@ -45,7 +45,9 @@ function render(layout,snapshot,signal){
   frame.title='Private member dashboard';
   frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
   frame.referrerPolicy='no-referrer';
-  frame.hidden=true;
+  // Keep a real layout viewport while the sandbox initialises (including WebKit).
+  frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none';
+  frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
   return new Promise((resolve,reject)=>{
     function stop(){window.removeEventListener('message',receive);signal.removeEventListener('abort',cancel)}
     function cancel(){stop();reject(Error('timeout'))}
@@ -56,7 +58,9 @@ function render(layout,snapshot,signal){
     }
     signal.addEventListener('abort',cancel,{once:true});
     window.addEventListener('message',receive);
-    frame.srcdoc=layout.replace('__SNAPSHOT__',()=>data.replaceAll('<','\\u003c'))+ready;
+    const html=layout.replace('__SNAPSHOT__',()=>data.replaceAll('<','\\u003c'));
+    const endOfPage=html.lastIndexOf('</html>');
+    frame.srcdoc=endOfPage<0?html+ready:html.slice(0,endOfPage)+ready+html.slice(endOfPage);
     document.body.append(frame)
   })
 }
@@ -71,10 +75,12 @@ async function open(prompt){
     if(id!==generation)return;
     stage='session check';
     $('status').textContent='Confirming your App Monitor session…';
-    timer=setTimeout(()=>controller.abort(),45000);
+    const deadline=ms=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),ms)};
+    deadline(45000);
     const s=await session(signal);
     if(id!==generation)return;
     stage='snapshot download';
+    deadline(120000);
     $('status').textContent='Signed in. Loading your private dashboard…';
     let backup=false;
     async function load(part){
@@ -85,11 +91,14 @@ async function open(prompt){
     const [layout,snapshot]=await Promise.all([load('layout').catch(e=>{if(e.message==='session')throw e;return null}),load('snapshot')]);
     if(id!==generation)return;
     stage='dashboard display';
+    deadline(90000);
     $('status').textContent='Signed in. Preparing member records…';
     const fallback=await render(layout,snapshot,signal);
     if(id!==generation)return;
     $('info').textContent=fallback?'Saved dashboard · refresh to update':backup?'Saved backup · refresh unavailable':'Private · App Monitor';
-    bar.hidden=false;$('gate').hidden=true;frame.hidden=false;
+    if(!(Date.parse(s.expiresAt)>Date.now()))throw Error('session');
+    frame.removeAttribute('style');frame.removeAttribute('aria-hidden');frame.removeAttribute('tabindex');
+    bar.hidden=false;$('gate').hidden=true;
     expiry=setTimeout(()=>hide('Session expired.'),Math.min(2147483647,Math.max(0,Date.parse(s.expiresAt)-Date.now())));
     poll=setInterval(check,60000)
   }catch(e){
@@ -101,7 +110,7 @@ async function open(prompt){
   }finally{clearTimeout(timer)}
 }
 async function check(){
-  if(!frame||frame.hidden)return;
+  if(!frame||bar.hidden)return;
   const id=generation;
   try{await session(AbortSignal.timeout(15000))}
   catch{if(id===generation)hide('Please unlock again.')}
