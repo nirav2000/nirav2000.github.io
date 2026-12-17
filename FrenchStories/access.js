@@ -10,10 +10,11 @@ import('/Apps/device-client.js').then(()=>{
  approval.button($('login'),()=>open(false));
  if(approval.token())open(false)
 }).catch(()=>{});
-let generation=0,frame,expiry,poll,loading;
+let generation=0,frame,frameURL,expiry,poll,loading;
+function releaseFrameURL(){if(frameURL){URL.revokeObjectURL(frameURL);frameURL=null}}
 function hide(message,retry=false){
   generation++;clearTimeout(expiry);clearInterval(poll);loading?.abort();
-  frame?.remove();frame=null;bar.hidden=true;$('gate').hidden=false;$('login').disabled=false;
+  frame?.remove();frame=null;releaseFrameURL();bar.hidden=true;$('gate').hidden=false;$('login').disabled=false;
   $('retry').hidden=!retry;$('retry').disabled=false;$('status').textContent=message;
 }
 async function request(path,signal){
@@ -32,36 +33,50 @@ async function session(signal){
   return s
 }
 function render(layout,snapshot,signal){
-  // Avoid asking WebKit to match a regular expression across a multi-megabyte HTML document.
-  const marker='<script type="application/json" id="data">',start=snapshot.indexOf(marker);
-  const end=snapshot.indexOf('</script>',start+marker.length);
-  if(start<0||end<0)throw Error('snapshot-format');
-  const data=snapshot.slice(start+marker.length,end);
-  if(!Array.isArray(JSON.parse(data).rows))throw Error('snapshot-format');
-  const fallback=!layout?.includes('__SNAPSHOT__');
-  if(fallback)layout=snapshot.slice(0,start+marker.length)+'__SNAPSHOT__'+snapshot.slice(end);
-  const ready='<script>parent.postMessage(document.querySelector("#results .person") || document.getElementById("count")?.textContent ? "fs-ready" : "fs-render-error","https://nirav2000.github.io")</script>';
-  frame=document.createElement('iframe');
-  frame.title='Private member dashboard';
-  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
-  frame.referrerPolicy='no-referrer';
-  // Keep a real layout viewport while the sandbox initialises (including WebKit).
-  frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none';
-  frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
+  // Large portrait-rich exports are unsuitable for iframe.srcdoc on WebKit.
+  // Use a document Blob, keeping the frame opaque and sandboxed. No network
+  // requests, cross-frame data messages or persistent browser cache are needed.
+  const marker='<script type="application/json" id="data">';
+  const start=snapshot.indexOf(marker),payloadStart=start+marker.length;
+  const end=snapshot.indexOf('</script>',payloadStart);
+  if(start<0||end<0||end===payloadStart)throw Error('snapshot-format');
+  const placeholder=marker+'__SNAPSHOT__';
+  const fallback=!layout?.includes(placeholder);
+  const selected=fallback?snapshot:layout;
+  const split=fallback?payloadStart:selected.indexOf(placeholder)+marker.length;
+  const after=fallback?end:split+'__SNAPSHOT__'.length;
+  // The exporter already escapes '<' in JSON. Never parse all the portraits
+  // in the parent as well as in the child.
+  let payload=snapshot.slice(payloadStart,end);
+  if(payload.includes('<'))payload=payload.replaceAll('<','\\u003c');
+  const tail=selected.slice(after),close=tail.lastIndexOf('</html>');
+  const nonce=crypto.randomUUID();
+  const ready='<script>parent.postMessage({type:document.querySelector("#results .person") || document.getElementById("count")?.textContent ? "fs-ready" : "fs-render-error",nonce:'+JSON.stringify(nonce)+'},'+JSON.stringify(location.origin)+')</script>';
+  const parts=[selected.slice(0,split),payload,close<0?tail:tail.slice(0,close),ready,close<0?'':tail.slice(close)];
+  const currentFrame=frame=document.createElement('iframe');
+  currentFrame.title='Private member dashboard';
+  currentFrame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+  currentFrame.referrerPolicy='no-referrer';
+  // Keep a real layout viewport during initialisation, without obscuring the gate.
+  currentFrame.style.cssText='position:fixed;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';
+  currentFrame.setAttribute('aria-hidden','true');currentFrame.tabIndex=-1;
   return new Promise((resolve,reject)=>{
     function stop(){window.removeEventListener('message',receive);signal.removeEventListener('abort',cancel)}
     function cancel(){stop();reject(Error('timeout'))}
     function receive(e){
-      if(e.source!==frame?.contentWindow||e.origin!=='null'||!['fs-ready','fs-render-error'].includes(e.data))return;
+      if(e.source!==currentFrame.contentWindow||e.origin!=='null'||e.data?.nonce!==nonce||
+        !['fs-ready','fs-render-error'].includes(e.data?.type))return;
       stop();
-      if(e.data==='fs-ready')resolve(fallback);else reject(Error('render'))
+      if(e.data.type==='fs-ready')resolve(fallback);else reject(Error('render'))
     }
+    if(signal.aborted)return reject(Error('timeout'));
     signal.addEventListener('abort',cancel,{once:true});
     window.addEventListener('message',receive);
-    const html=layout.replace('__SNAPSHOT__',()=>data.replaceAll('<','\\u003c'));
-    const endOfPage=html.lastIndexOf('</html>');
-    frame.srcdoc=endOfPage<0?html+ready:html.slice(0,endOfPage)+ready+html.slice(endOfPage);
-    document.body.append(frame)
+    try{
+      frameURL=URL.createObjectURL(new Blob(parts,{type:'text/html;charset=utf-8'}));
+      currentFrame.src=frameURL;
+      document.body.append(currentFrame);
+    }catch(e){stop();releaseFrameURL();reject(e)}
   })
 }
 async function open(prompt){
@@ -95,6 +110,7 @@ async function open(prompt){
     $('status').textContent='Signed in. Preparing member records…';
     const fallback=await render(layout,snapshot,signal);
     if(id!==generation)return;
+    releaseFrameURL();
     $('info').textContent=fallback?'Saved dashboard · refresh to update':backup?'Saved backup · refresh unavailable':'Private · App Monitor';
     if(!(Date.parse(s.expiresAt)>Date.now()))throw Error('session');
     frame.removeAttribute('style');frame.removeAttribute('aria-hidden');frame.removeAttribute('tabindex');
