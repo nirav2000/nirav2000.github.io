@@ -1,0 +1,14 @@
+{
+  "name": "French Stories",
+  "short_name": "French Stories",
+  "id": "/FrenchStories/",
+  "start_url": "/FrenchStories/",
+  "scope": "/FrenchStories/",
+  "background_color": "#0b2138",
+  "theme_color": "#0b2138",
+  "description": "Private community dashboard. Sign in with your App Monitor passkey.",
+  "concept": "insight-book",
+  "icon_background": "#112b78",
+  "icon_accent": "#007672",
+  "assets_dir": "icons"
+}

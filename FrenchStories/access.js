@@ -4,58 +4,111 @@ const api='https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor';
 const key='app-monitor.admin-session.v2', $=x=>document.getElementById(x), bar=document.querySelector('header');
 if(!window.AppsPasskeyAuth){$('status').textContent='Passkey service unavailable. Reload when online.';$('login').disabled=true;return}
 const auth=AppsPasskeyAuth.create({baseUrl:api,sessionStoreKey:key});
-let generation=0,frame,expiry,poll;
-function hide(message){
-  generation++;clearTimeout(expiry);clearInterval(poll);
+let generation=0,frame,expiry,poll,loading;
+function hide(message,retry=false){
+  generation++;clearTimeout(expiry);clearInterval(poll);loading?.abort();
   frame?.remove();frame=null;bar.hidden=true;$('gate').hidden=false;$('login').disabled=false;
-  $('status').textContent=message;
+  $('retry').hidden=!retry;$('retry').disabled=false;$('status').textContent=message;
+}
+async function request(path,signal){
+  const r=await fetch(api+path,{headers:auth.authHeaders(),cache:'no-store',redirect:'error',credentials:'omit',signal});
+  if(r.status===401||r.status===403)throw Error('session');
+  if(!r.ok){
+    const reason=(await r.text()).trim();
+    throw Error(/^repository-(credential|\d{3})$|^snapshot-(size|format|index)$/.test(reason)?reason:'HTTP '+r.status)
+  }
+  return r
+}
+async function session(signal){
+  const s=await (await request('/auth/session',signal)).json();
+  if(s.method!=='passkey'||!(Date.parse(s.expiresAt)>Date.now()))throw Error('session');
+  return s
+}
+function render(layout,snapshot,signal){
+  // Avoid asking WebKit to match a regular expression across a multi-megabyte HTML document.
+  const marker='<script type="application/json" id="data">',start=snapshot.indexOf(marker);
+  const end=snapshot.indexOf('</script>',start+marker.length);
+  if(start<0||end<0)throw Error('snapshot-format');
+  const data=snapshot.slice(start+marker.length,end);
+  if(!Array.isArray(JSON.parse(data).rows))throw Error('snapshot-format');
+  const fallback=!layout?.includes('__SNAPSHOT__');
+  if(fallback)layout=snapshot.slice(0,start+marker.length)+'__SNAPSHOT__'+snapshot.slice(end);
+  const ready='<script>parent.postMessage(document.querySelector("#results .person") || document.getElementById("count")?.textContent ? "fs-ready" : "fs-render-error","https://nirav2000.github.io")</script>';
+  frame=document.createElement('iframe');
+  frame.title='Private member dashboard';
+  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+  frame.referrerPolicy='no-referrer';
+  frame.hidden=true;
+  return new Promise((resolve,reject)=>{
+    function stop(){window.removeEventListener('message',receive);signal.removeEventListener('abort',cancel)}
+    function cancel(){stop();reject(Error('timeout'))}
+    function receive(e){
+      if(e.source!==frame?.contentWindow||e.origin!=='null'||!['fs-ready','fs-render-error'].includes(e.data))return;
+      stop();
+      if(e.data==='fs-ready')resolve(fallback);else reject(Error('render'))
+    }
+    signal.addEventListener('abort',cancel,{once:true});
+    window.addEventListener('message',receive);
+    frame.srcdoc=layout.replace('__SNAPSHOT__',()=>data.replaceAll('<','\\u003c'))+ready;
+    document.body.append(frame)
+  })
 }
 async function open(prompt){
-  hide('Checking your App Monitor session…');
+  hide(prompt?'Waiting for your passkey…':'Checking your App Monitor session…');
   const id=generation;
   $('login').disabled=true;
+  const controller=loading=new AbortController(),signal=controller.signal;
+  let stage='sign-in',timer;
   try{
     if(prompt)await auth.passkeyLogin();
-    const session=await auth.validateSession();
     if(id!==generation)return;
-    const remaining=Date.parse(session?.expiresAt)-Date.now();
-    if(session?.method!=='passkey'||!(remaining>0))return hide('Unlock with your App Monitor passkey.');
-    $('status').textContent='Loading the private snapshot…';
+    stage='session check';
+    $('status').textContent='Confirming your App Monitor session…';
+    timer=setTimeout(()=>controller.abort(),45000);
+    const s=await session(signal);
+    if(id!==generation)return;
+    stage='snapshot download';
+    $('status').textContent='Signed in. Loading your private dashboard…';
     let backup=false;
-    const [layout,snapshot]=await Promise.all(['layout','snapshot'].map(async part=>{
-      const res=await fetch(api+'/french-stories/'+part,{headers:auth.authHeaders(),cache:'no-store',redirect:'error',credentials:'omit'});
-      if(!res.ok)throw Error('storage');
+    async function load(part){
+      const res=await request('/french-stories/'+part,signal);
       if(res.headers.has('X-French-Stories-Backup'))backup=true;
       return res.text()
-    }));
+    }
+    const [layout,snapshot]=await Promise.all([load('layout').catch(e=>{if(e.message==='session')throw e;return null}),load('snapshot')]);
     if(id!==generation)return;
-    const data=snapshot.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)?.[1];
-    if(!data||!layout.includes('__SNAPSHOT__'))throw Error('storage');
-    const payload=JSON.parse(data);
-    if(!Array.isArray(payload.rows))throw Error('storage');
-    frame=document.createElement('iframe');
-    frame.title='Private member dashboard';
-    frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
-    frame.referrerPolicy='no-referrer';
-    frame.srcdoc=layout.replace('__SNAPSHOT__',()=>JSON.stringify(payload).replaceAll('<','\\u003c'));
-    document.body.append(frame);
-    $('info').textContent=backup?'Saved backup · refresh unavailable':'Private · App Monitor';
-    bar.hidden=false;$('gate').hidden=true;
-    expiry=setTimeout(()=>hide('Session expired.'),Math.min(2147483647,Math.max(0,Date.parse(session.expiresAt)-Date.now())));
-    poll=setInterval(check,60000);
-  }catch(e){if(id===generation)hide(e.message==='storage'?'Private snapshot unavailable. Check the latest backup and try again.':'Unable to verify your session. Try your passkey again.')}
+    stage='dashboard display';
+    $('status').textContent='Signed in. Preparing member records…';
+    const fallback=await render(layout,snapshot,signal);
+    if(id!==generation)return;
+    $('info').textContent=fallback?'Saved dashboard · refresh to update':backup?'Saved backup · refresh unavailable':'Private · App Monitor';
+    bar.hidden=false;$('gate').hidden=true;frame.hidden=false;
+    expiry=setTimeout(()=>hide('Session expired.'),Math.min(2147483647,Math.max(0,Date.parse(s.expiresAt)-Date.now())));
+    poll=setInterval(check,60000)
+  }catch(e){
+    if(id!==generation)return;
+    if(e.message==='session')return hide('Unlock with your App Monitor passkey.');
+    if(stage==='sign-in')return hide(e.name==='NotAllowedError'?'Passkey request cancelled or timed out.':'Passkey sign-in failed. Try again or open App Monitor.');
+    const code=signal.aborted?'timeout':/^(repository-(credential|\d{3})|snapshot-(size|format|index)|HTTP \d{3}|render)$/.test(e.message)?e.message:'connection or data error';
+    hide((stage==='session check'?'':'Signed in. ')+'Could not complete '+stage+' ('+code+'). Retry without signing in again.',true)
+  }finally{clearTimeout(timer)}
 }
 async function check(){
-  if(!frame)return;
+  if(!frame||frame.hidden)return;
   const id=generation;
-  try{if((await auth.validateSession())?.method==='passkey')return}catch{}
-  if(id===generation)hide('Please unlock again.')
+  try{await session(AbortSignal.timeout(15000))}
+  catch{if(id===generation)hide('Please unlock again.')}
 }
 $('login').onclick=()=>open(true);
-$('refresh').onclick=()=>open(false);
+$('refresh').onclick=$('retry').onclick=()=>open(false);
 $('lock').onclick=async()=>{hide('Dashboard locked.');await auth.logout().catch(()=>auth.clearCached())};
 window.addEventListener('pagehide',()=>hide('Dashboard locked.'));
-window.addEventListener('storage',e=>{if(e.key===key||!e.key)hide('App Monitor session changed.')});
+window.addEventListener('storage',e=>{
+  if(e.key!==key&&e.key!==null)return;
+  if(!e.newValue)return hide('App Monitor session ended.');
+  try{if(JSON.parse(e.newValue).token===auth.session.token)return}catch{}
+  if(auth.restoreSession())open(false);else hide('App Monitor session changed.')
+});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 if(auth.restoreSession())open(false)
 })();
