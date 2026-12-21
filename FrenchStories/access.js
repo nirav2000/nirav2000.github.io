@@ -11,6 +11,19 @@ import('/Apps/device-client.js').then(()=>{
  if(approval.token())open(false)
 }).catch(()=>{});
 let generation=0,frame,frameURL,expiry,poll,loading;
+let view=/(?:^|[?&])view=updates(?:&|$)/.test(location.search||'')?'update':'overview';
+function syncTabs(){
+  $('overview').setAttribute('aria-pressed',String(view==='overview'));
+  $('updates').setAttribute('aria-pressed',String(view==='update'));
+}
+function selectView(next){
+  if(view===next&&!bar.hidden)return;
+  view=next;syncTabs();
+  const url=new URL(location.href);
+  if(next==='update')url.searchParams.set('view','updates');else url.searchParams.delete('view');
+  history.replaceState(null,'',url);
+  open(false)
+}
 function releaseFrameURL(){if(frameURL){URL.revokeObjectURL(frameURL);frameURL=null}}
 function hide(message,retry=false){
   generation++;clearTimeout(expiry);clearInterval(poll);loading?.abort();
@@ -22,7 +35,7 @@ async function request(path,signal){
   if(r.status===401||r.status===403)throw Error('session');
   if(!r.ok){
     const reason=(await r.text()).trim();
-    throw Error(/^repository-(credential|\d{3})$|^snapshot-(size|format|index)$/.test(reason)?reason:'HTTP '+r.status)
+    throw Error(/^repository-(credential|\d{3})$|^(snapshot|update)-(size|format|index)$/.test(reason)?reason:'HTTP '+r.status)
   }
   return r
 }
@@ -79,6 +92,30 @@ function render(layout,snapshot,signal){
     }catch(e){stop();releaseFrameURL();reject(e)}
   })
 }
+// The differential is a small, self-contained static document. It does not
+// need to execute scripts or open network connections, unlike the dashboard.
+function renderUpdate(html,signal){
+  if(!html.startsWith('<!doctype html>')||!html.slice(0,2048).includes('<title>French Stories · Community update</title>'))throw Error('update-format');
+  const currentFrame=frame=document.createElement('iframe');
+  currentFrame.title='Private community update';
+  currentFrame.setAttribute('sandbox','');
+  currentFrame.referrerPolicy='no-referrer';
+  currentFrame.style.cssText='position:fixed;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';
+  currentFrame.setAttribute('aria-hidden','true');currentFrame.tabIndex=-1;
+  return new Promise((resolve,reject)=>{
+    function stop(){currentFrame.onload=null;currentFrame.onerror=null;signal.removeEventListener('abort',cancel)}
+    function cancel(){stop();reject(Error('timeout'))}
+    if(signal.aborted)return reject(Error('timeout'));
+    signal.addEventListener('abort',cancel,{once:true});
+    currentFrame.onload=()=>{stop();resolve(false)};
+    currentFrame.onerror=()=>{stop();reject(Error('render'))};
+    try{
+      frameURL=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+      currentFrame.src=frameURL;
+      document.body.append(currentFrame);
+    }catch(e){stop();releaseFrameURL();reject(e)}
+  })
+}
 async function open(prompt){
   hide(prompt?'Waiting for your passkey…':'Checking your App Monitor session…');
   const id=generation;
@@ -94,21 +131,31 @@ async function open(prompt){
     deadline(45000);
     const s=await session(signal);
     if(id!==generation)return;
-    stage='snapshot download';
+    const isUpdate=view==='update';
+    stage=isUpdate?'community update download':'snapshot download';
     deadline(120000);
-    $('status').textContent='Signed in. Loading your private dashboard…';
+    $('status').textContent=isUpdate?'Signed in. Loading the latest community update…':'Signed in. Loading your private dashboard…';
     let backup=false;
     async function load(part){
       const res=await request('/french-stories/'+part,signal);
       if(res.headers.has('X-French-Stories-Backup'))backup=true;
       return res.text()
     }
-    const [layout,snapshot]=await Promise.all([load('layout').catch(e=>{if(e.message==='session')throw e;return null}),load('snapshot')]);
-    if(id!==generation)return;
-    stage='dashboard display';
-    deadline(90000);
-    $('status').textContent='Signed in. Preparing member records…';
-    const fallback=await render(layout,snapshot,signal);
+    let fallback=false;
+    if(isUpdate){
+      const report=await load('update');
+      if(id!==generation)return;
+      stage='community update display';
+      deadline(30000);
+      fallback=await renderUpdate(report,signal);
+    }else{
+      const [layout,snapshot]=await Promise.all([load('layout').catch(e=>{if(e.message==='session')throw e;return null}),load('snapshot')]);
+      if(id!==generation)return;
+      stage='dashboard display';
+      deadline(90000);
+      $('status').textContent='Signed in. Preparing member records…';
+      fallback=await render(layout,snapshot,signal);
+    }
     if(id!==generation)return;
     releaseFrameURL();
     $('info').textContent=fallback?'Saved dashboard · refresh to update':backup?'Saved backup · refresh unavailable':'Private · App Monitor';
@@ -121,7 +168,7 @@ async function open(prompt){
     if(id!==generation)return;
     if(e.message==='session')return hide('Unlock with your App Monitor passkey.');
     if(stage==='sign-in')return hide(e.name==='NotAllowedError'?'Passkey request cancelled or timed out.':'Passkey sign-in failed. Try again or open App Monitor.');
-    const code=signal.aborted?'timeout':/^(repository-(credential|\d{3})|snapshot-(size|format|index)|HTTP \d{3}|render)$/.test(e.message)?e.message:'connection or data error';
+    const code=signal.aborted?'timeout':/^(repository-(credential|\d{3})|(snapshot|update)-(size|format|index)|HTTP \d{3}|render)$/.test(e.message)?e.message:'connection or data error';
     hide((stage==='session check'?'':'Signed in. ')+'Could not complete '+stage+' ('+code+'). Retry without signing in again.',true)
   }finally{clearTimeout(timer)}
 }
@@ -131,6 +178,9 @@ async function check(){
   try{await session(AbortSignal.timeout(15000))}
   catch{if(id===generation)hide('Please unlock again.')}
 }
+syncTabs();
+$('overview').onclick=()=>selectView('overview');
+$('updates').onclick=()=>selectView('update');
 $('login').onclick=()=>open(true);
 $('refresh').onclick=$('retry').onclick=()=>open(false);
 $('lock').onclick=async()=>{hide('Dashboard locked.');if(approval?.token())approval.clear();else await auth.logout().catch(()=>auth.clearCached())};
