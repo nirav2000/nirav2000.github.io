@@ -248,18 +248,35 @@ function cardDecks(){
 function deckCounts(d){
  const seen=d.cards.map(c=>review(d,c))
  return {new:seen.filter(x=>!x).length,learning:seen.filter(x=>x&&x.stage<2).length,
- due:seen.filter(x=>x&&x.due<=Date.now()).length}
+ due:seen.filter(x=>x&&x.stage>=2&&x.due<=Date.now()).length}
 }
+// The authorised source's card frames are loaded from the private catalogue.
+function flashArt(){
+ const assets={'frame-dark':'frame-chalk-fill.png','frame-light':'frame-chalk-cream-fill.png','chip-dark':'frame-chip-fill.png','chip-light':'frame-chip-cream-fill.png','speaker':'icon-say.png','arrow':'arrow-down.png'}
+ for(const [key,name] of Object.entries(assets)){
+  const path=book.art?.[name]
+  if(path)asset(path).then(src=>{if(document.body.dataset.page==='cards'){main.style.setProperty('--fc-'+key,'url("'+src+'")');main.classList.add('has-fc-'+key)}}).catch(()=>{})
+ }
+}
+const cardRecording=c=>typeof c.audio==='string'?!!c.audio:!!Object.keys(c.audio||{}).length
+function flashSpeak(items){
+ stop()
+ // Play all forms in sequence, as on the original card. Examples never autoplay.
+ const usable=items.filter(c=>cardRecording(c)||!/[’']$/.test(c.fr))
+ const next=i=>{if(i<usable.length)play(usable[i],()=>next(i+1),!cardRecording(usable[i]))}
+ next(0)
+}
+function flashDuration(minutes){return minutes>=1440?minutes/1440+' day'+(minutes===1440?'':'s'):minutes+' min'}
 function cards(){
  const decks=cardDecks(),active=decks.find(d=>d.id===activeDeck)
  main.innerHTML='<div class="row study-head"><h2>Flashcard library</h2><button id="new">+ My sentence</button></div><div class="flash-settings"></div><div class="deck-list"></div><section class="study-workspace" hidden></section>'
- stage('cards')
+ stage('cards');flashArt()
  const settings=$('.flash-settings'),list=$('.deck-list'),box=$('.study-workspace')
  const limit=get('flash-limit',20),day=today()
  settings.append(el('span','','New cards per day'))
  for(const n of [0,5,10,20,50]){const b=button(String(n),()=>{store('flash-limit',n);cards()});b.setAttribute('aria-pressed',n===limit);settings.append(b)}
- const info=el('p','flash-note','Choose a deck to practise. Review answers aloud; captured audio and device speech are labelled separately.')
- settings.after(info)
+ const info=el('p','flash-note','')
+ settings.after(info);info.hidden=true
  const top=book.deckCoverage?.top1000
  if(!top?.identified){const warning=el('p','flash-note','The 1,000-word deck has not yet been identified in the saved catalogue. Run Sync course to capture deck membership. Unassigned cards are not counted as verified vocabulary.');info.after(warning)}
  $('#new').onclick=()=>{const d=dialog('<h2>Add your own sentence</h2><textarea id="fr" placeholder="French"></textarea><textarea id="en" placeholder="English"></textarea>');d.append(button('Save sentence',()=>{let f=$('#fr').value.trim(),e=$('#en').value.trim();if(!f||!e)return;addCard(f,e);$('#pop').close();activeDeck='personal';cards()},'primary'))}
@@ -269,18 +286,18 @@ function cards(){
   const meta=el('p','deck-count',d.expected==null?d.cards.length+' cards':d.cards.length+' / '+d.expected+' cards captured')
   const stats=el('div','deck-stats')
   for(const [name,n] of [['New',counts.new],['Learning',counts.learning],['Due',counts.due]]){const t=el('span');t.append(el('strong','',String(n)),el('small','',name));stats.append(t)}
-  const action=button(active===d?'Studying':'Study deck',()=>{stop();activeDeck=d.id;rankRange='all';cards();$('.study-workspace').scrollIntoView({block:'start',behavior:'smooth'})},'primary')
+  const action=button(active===d?'Studying':'Study now',()=>{stop();activeDeck=d.id;rankRange='all';cards();$('.study-workspace').scrollIntoView({block:'start',behavior:'smooth'})},'primary')
   action.disabled=!d.cards.length||active===d
   row.append(title,meta,stats,action);list.append(row)
  }
  if(!active)return
  box.hidden=false
  const title=el('div','row')
- title.append(el('h3','',active.title),button('Back to decks',()=>{stop();activeDeck='';cards()}));box.append(title)
+ title.append(el('h3','',active.title),button('Close',()=>{stop();activeDeck='';cards()},'fc-btn'));box.append(title)
  if(active.cards.some(c=>Number.isInteger(c.rank))){
   const ranges=el('div','flash-settings')
   for(const [label,v] of [['All ranks','all'],['1–100','100'],['101–500','500'],['501–1000','1000']]){
-   const b=button(label,()=>{rankRange=v;cards()});b.setAttribute('aria-pressed',rankRange===v);ranges.append(b)
+   const b=button(label,()=>{stop();rankRange=v;cards()});b.setAttribute('aria-pressed',rankRange===v);ranges.append(b)
   }box.append(ranges)
  }
  const range=c=>rankRange==='all'||(Number.isInteger(c.rank)&&c.rank<=Number(rankRange)&&c.rank>(rankRange==='100'?0:rankRange==='500'?100:500))
@@ -291,41 +308,72 @@ function cards(){
  const c=due[0]||fresh[0]
  if(!c){box.append(el('h3','','All caught up'),el('p','','No cards due in this selection, or your daily new-card limit has been reached.'));return}
  const key=reviewKey(active,c),prior=review(active,c)
- const context=el('div','flash-context')
- context.append(el('span','',prior?'Review':'New card'))
- if(Number.isInteger(c.rank))context.append(el('span','','Vocabulary rank '+c.rank))
- box.append(context,el('p','flash-prompt','Recall the French'),el('h2','flash-question',c.en))
+ // Preload the saved word recordings while the learner sees the front.
+ for(const f of c.forms?.length?c.forms:[c])if(typeof f.audio==='string'&&f.audio)asset(f.audio).catch(()=>{})
+ const counts=deckCounts(active),countBar=el('p','flash-session-counts')
+ for(const [i,n] of [counts.new,counts.learning,counts.due].entries()){if(i)countBar.append(el('span','',' + '));countBar.append(el('span','flash-number-'+i,String(n)))}
+ title.replaceChildren(countBar,button('Close',()=>{stop();activeDeck='';cards()},'fc-btn'))
+ const context=el('div','flash-context'),side=el('span','','Front')
+ context.append(side)
+ if(Number.isInteger(c.rank)){const band=c.rank<=100?100:c.rank<=500?500:1000;context.append(el('span','','Top '+band+' · n° '+c.rank))}
+ box.append(context)
+ const face=el('div','flash-face'),front=el('div','flash-front')
+ front.append(el('h2','flash-question',c.en))
+ face.append(front);box.append(face)
  const reveal=button('Show answer',()=>{
-  reveal.remove()
+  reveal.remove();front.hidden=true;side.textContent='Back'
   const answer=el('div','flash-answer')
-  const forms=c.forms?.length?c.forms:[c]
+  if(c.register)context.append(el('span','flash-register',c.register))
+  const forms=c.forms?.length?c.forms:[c],formRow=el('div','flash-forms')
   for(const form of forms){
-   const item=el('div','flash-form')
+   const item=el('span','flash-form')
    if(form.label||c.pos)item.append(el('small','',form.label||c.pos))
-   item.append(el('h2','flash-word',form.fr))
-   const has=typeof form.audio==='string'?!!form.audio:!!Object.keys(form.audio||{}).length
-   item.append(button(has?'Play saved recording':'Play device voice',()=>{stop();play(form,null,!has)}))
-   answer.append(item)
+   item.append(el('span','flash-word',form.fr.replaceAll("'",'’')))
+   formRow.append(item)
   }
-  answer.append(el('p','',c.en))
-  if(c.register)answer.append(el('p','flash-note',c.register))
+  answer.append(formRow)
+  const listen=button('▶ Listen',()=>flashSpeak(forms),'fc-btn flash-listen')
+  listen.title=forms.every(cardRecording)?'Original saved recordings':'Some forms use the device French voice'
+  answer.append(listen)
+  if(!forms.every(cardRecording))answer.append(el('small','flash-audio-note','Device voice for unsaved recordings'))
+  let spokenMode=false
+  const examples=el('div','flash-examples')
+  const variants=(c.examples||[]).some(ex=>ex.spokenFr)
+  const pron=button('Spoken French Pronunciation',()=>{
+   if(!variants){notify('Spoken pronunciation has not been collected for this card yet.');return}
+   spokenMode=!spokenMode;pron.setAttribute('aria-pressed',String(spokenMode));renderExamples()
+  },'fc-btn flash-pron')
+  pron.setAttribute('aria-pressed','false')
+  if(c.examples?.length)answer.append(pron)
+  answer.append(el('p','flash-en',c.en))
   if(c.pronunciation)answer.append(el('p','flash-note',c.pronunciation))
-  if(c.definition)answer.append(el('p','',c.definition))
-  for(const ex of c.examples||[]){const item=el('div','flash-example')
-   if(ex.tense)item.append(el('small','',ex.tense))
-   const line=el('strong','',ex.fr)
-   if(ex.target){const i=ex.fr.toLocaleLowerCase().indexOf(ex.target.toLocaleLowerCase());if(i>=0){line.textContent='';line.append(document.createTextNode(ex.fr.slice(0,i)),el('mark','',ex.fr.slice(i,i+ex.target.length)),document.createTextNode(ex.fr.slice(i+ex.target.length)))}}
-   item.append(line,el('p','',ex.en||''))
-   item.append(button(ex.audio?'Play example recording':'Play example with device voice',()=>{stop();play(ex,null,!ex.audio)}))
-   if(ex.spokenFr){const spoken=el('p','flash-note',ex.spokenFr.replaceAll('{’}','’'));spoken.hidden=true;item.append(button('Spoken French spelling',()=>{spoken.hidden=!spoken.hidden}),spoken)}
-   answer.append(item)}
-  box.append(answer)
+  if(c.definition)answer.append(el('p','flash-definition',c.definition))
+  function renderExamples(){
+   examples.replaceChildren()
+   for(const ex of c.examples||[]){
+    const item=el('div','flash-example'),line=el('p','flash-example-fr')
+    const fr=spokenMode&&ex.spokenFr?ex.spokenFr.replaceAll('{’}','’'):ex.fr
+    const target=ex.target||'',i=target?fr.toLocaleLowerCase().indexOf(target.toLocaleLowerCase()):-1
+    if(i>=0){
+     const emphasis=el('span','flash-target',fr.slice(i,i+target.length))
+     if(ex.tense){const tag=el('small','flash-tense',ex.tense);tag.append(el('span','flash-arrow','↓'));emphasis.append(tag)}
+     line.append(el('span','',fr.slice(0,i)),emphasis,el('span','',fr.slice(i+target.length)))
+    }else{if(ex.tense)item.append(el('small','flash-tense-alone',ex.tense));line.append(el('span','',fr))}
+    const speaker=button('🔊',()=>flashSpeak([ex]),'flash-speaker')
+    speaker.setAttribute('aria-label','Listen to the example');speaker.title=cardRecording(ex)?'Listen to the example recording':'Listen with device voice'
+    line.append(speaker);item.append(line,el('p','flash-en',ex.en||''))
+    examples.append(item)
+   }
+  }
+  renderExamples();answer.append(examples);face.append(answer)
   const actions=el('div','flash-ratings')
   const stage=prior?.stage||0
   for(const [label,step,minutes] of [['Again',0,1],['Hard',1,6],['Good',Math.min(6,stage+1),stage<2?10:[0,0,1440,4320,10080,20160,43200][Math.min(6,stage+1)]],['Easy',Math.min(6,stage+2),[0,0,1440,4320,10080,20160,43200][Math.min(6,stage+2)]]]){
-   actions.append(button(label+' · '+(minutes>=1440?minutes/1440+'d':minutes+'m'),()=>{stop();store(key,{stage:step,due:Date.now()+minutes*60000,introduced:prior?.introduced||day});cards()}))
+   const b=button('',()=>{stop();store(key,{stage:step,due:Date.now()+minutes*60000,introduced:prior?.introduced||day});cards();$('.study-workspace').scrollIntoView({block:'start'})},'fc-btn')
+   b.append(el('strong','',label),el('small','',flashDuration(minutes)));b.setAttribute('aria-label',label+' '+flashDuration(minutes));actions.append(b)
   }box.append(actions)
- },'primary')
+  flashSpeak(forms)
+ },'fc-btn flash-reveal')
  box.append(reveal)
 }
 function words(){
