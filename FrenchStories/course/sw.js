@@ -1,4 +1,4 @@
-const shell='frenchstories-shell-081-decks',paths=['./','./index.html','./app.js','./presentation.js','./style.css','./pangolin.woff2','./eb-garamond.woff2','./icon.svg','./cloud.js','./manifest.webmanifest']
+const shell='frenchstories-shell-082-vocabulary',paths=['./','./index.html','./app.js','./presentation.js','./style.css','./pangolin.woff2','./eb-garamond.woff2','./icon.svg','./cloud.js','./manifest.webmanifest']
 self.addEventListener('install',e=>e.waitUntil(caches.open(shell).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{

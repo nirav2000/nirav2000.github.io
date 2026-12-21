@@ -298,15 +298,27 @@ function cards(){
  const reveal=button('Show answer',()=>{
   reveal.remove()
   const answer=el('div','flash-answer')
-  if(c.pos)answer.append(el('small','',c.pos))
-  answer.append(el('h2','flash-word',c.fr))
-  const has=typeof c.audio==='string'?!!c.audio:!!Object.keys(c.audio||{}).length
-  answer.append(button(has?'Play saved recording':'Play device voice',()=>{stop();play(c,null,!has)}),el('p','',c.en))
+  const forms=c.forms?.length?c.forms:[c]
+  for(const form of forms){
+   const item=el('div','flash-form')
+   if(form.label||c.pos)item.append(el('small','',form.label||c.pos))
+   item.append(el('h2','flash-word',form.fr))
+   const has=typeof form.audio==='string'?!!form.audio:!!Object.keys(form.audio||{}).length
+   item.append(button(has?'Play saved recording':'Play device voice',()=>{stop();play(form,null,!has)}))
+   answer.append(item)
+  }
+  answer.append(el('p','',c.en))
+  if(c.register)answer.append(el('p','flash-note',c.register))
   if(c.pronunciation)answer.append(el('p','flash-note',c.pronunciation))
   if(c.definition)answer.append(el('p','',c.definition))
   for(const ex of c.examples||[]){const item=el('div','flash-example')
-   item.append(el('strong','',ex.fr),el('p','',ex.en||''))
-   item.append(button(ex.audio?'Play example recording':'Play example with device voice',()=>{stop();play(ex,null,!ex.audio)}));answer.append(item)}
+   if(ex.tense)item.append(el('small','',ex.tense))
+   const line=el('strong','',ex.fr)
+   if(ex.target){const i=ex.fr.toLocaleLowerCase().indexOf(ex.target.toLocaleLowerCase());if(i>=0){line.textContent='';line.append(document.createTextNode(ex.fr.slice(0,i)),el('mark','',ex.fr.slice(i,i+ex.target.length)),document.createTextNode(ex.fr.slice(i+ex.target.length)))}}
+   item.append(line,el('p','',ex.en||''))
+   item.append(button(ex.audio?'Play example recording':'Play example with device voice',()=>{stop();play(ex,null,!ex.audio)}))
+   if(ex.spokenFr){const spoken=el('p','flash-note',ex.spokenFr.replaceAll('{’}','’'));spoken.hidden=true;item.append(button('Spoken French spelling',()=>{spoken.hidden=!spoken.hidden}),spoken)}
+   answer.append(item)}
   box.append(answer)
   const actions=el('div','flash-ratings')
   const stage=prior?.stage||0
@@ -328,7 +340,7 @@ function audit(){
  const all=book.lessons.flatMap(l=>l.lines),missing=book.lessons.filter(l=>!l.lines.length||book.gaps.some(g=>g.lesson===l.id))
  main.innerHTML=`<h1>Coverage</h1><section id="cloudStats" aria-live="polite"></section><p>Last collector checkpoint · ${esc(book.refreshed||'No completed scan yet')}</p><div class="meters">${[[available().length+' / '+book.lessons.length,'Readers'],[book.matched+' / '+all.length,'With original audio'],[all.filter(x=>x.en).length+' / '+all.length,'With English'],[book.cards.filter(x=>x.audio).length+' / '+book.cards.length,'Cards with audio']].map(x=>'<div class="meter"><strong>'+x[0]+'</strong>'+x[1]+'</div>').join('')}</div><h2>Needs attention</h2><p>Run Sync course to retry missing material. Device speech does not count as a recording.</p><div class="grid"></div>`
  const f=book.deckCoverage?.top1000
- if(f){const label=el('p','flash-note',f.identified?'Most common 1,000 words: '+f.captured+' / '+f.expected+' cards captured; '+f.audio+' word recordings matched.':'Most common 1,000 words: deck not identified.');$('#cloudStats').after(label)}
+ if(f){const label=el('p','flash-note',f.identified?'Most common 1,000 words: '+f.captured+' / '+f.expected+' cards captured; '+f.audio+' cards with word audio; '+(f.formAudio||0)+' / '+(f.formAudioExpected||0)+' form recordings and '+(f.exampleAudio||0)+' / '+(f.examples||0)+' example recordings matched.':'Most common 1,000 words: deck not identified.');$('#cloudStats').after(label)}
  showReport()
  for(const l of missing){let gap=book.gaps.find(g=>g.lesson===l.id),i=gap?gap.line-1:-1;const b=button(l.title+' · '+(i<0?'Pending':'Sentence '+(i+1)+' · '+[gap.audio?'audio':gap.speeds.join(' / '),gap.translation?'English':''].filter(Boolean).join(', ')),()=>reader(l,i),'tile');b.disabled=i<0;$('.grid').append(b)}
 }
