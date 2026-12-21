@@ -233,25 +233,88 @@ function reader(l,start){
  typeset(book,'Reading',main);labels();focus(i,i>0)
  $('#end').append(button('Back to start',()=>{stop();focus(0)}),button(get('done:'+l.id)?'Reopen lesson':'Mark finished',()=>{store('done:'+l.id,!get('done:'+l.id));change('books')},'primary'))
 }
+let activeDeck='',rankRange='all'
+const cardPair=c=>c.fr+'|'+c.en
+const reviewKey=(d,c)=>'review:'+((d.id==='personal'||d.id==='unassigned')?cardPair(c):d.id+':'+c.id)
+function review(d,c){return get(reviewKey(d,c),get('review:'+cardPair(c),null))}
+function today(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function cardDecks(){
+ const source=(book.decks||[]).filter(d=>d&&Array.isArray(d.cards))
+ const known=new Set(source.flatMap(d=>d.cards.map(cardPair)))
+ const unique=xs=>Array.from(new Map(xs.map(c=>[cardPair(c),c])).values())
+ return [...source, {id:'personal',title:'My sentences',cards:unique(personal())},
+ {id:'unassigned',title:'Unassigned imports',cards:unique((book.cards||[]).filter(c=>!known.has(cardPair(c))))}]
+}
+function deckCounts(d){
+ const seen=d.cards.map(c=>review(d,c))
+ return {new:seen.filter(x=>!x).length,learning:seen.filter(x=>x&&x.stage<2).length,
+ due:seen.filter(x=>x&&x.due<=Date.now()).length}
+}
 function cards(){
- const entries=[...personal(),...book.cards],seen=new Set(),due=entries.filter(c=>{
- const id=c.fr+'|'+c.en;if(seen.has(id))return false;seen.add(id);return (get('review:'+id)?.due||0)<=Date.now()})
- main.innerHTML=`<div class="row"><h2>My decks</h2><button id="new">+ My sentence</button></div><small>${due.length} due · ${seen.size} cards</small><section class="sheet study"></section>`
+ const decks=cardDecks(),active=decks.find(d=>d.id===activeDeck)
+ main.innerHTML='<div class="row study-head"><h2>Flashcard library</h2><button id="new">+ My sentence</button></div><div class="flash-settings"></div><div class="deck-list"></div><section class="study-workspace" hidden></section>'
  stage('cards')
- const guide=el('details','guide');guide.innerHTML='<summary>Read the tutorial first →</summary><p>Say the answer aloud, reveal the French and choose when to review it. Use + beside any sentence to add it to your deck.</p>'
- $('.mast').after(guide)
- $('#new').onclick=()=>{const d=dialog('<h2>My sentence</h2><textarea id="fr" placeholder="French"></textarea><textarea id="en" placeholder="English"></textarea>');d.append(button('Add to practice',()=>{let f=$('#fr').value.trim(),e=$('#en').value.trim();if(!f||!e)return;addCard(f,e);$('#pop').close();cards()},'primary'))}
- const box=$('.study'),c=due[0]
- if(!c){box.append(el('h2','','All caught up'),el('p','','Add a sentence from a story or write your own.'));return}
- const key='review:'+c.fr+'|'+c.en
- box.append(el('small','eyebrow','Say it in French'),el('h2','',c.en),button('Show answer',e=>{
-  e.currentTarget.remove();let has=typeof c.audio==='string'?!!c.audio:!!Object.keys(c.audio||{}).length
-  const row=el('div','row');box.append(el('h2','',c.fr),button(has?'▶ Listen':'Device voice',()=>{stop();play(c,null,!has)}),el('p','','When should you practise this again?'),row)
-  const stage=get(key,{stage:0}).stage
-  for(const [name,step] of [['Again',0],['Hard',1],['Good',Math.min(6,stage+1)],['Easy',Math.min(6,stage+2)]]){
-   const days=[0,1,3,7,14,30,60][step];row.append(button(name+' · '+(days?days+'d':'10m'),()=>{stop();store(key,{stage:step,due:Date.now()+(days?days*86400000:600000)});cards()}))
-  }
- },'primary'))
+ const settings=$('.flash-settings'),list=$('.deck-list'),box=$('.study-workspace')
+ const limit=get('flash-limit',20),day=today()
+ settings.append(el('span','','New cards per day'))
+ for(const n of [0,5,10,20,50]){const b=button(String(n),()=>{store('flash-limit',n);cards()});b.setAttribute('aria-pressed',n===limit);settings.append(b)}
+ const info=el('p','flash-note','Choose a deck to practise. Review answers aloud; captured audio and device speech are labelled separately.')
+ settings.after(info)
+ const top=book.deckCoverage?.top1000
+ if(!top?.identified){const warning=el('p','flash-note','The 1,000-word deck has not yet been identified in the saved catalogue. Run Sync course to capture deck membership. Unassigned cards are not counted as verified vocabulary.');info.after(warning)}
+ $('#new').onclick=()=>{const d=dialog('<h2>Add your own sentence</h2><textarea id="fr" placeholder="French"></textarea><textarea id="en" placeholder="English"></textarea>');d.append(button('Save sentence',()=>{let f=$('#fr').value.trim(),e=$('#en').value.trim();if(!f||!e)return;addCard(f,e);$('#pop').close();activeDeck='personal';cards()},'primary'))}
+ for(const d of decks){
+  const counts=deckCounts(d),row=el('article','deck-tile')
+  const title=el('h3','',d.title)
+  const meta=el('p','deck-count',d.expected==null?d.cards.length+' cards':d.cards.length+' / '+d.expected+' cards captured')
+  const stats=el('div','deck-stats')
+  for(const [name,n] of [['New',counts.new],['Learning',counts.learning],['Due',counts.due]]){const t=el('span');t.append(el('strong','',String(n)),el('small','',name));stats.append(t)}
+  const action=button(active===d?'Studying':'Study deck',()=>{stop();activeDeck=d.id;rankRange='all';cards();$('.study-workspace').scrollIntoView({block:'start',behavior:'smooth'})},'primary')
+  action.disabled=!d.cards.length||active===d
+  row.append(title,meta,stats,action);list.append(row)
+ }
+ if(!active)return
+ box.hidden=false
+ const title=el('div','row')
+ title.append(el('h3','',active.title),button('Back to decks',()=>{stop();activeDeck='';cards()}));box.append(title)
+ if(active.cards.some(c=>Number.isInteger(c.rank))){
+  const ranges=el('div','flash-settings')
+  for(const [label,v] of [['All ranks','all'],['1–100','100'],['101–500','500'],['501–1000','1000']]){
+   const b=button(label,()=>{rankRange=v;cards()});b.setAttribute('aria-pressed',rankRange===v);ranges.append(b)
+  }box.append(ranges)
+ }
+ const range=c=>rankRange==='all'||(Number.isInteger(c.rank)&&c.rank<=Number(rankRange)&&c.rank>(rankRange==='100'?0:rankRange==='500'?100:500))
+ const pool=active.cards.filter(range)
+ const started=decks.flatMap(d=>d.cards.map(c=>review(d,c))).filter(x=>x?.introduced===day).length
+ const due=pool.filter(c=>{const r=review(active,c);return r&&r.due<=Date.now()})
+ const fresh=started<limit?pool.filter(c=>!review(active,c)):[]
+ const c=due[0]||fresh[0]
+ if(!c){box.append(el('h3','','All caught up'),el('p','','No cards due in this selection, or your daily new-card limit has been reached.'));return}
+ const key=reviewKey(active,c),prior=review(active,c)
+ const context=el('div','flash-context')
+ context.append(el('span','',prior?'Review':'New card'))
+ if(Number.isInteger(c.rank))context.append(el('span','','Vocabulary rank '+c.rank))
+ box.append(context,el('p','flash-prompt','Recall the French'),el('h2','flash-question',c.en))
+ const reveal=button('Show answer',()=>{
+  reveal.remove()
+  const answer=el('div','flash-answer')
+  if(c.pos)answer.append(el('small','',c.pos))
+  answer.append(el('h2','flash-word',c.fr))
+  const has=typeof c.audio==='string'?!!c.audio:!!Object.keys(c.audio||{}).length
+  answer.append(button(has?'Play saved recording':'Play device voice',()=>{stop();play(c,null,!has)}),el('p','',c.en))
+  if(c.pronunciation)answer.append(el('p','flash-note',c.pronunciation))
+  if(c.definition)answer.append(el('p','',c.definition))
+  for(const ex of c.examples||[]){const item=el('div','flash-example')
+   item.append(el('strong','',ex.fr),el('p','',ex.en||''))
+   item.append(button(ex.audio?'Play example recording':'Play example with device voice',()=>{stop();play(ex,null,!ex.audio)}));answer.append(item)}
+  box.append(answer)
+  const actions=el('div','flash-ratings')
+  const stage=prior?.stage||0
+  for(const [label,step,minutes] of [['Again',0,1],['Hard',1,6],['Good',Math.min(6,stage+1),stage<2?10:[0,0,1440,4320,10080,20160,43200][Math.min(6,stage+1)]],['Easy',Math.min(6,stage+2),[0,0,1440,4320,10080,20160,43200][Math.min(6,stage+2)]]]){
+   actions.append(button(label+' · '+(minutes>=1440?minutes/1440+'d':minutes+'m'),()=>{stop();store(key,{stage:step,due:Date.now()+minutes*60000,introduced:prior?.introduced||day});cards()}))
+  }box.append(actions)
+ },'primary')
+ box.append(reveal)
 }
 function words(){
  stage('words')
@@ -264,6 +327,8 @@ function audit(){
  stage('audit')
  const all=book.lessons.flatMap(l=>l.lines),missing=book.lessons.filter(l=>!l.lines.length||book.gaps.some(g=>g.lesson===l.id))
  main.innerHTML=`<h1>Coverage</h1><section id="cloudStats" aria-live="polite"></section><p>Last collector checkpoint · ${esc(book.refreshed||'No completed scan yet')}</p><div class="meters">${[[available().length+' / '+book.lessons.length,'Readers'],[book.matched+' / '+all.length,'With original audio'],[all.filter(x=>x.en).length+' / '+all.length,'With English'],[book.cards.filter(x=>x.audio).length+' / '+book.cards.length,'Cards with audio']].map(x=>'<div class="meter"><strong>'+x[0]+'</strong>'+x[1]+'</div>').join('')}</div><h2>Needs attention</h2><p>Run Sync course to retry missing material. Device speech does not count as a recording.</p><div class="grid"></div>`
+ const f=book.deckCoverage?.top1000
+ if(f){const label=el('p','flash-note',f.identified?'Most common 1,000 words: '+f.captured+' / '+f.expected+' cards captured; '+f.audio+' word recordings matched.':'Most common 1,000 words: deck not identified.');$('#cloudStats').after(label)}
  showReport()
  for(const l of missing){let gap=book.gaps.find(g=>g.lesson===l.id),i=gap?gap.line-1:-1;const b=button(l.title+' · '+(i<0?'Pending':'Sentence '+(i+1)+' · '+[gap.audio?'audio':gap.speeds.join(' / '),gap.translation?'English':''].filter(Boolean).join(', ')),()=>reader(l,i),'tile');b.disabled=i<0;$('.grid').append(b)}
 }
@@ -295,7 +360,7 @@ async function start(){
   unlocked=true;await sync()
   if(!local)revision=book.release||''
   if(!local&&(book.pending||location.hash==='#coverage'))change('audit')
-  else change('books')}
+  else if(location.hash==='#flashcards')change('cards');else change('books')}
  catch{if(!local){locked();return}main.innerHTML='<h1>Open your library</h1><p>Choose the account button above to connect or reopen the reader from the collector on your Mac.</p>'}
 }
 document.body.classList.toggle('dark',localStorage.getItem('fs-night')==='1')
@@ -330,3 +395,4 @@ if(!local){
 }
 if(local&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('Offline shell unavailable'))
 start()
+

@@ -71,3 +71,20 @@ body:not(.noCount) .word[data-lv=New]{background:color-mix(in srgb,var(--mark) 6
 #cloudStats:not(:empty){padding:18px 22px;background:var(--light);border-left:4px solid var(--gold);line-height:1.55;max-width:760px;margin:20px auto}
 #cloudStats p{margin:4px 0;color:var(--dim)}
 @media(max-width:490px){header{max-width:78%;gap:7px 10px}}
+
+
+/* Study workspace: separate functional deck browser and readable answer panel. */
+.study-head h2{margin:0}.study-head{justify-content:space-between;margin:18px 0}
+.flash-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border-radius:12px;background:var(--light)}
+.flash-settings button{min-width:42px}.flash-settings button[aria-pressed=true]{background:#176f69;color:white}
+.flash-note{color:var(--dim);font-size:1rem}.deck-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:22px 0}
+.deck-tile{border:1px solid var(--edge);border-radius:16px;background:var(--light);padding:20px;display:grid;gap:10px;align-content:start}
+.deck-tile h3,.study-workspace h3{font-family:system-ui,sans-serif;text-transform:none;font-size:1.25rem;margin:0;font-weight:650;color:var(--ink)}
+.deck-count{margin:0;color:var(--dim)}.deck-stats{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
+.deck-stats span{display:grid;gap:2px}.deck-stats strong{font:700 1.7rem system-ui;color:var(--gold)}
+.deck-stats small{font:0.8rem system-ui;color:var(--dim)}
+.study-workspace{scroll-margin-top:20px;border:1px solid var(--edge);border-radius:16px;padding:clamp(16px,3vw,30px);background:var(--light);text-align:center}
+.study-workspace>.row{justify-content:space-between}.flash-context{display:flex;justify-content:space-between;margin:18px 0;color:var(--dim);font:0.85rem system-ui}
+.study-workspace .flash-question,.study-workspace .flash-word{font-family:EB,Georgia,serif;text-transform:none;font-size:clamp(1.8rem,4.5vw,3rem);color:var(--ink);margin:15px 0}
+.flash-answer{border-top:1px solid var(--edge);margin-top:20px;padding-top:20px}.flash-example{text-align:left;border-left:4px solid #39857a;background:var(--paper);border-radius:6px;padding:12px;margin:12px 0}
+.flash-example p{margin:6px 0}.flash-ratings{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 0}
