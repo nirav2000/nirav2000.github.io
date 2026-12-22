@@ -1,4 +1,4 @@
-import {approve,verify,connect,upload,push,coverage,latest} from './cloud.js'
+import {approve,verify,connect,upload,push,coverage,latest,skoolLatest} from './cloud.js'
 const login=document.querySelector('#login'),message=document.querySelector('#message')
 const button=document.querySelector('#approve')
 let busy=false,notice=''
@@ -12,7 +12,7 @@ function ready(ok){
 login.onclick=async()=>{try{await connect();ready(true)}catch{ready(false)}}
 window.fsTransfer={
  check:async()=>{try{await verify();return ready(true)}catch(e){if(!busy&&e.message.startsWith('Recovery')&&!notice)notice=e.message;return ready(false)}},
- latest,coverage,push,
+ latest,skoolLatest,coverage,push,
  send:async()=>{
   const input=document.querySelector('#parcel')
   try{

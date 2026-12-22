@@ -98,11 +98,14 @@ export async function pin(lesson){
 const storeURL='https://shared-resource-storage.nirav2000-github.workers.dev'
 const readURL=storeURL+'/resources/v1/',writeURL=storeURL+'/resource-publish/v1/'
 const catalogId='rd-frenchstories-live',mediaId='rd-frenchstories-media'
+const skoolCatalog='rd-frenchstories-skool-live',skoolMedia='rd-frenchstories-skool-media'
 const hashPattern=/^[a-f0-9]{64}$/
 let parts={},firebase
-export async function latest(){
+export async function latest(collection=catalogId){
+ collection=collection||catalogId
+ if(collection!==catalogId&&collection!==skoolCatalog)throw Error('Invalid catalogue')
  if(!verified)throw Error('Passkey required')
- const r=await fetch(readURL+catalogId+'/latest',{headers:{Authorization:'Bearer '+(approval?approval.token():auth.session.token)},cache:'no-store',redirect:'error'})
+ const r=await fetch(readURL+collection+'/latest',{headers:{Authorization:'Bearer '+(approval?approval.token():auth.session.token)},cache:'no-store',redirect:'error'})
  if(r.status===404)return ''
  if(!r.ok)throw Error('Cannot verify the cloud catalogue')
  const v=(await r.json()).version
@@ -110,7 +113,7 @@ export async function latest(){
  return v
 }
 export async function upload(zip,index){
- if(![mediaId,catalogId].includes(index.collection)||zip.size!==index.archiveSize||!hashPattern.test(index.version))throw Error('Invalid upload')
+ if(![mediaId,catalogId,skoolMedia,skoolCatalog].includes(index.collection)||zip.size!==index.archiveSize||!hashPattern.test(index.version))throw Error('Invalid upload')
  const url=writeURL+index.collection+'/'+index.version+'/'
  async function send(action,payload,id){
   const part=payload instanceof Blob,headers=part?{}:{'Content-Type':'application/json'}
@@ -121,10 +124,10 @@ export async function upload(zip,index){
  const staging=await send('begin',{archiveSize:zip.size})
  try{
   if(staging.partSize!==8388608)throw Error('Unexpected part size')
-  const chunks=[]
-  for(let i=0;i<zip.size;i+=staging.partSize){
-   chunks.push(await send('part/'+staging.id+'/'+(chunks.length+1),zip.slice(i,i+staging.partSize),staging.uploadId))
-  }
+  const chunks=Array(Math.ceil(zip.size/staging.partSize));let next=0
+  let failure
+  await Promise.allSettled(Array.from({length:Math.min(3,chunks.length)},async()=>{while(!failure&&next<chunks.length){const n=next++;try{chunks[n]=await send('part/'+staging.id+'/'+(n+1),zip.slice(n*staging.partSize,(n+1)*staging.partSize),staging.uploadId)}catch(e){failure=e;throw e}}}))
+  if(failure)throw failure
   const receipt=await send('finish/'+staging.id,{index,parts:chunks},staging.uploadId)
   if(!receipt.ok||receipt.version!==index.version||receipt.collection!==index.collection)throw Error('Receipt mismatch')
   return receipt.version
@@ -185,4 +188,32 @@ export async function push(state){
   if(await doc('reading','PATCH',combined,'?currentDocument.'+condition))return combined
  }
  throw Error('Concurrent edits')
+}
+
+export async function skoolLatest(){return latest(skoolCatalog)}
+export async function skoolData(){
+ await verify()
+ const version=await skoolLatest()
+ if(!version)return {courses:{},cloudFiles:{}}
+ const r=await remote(readURL+skoolCatalog+'/'+version+'/file/catalogue.json')
+ const data=await r.json()
+ if(!data.courses||typeof data.courses!=='object'||!data.cloudFiles)throw Error('Invalid classroom catalogue')
+ return data
+}
+export async function skoolFile(record,name,progress=()=>{}){
+ if(!record||!hashPattern.test(record.sha256)||!Array.isArray(record.parts)||!record.parts.length||
+ !Number.isSafeInteger(record.bytes)||record.bytes<=0||record.parts.some(p=>!hashPattern.test(p.version)||!Number.isSafeInteger(p.bytes)||p.bytes<1||p.bytes>384*1024*1024)||record.parts.reduce((n,p)=>n+p.bytes,0)!==record.bytes)throw Error('Invalid recording manifest')
+ const ext=name.split('.').pop(),types={mp4:'video/mp4',m4a:'audio/mp4',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',aac:'audio/aac',flac:'audio/flac',webm:'audio/webm',pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',webp:'image/webp'}
+ const chunks=[];let done=0
+ for(const part of record.parts){
+  const r=await remote(readURL+skoolMedia+'/'+part.version+'/file/recording.bin')
+  const reader=r.body.getReader();let bytes=0,blocks=[]
+  try{while(true){const {done:end,value}=await reader.read();if(end)break;bytes+=value.byteLength;if(bytes>part.bytes)throw Error('Media length mismatch');blocks.push(value);progress(done+bytes,record.bytes)}}finally{await reader.cancel().catch(()=>{})}
+  if(bytes!==part.bytes)throw Error('Media length mismatch')
+  chunks.push(new Blob(blocks));done+=bytes
+ }
+ const blob=new Blob(chunks,{type:types[ext]||'application/octet-stream'})
+ // Small files get an end-to-end hash; larger immutable archive parts were verified at publication.
+ if(blob.size<=64*1024*1024){const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==record.sha256)throw Error('Recording hash mismatch')}
+ return blob
 }
