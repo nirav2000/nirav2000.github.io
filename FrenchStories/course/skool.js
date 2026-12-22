@@ -28,6 +28,7 @@ async function load(action){
    const sec=node('section'),group=node('details');group.open=/podcast/i.test(course.title);const lessons=Object.values(course.lessons||{});group.append(node('summary',course.title+' · '+lessons.length+' lessons'))
    for(const lesson of lessons){
     const box=node('details','','lesson');box.append(node('summary',lesson.title||'Lesson'),node('p',lesson.status||'Pending','muted'))
+    const missing=Math.max(0,(lesson.expectedVideos||0)-(lesson.videos||[]).length);total+=missing;if(missing)box.append(node('p',missing+' recording(s) awaiting download','muted'));
     for(const v of lesson.videos||[]){const path='media/'+v.file;total++;if(files[path])count++;media(box,path,files[path],v.kind==='audio'?'audio':'video',v.kind==='audio'?'audio':'video')}
     for(const block of lesson.blocks||[]){if(block.text)box.append(node('p',block.text));for(const a of block.assets||[])media(box,a.file,files[a.file],a.text||'Attachment',null)}
     for(const a of lesson.attachments||[]){const audio=/\.(mp3|m4a|wav|ogg|aac|flac|webm)$/.test(a.file);if(audio){total++;if(files[a.file])count++}media(box,a.file,files[a.file],a.text||'Attachment',audio?'audio':null)}
