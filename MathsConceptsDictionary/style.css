@@ -60,3 +60,20 @@ header{padding:12px 0}header h1{font-size:clamp(1.3rem,3vw,1.85rem)}header p:not
 .lcl-map{background:#193c33;border:1px solid #548d77;padding:.65rem .9rem;border-radius:10px;margin:.65rem 0}.lcl-map .test-meta{margin:0;gap:.5rem}.lcl-map details{margin-top:.4rem}.lcl-prerequisite{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.3rem 0}.lcl-prerequisite small{margin-left:auto}
 
 .audio-player{display:inline-flex;align-items:center;gap:.45rem;padding:.22rem .5rem .22rem .25rem;background:#172121;border:1px solid #377f80;border-radius:999px;max-width:100%;min-width:0}.audio-player .audio-play{padding:.25rem .5rem;min-width:2rem;border-radius:50%;background:#254f52;color:#85faff;border:none}.audio-player input[type=range]{width:clamp(55px,9vw,120px);accent-color:#67e8f9;margin:0}.audio-time{font-variant-numeric:tabular-nums;white-space:nowrap;color:#c5dada;font-size:.72rem}.wave{background:#111e27;border:1px solid #416b84;border-radius:999px;box-shadow:0 0 12px #30d9fc35}.recorder-inline{align-items:center;gap:.4rem;flex-wrap:wrap}.recorder-inline .record-button{color:#ffa4c7;border-color:#a65785}.recorder-inline .record-button:hover{background:#54304c}.audio-player[hidden]{display:none}
+
+/* Concept navigation and form actions */
+.concept-toolbar{gap:.45rem .7rem;padding:.35rem 0 .65rem;border-bottom:1px solid #46504d;align-items:center}
+.concept-toolbar > .retention-dropdown,.concept-toolbar > .review-history{font-size:.85rem;margin:0;color:#bde6d9;min-width:0}
+.concept-toolbar > details > summary{cursor:pointer;white-space:nowrap;font-weight:600}
+.concept-toolbar > details[open]{flex-basis:100%}
+.concept-toolbar .history-list{color:#eceeee}
+.concept-card-actions{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;margin:0 0 .5rem}
+.version-label{margin-right:auto;overflow-wrap:anywhere}
+.concept-version-button{display:inline-flex;justify-content:center;align-items:center;width:40px;height:40px;flex:0 0 40px;padding:0;background:#263c37;border:1px solid #63867b;color:#d8f5eb;font-size:1.65rem;line-height:1;border-radius:9px}
+.concept-version-button svg{width:21px;height:21px}
+.concept-version-button:hover:not(:disabled){background:#34594e}
+.concept-version-button[aria-pressed=true]{border-color:#8ad6bd;background:#34594e}
+.definition-panel{font-size:1rem;padding:.7rem .85rem;background:#253630;border-color:#608676}
+.definition-panel > summary{font-size:1.12rem;font-weight:700;color:#d0f3e4}
+.definition-body p{font-size:1.05rem;line-height:1.6}
+@media(max-width:800px){.concept-toolbar{gap:.4rem .6rem}.concept-toolbar > .retention-dropdown,.concept-toolbar > .review-history{font-size:.8rem}.concept-version-button{width:44px;height:44px;flex-basis:44px}.definition-panel{padding:.65rem .7rem}}
