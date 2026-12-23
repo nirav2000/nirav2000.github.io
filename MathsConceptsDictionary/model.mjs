@@ -74,5 +74,27 @@ export function generateForm(ref,id,seed){
  if(id==="transfer"){const [objects,context,box,bundle]=pick(cfg.contexts),boxes=n(2,9),loose=n(1,9),bundles=n(0,8),request=n(2,9)*10;b.splice(0,2,{type:"text",text:"In a "+context+", one "+bundle+" contains 10 "+objects+" and one "+box+" contains 10 "+bundle+"s. There are "+boxes+" "+box+(box==="box"?"es":"s")+", "+bundles+" "+bundle+"s and "+loose+" loose "+objects+"."});txt(1,"How many "+objects+" are there altogether?");num(1,100*boxes+10*bundles+loose);txt(2,"Can you supply "+request+" "+objects+" without opening a "+box+"?");words(2,bundles*10+loose>=request?"yes":"no");txt(3,"Open one "+box+". How many "+box+(box==="box"?"es":"s")+", "+bundle+"s and loose "+objects+" remain?");guide(3,(boxes-1)+" full "+box+" containers, "+(bundles+10)+" "+bundle+"s and "+loose+" loose "+objects+".");txt(4,"Does the total number of "+objects+" change?");words(4,"no");guide(5,"Each container represents a group of 100; each smaller group represents 10; the loose objects represent ones. Exchanging preserves the total.");}
  s.seed=String(seed);delete s.intro;return s
 }
-export const conceptCode=(ref,id)=>ref.sections.find(s=>s.id===id)?.code??id;
-export function resolveCode(ref,code){return ref.sections.find(s=>s.code===code||s.id===code)?.id}
+// Stable LCL links; the underlying section IDs remain unchanged for existing evidence.
+export const conceptCode=(ref,id)=>id==="application"?"M.PV.H":id==="transfer"?"M.PV.H~transfer":/^[A-G]$/.test(id)?"M.PV."+id:id;
+export function resolveCode(ref,code,registry){if(!code)return undefined;const c=String(code).trim().toUpperCase();return ref.sections.find(s=>s.code.toUpperCase()===c||s.id.toUpperCase()===c||conceptCode(ref,s.id).toUpperCase()===c)?.id??(registry?.concepts?.[c]?c:undefined)}
+export function resolveSelection(ref,selection,registry){
+ return [...new Set(String(selection??"").split(/[,+ ]+/).flatMap(code=>{const direct=resolveCode(ref,code,registry);if(direct)return [direct];const m=code.toUpperCase().match(/^(M\.[A-Z]+\.)([A-Z]{2,})$/);return m?[...m[2]].map(x=>resolveCode(ref,m[1]+x,registry)).filter(Boolean):[]}))];
+}
+// Rephrase only: never change quantities, objects, diagram or marking key.
+export function questionWording(text,rotation=0){
+ if(!rotation)return text;
+ const original=text.trim(), lower=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ const rules=[
+ [/^How many (.+) are there( now)?\?$/i, x=>["Count the "+x+".","What is the total number of "+x+"?"]],
+ [/^How many (.+) can you see\?$/i, x=>["Count the "+x+" you can see.","What is the number of visible "+x+"?"]],
+ [/^How many (.+)\?$/i, x=>["Work it out: how many "+x+"?","Give the number in answer to this: how many "+x+"?"]],
+ [/^Which (.+)\?$/i, x=>["Identify which "+x+".","Can you tell me: which "+x+"?"]],
+ [/^Circle (.+)\.$/i,x=>["Put a circle around "+x+".","Select "+x+" by circling."]],
+ [/^Underline (.+)\.$/i,x=>["Put a line underneath "+x+".","Show "+x+" by underlining."]],
+ [/^Colour (.+)\.$/i,x=>["Shade "+x+".","Fill in "+x+" with colour."]],
+ [/^What (.+)\?$/i,x=>["Can you tell me: what "+x+"?","Work this out: what "+x+"?"]],
+ [/^Explain (.+)\.$/i,x=>["Describe "+x+".","Give an explanation of "+x+"."]],
+ ];
+ for(const [pattern,variants] of rules){const m=original.match(pattern);if(m)return variants(m[1])[(rotation-1)%2]}
+ return rotation%2?"Think about this: "+original:"In your own words, respond to this: "+original;
+}
