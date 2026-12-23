@@ -1,22 +1,32 @@
 import {validate,topics,tracker,RATINGS,toggleSelection,checkQuestion,testFor,reviewSchedule,sectionEvidence} from "./model.mjs";
-import {connectEvidence} from "./evidence.mjs";
+import {connectEvidence,signInEvidence} from "./evidence.mjs?v=0.2.1";
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,handler,cls)=>{const b=node("button",text,cls);b.type="button";b.onclick=handler;return b};
 let data,ref,active="01",mode="topic",testId=null,day=0,sessions={},connection,entries=[],syncing=false;
 const authStatus=$("auth-status");
-function navigate(t,section=null,d=0){active=t;testId=section;day=d;location.hash=section?"test="+encodeURIComponent(section)+"&day="+d+"&topic="+t:"topic="+t;renderTopics();renderDetail()}
+function setNav(open){$("navigation-panel").hidden=!open;$("page-layout").classList.toggle("nav-closed",!open);$("toggle-nav").setAttribute("aria-expanded",String(open));$("toggle-nav").textContent=open?"× Hide topic / concept panel":"☰ Find a topic or concept";if(open)$("search").focus()}
+$("toggle-nav").onclick=()=>setNav($("navigation-panel").hidden);
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("navigation-panel").hidden){setNav(false);$("toggle-nav").focus()}});
+function navigate(t,section=null,d=0){setNav(false);active=t;testId=section;day=d;location.hash=section?"test="+encodeURIComponent(section)+"&day="+d+"&topic="+t:"topic="+t;renderTopics();renderDetail()}
 function readHash(){const params=new URLSearchParams(location.hash.slice(1));active=topics(data).some(t=>t.id===params.get("topic"))?params.get("topic"):"01";testId=ref.sections.some(s=>s.id===params.get("test"))?params.get("test"):null;day=[1,7,30].includes(+params.get("day"))?+params.get("day"):0;if(testId)mode="test"}
 $("unlock").onclick=async()=>{ $("unlock").disabled=true;authStatus.textContent="Checking device approval…";try{const auth=AppDevice.client("maths-concepts-dictionary");await auth.requireApproval();const response=await auth.readResource("catalogue.json");if(!response.ok)throw Error("Private resource unavailable ("+response.status+")");data=validate(await response.json());ref=Object.values(data.assessments)[0];readHash();$("gate").hidden=true;$("workspace").hidden=false;renderTopics();renderDetail();sync().then(()=>renderDetail())}catch(e){authStatus.textContent=e.message;$("unlock").disabled=false}};
-window.addEventListener("hashchange",()=>{if(data){readHash();renderTopics();renderDetail()}});
+window.addEventListener("hashchange",()=>{if(data){setNav(false);readHash();renderTopics();renderDetail()}});
 $("search").oninput=renderTopics;
 $("by-topic").onclick=()=>{mode="topic";renderTopics()};
 $("by-test").onclick=()=>{mode="test";renderTopics()};
 function renderTopics(){if(!data)return;const q=$("search").value.trim().toLowerCase(),nav=$("topics");nav.replaceChildren();$("by-topic").setAttribute("aria-pressed",mode==="topic");$("by-test").setAttribute("aria-pressed",mode==="test");
  if(mode==="test"){for(const s of ref.sections.filter(s=>(s.title+" "+s.trackerIds.join(" ")).toLowerCase().includes(q))){const b=button(s.title,()=>navigate(active,s.id));b.setAttribute("aria-current",s.id===testId);nav.append(b)}return}
  for(const unit of data.units){const filtered=unit.topics.filter(t=>(t.id+" "+t.title+" "+t.concepts.map(id=>data.concepts[id].title).join(" ")).toLowerCase().includes(q));if(!filtered.length)continue;nav.append(node("h3",unit.id+" · "+unit.title));for(const t of filtered){const b=button(t.id+" · "+t.title,()=>navigate(t.id));b.setAttribute("aria-current",String(t.id===active));nav.append(b)}}}
-async function sync(){if(syncing)return false;syncing=true;$("connect").disabled=true;$("cloud-status").textContent="Connecting and syncing…";try{connection??=await connectEvidence(data.learnerId);const result=await connection.sync();entries=connection.store.getEntries();$("cloud-status").textContent="Firebase synced · "+result.total+" evidence records · "+new Date().toLocaleTimeString();return true}catch(e){$("cloud-status").textContent="Not confirmed in Firebase: "+e.message;return false}finally{syncing=false;$("connect").disabled=false}}
-$("connect").onclick=async()=>{await sync();renderDetail()};
+function showSignIn(open){$("signin-panel").hidden=!open;$("show-signin").setAttribute("aria-expanded",String(open))}
+$("show-signin").onclick=()=>showSignIn($("signin-panel").hidden);
+$("hide-signin").onclick=()=>showSignIn(false);
+async function sync(){if(syncing)return false;syncing=true;$("connect").disabled=true;$("cloud-status").textContent="Connecting and syncing…";try{connection??=await connectEvidence(data.learnerId);const result=await connection.sync();entries=connection.store.getEntries();$("cloud-status").textContent="Firebase synced · "+result.total+" evidence records · "+new Date().toLocaleTimeString();$("show-signin").hidden=true;showSignIn(false);return true}catch(e){$("cloud-status").textContent="Not confirmed in Firebase: "+e.message;$("show-signin").hidden=false;if(e.code==="parent-sign-in-required")showSignIn(true);return false}finally{syncing=false;$("connect").disabled=false}}
+$("connect").onclick=async()=>{connection=undefined;await sync();renderDetail()};
+async function parentSignIn(method,credentials){const status=$("signin-status"),controls=$("signin-panel").querySelectorAll("button,input");for(const c of controls)c.disabled=true;status.textContent="Signing in to parent Firebase account…";try{await signInEvidence(method,credentials);connection=undefined;status.textContent="Parent account verified. Syncing…";if(await sync()){status.textContent="";renderDetail()}else{status.textContent="Parent account sign-in completed; Firebase sync still needs attention."}}catch(e){status.textContent=e.message||"Sign-in failed."}finally{for(const c of controls)c.disabled=false;$("parent-password").value=""}}
+$("passkey-signin").onclick=()=>parentSignIn("passkey");
+$("google-signin").onclick=()=>parentSignIn("google");
+$("password-form").onsubmit=e=>{e.preventDefault();parentSignIn("password",{email:$("parent-email").value.trim(),password:$("parent-password").value})};
 function selectionWidget(b,section,state){
  const wrap=node("div",undefined,"widget");if(b.instruction)wrap.append(node("p",b.instruction,"muted"));
  const modes=node("div",undefined,"mode-row"),group=node("div",undefined,b.type==="grid"?"letter-grid":"select-strip "+(b.variant??""));if(b.type==="grid")group.style.setProperty("--columns",b.columns);
@@ -54,15 +64,27 @@ function renderBlock(b,section,state){
  if(b.type==="questions"){const list=node(b.style==="bullets"?"ul":"ol",undefined,"questions");if(b.style!=="bullets")list.start=b.start;for(let i=b.start;i<=b.end;i++)list.append(questionRow(section.prompts[i-1],state));return list}
  throw Error("Unknown block");
 }
+const SUPPORT=[["unknown","Assistance not recorded","?"],["none","Independent","0"],["small-prompt","Small prompt","1"],["substantial-hint","Substantial hint","2"],["worked-example","Worked example","3"]];
 function questionRow(p,state){
- const li=node("li");li.append(node("div",p.text,"prompt"));const controls=node("div",undefined,"answer-controls"),c=p.check;
+ const li=node("li",undefined,"question-row"),line=node("div",undefined,"question-line"),prompt=node("div",p.text,"prompt"),controls=node("div",undefined,"inline-controls"),c=p.check;
  const visual=c.kind.startsWith("selection")||p.id==="E-5";let input;
- if(!visual){input=node(c.kind==="parent"?"textarea":"input");input.id="answer-"+p.id;input.setAttribute("aria-label","Answer: "+p.text);input.placeholder=c.kind==="parent"?"Record response or oral explanation":"Enter answer";input.value=state.answers[p.id]??"";input.disabled=p.id in state.grades;if(c.kind==="number")input.inputMode="decimal";input.oninput=()=>state.answers[p.id]=input.value;controls.append(input)}
- const status=node("span",undefined,"answer-status");status.setAttribute("role","status");const support=node("select");support.setAttribute("aria-label","Assistance: "+p.text);for(const [v,label] of [["unknown","Assistance not recorded"],["none","Independent"],["small-prompt","Small prompt"],["substantial-hint","Substantial hint"],["worked-example","Worked example"]]){const o=node("option",label);o.value=v;support.append(o)}support.value=state.support[p.id]??"unknown";support.disabled=p.id in state.grades;support.onchange=()=>state.support[p.id]=support.value;
- function grade(ok){if(p.id in state.grades)return;state.grades[p.id]=ok;state.support[p.id]=support.value;refresh();updateProgress()}
- function refresh(){const marked=p.id in state.grades;if(input)input.disabled=marked;support.disabled=marked;for(const b of controls.querySelectorAll("button"))b.disabled=marked;status.textContent=marked?(state.grades[p.id]?"Correct":"Not yet correct"):"";status.className="answer-status "+(marked?(state.grades[p.id]?"correct":"incorrect"):"")}
- if(c.kind==="parent"){const guide=node("details",undefined,"parent-note");guide.append(node("summary","Parent marking guidance"),node("p",c.guidance||"Judge the explanation or demonstrated understanding; do not give the answer before assessment."));li.append(guide);controls.append(button("Correct",()=>grade(true),"quiet"),button("Not yet",()=>grade(false),"quiet"))}else{controls.append(button("Check",()=>{const result=checkQuestion(p,state.answers[p.id],state.visuals[p.id]);if(result===null){status.textContent="Enter an answer or make a selection first.";return}grade(result)}))}
- controls.append(support,status);li.append(controls);refresh();return li
+ line.append(prompt,controls);li.append(line);
+ const parentLinks=node("div",undefined,"parent-links");
+ if(!visual){input=node(c.kind==="parent"?"textarea":"input");input.id="answer-"+p.id;input.setAttribute("aria-label","Answer: "+p.text);input.placeholder=c.kind==="parent"?"Record response or oral explanation":"Answer";input.value=state.answers[p.id]??"";input.oninput=()=>state.answers[p.id]=input.value;if(c.kind==="number")input.inputMode="decimal";
+  if(c.kind==="parent"){const response=node("details",undefined,"compact-disclosure");response.append(node("summary","Record response"),input);parentLinks.append(response)}else{input.className="short-answer";controls.append(input)}
+ }
+ const status=node("span",undefined,"answer-status");status.setAttribute("role","status");
+ const assistance=button("?",()=>{const open=sliderBox.hidden;li.closest(".questions")?.querySelectorAll(".assistance-slider:not([hidden])").forEach(x=>{if(x!==sliderBox){x.hidden=true;x.parentElement.querySelector(".assistance-circle").setAttribute("aria-expanded","false")}});sliderBox.hidden=!open;assistance.setAttribute("aria-expanded",String(open));if(open)slider.focus()},"assistance-circle");
+ assistance.setAttribute("aria-controls","support-"+p.id);assistance.setAttribute("aria-expanded","false");
+ const sliderBox=node("div",undefined,"assistance-slider"),slider=node("input"),value=node("output"),ticks=node("div",undefined,"assistance-ticks");sliderBox.id="support-"+p.id;sliderBox.hidden=true;slider.type="range";slider.min="0";slider.max="4";slider.step="1";slider.setAttribute("aria-label","Assistance level: "+p.text);slider.value=String(Math.max(0,SUPPORT.findIndex(x=>x[0]===(state.support[p.id]??"unknown"))));
+ const refreshSupport=()=>{const [code,label,symbol]=SUPPORT[Number(slider.value)];assistance.textContent=symbol;assistance.dataset.support=code;assistance.title=label;assistance.setAttribute("aria-label","Assistance: "+label+" — "+p.text);slider.setAttribute("aria-valuetext",label);value.textContent=label};
+ slider.oninput=()=>{state.support[p.id]=SUPPORT[Number(slider.value)][0];refreshSupport()};for(const [i,[code,label,symbol]] of SUPPORT.entries()){const tick=button(symbol,()=>{slider.value=String(i);slider.oninput()},"assistance-tick");tick.title=label;tick.setAttribute("aria-label",label);ticks.append(tick)}
+ const close=button("Done",()=>{sliderBox.hidden=true;assistance.setAttribute("aria-expanded","false");assistance.focus()},"quiet");sliderBox.append(value,slider,ticks,close);
+ function grade(ok){if(p.id in state.grades)return;state.grades[p.id]=ok;state.support[p.id]??="unknown";refresh();updateProgress()}
+ function refresh(){const marked=p.id in state.grades;if(input)input.disabled=c.kind==="parent"?!!state.saved:marked;for(const b of controls.querySelectorAll("button:not(.assistance-circle)"))b.disabled=marked;assistance.disabled=!!state.saved;slider.disabled=!!state.saved;for(const b of ticks.querySelectorAll("button"))b.disabled=!!state.saved;status.textContent=marked?(state.grades[p.id]?"Correct":"Not yet correct"):"";status.className="answer-status "+(marked?(state.grades[p.id]?"correct":"incorrect"):"");refreshSupport()}
+ if(c.kind==="parent"){const guide=node("details",undefined,"compact-disclosure");guide.append(node("summary","Parent marking guidance"),node("p",c.guidance||"Judge the explanation or demonstrated understanding; do not give the answer before assessment."));parentLinks.append(guide);controls.append(button("Correct",()=>grade(true),"quiet mark-button"),button("Not yet",()=>grade(false),"quiet mark-button"))}
+ else{const check=button("Check",()=>{const result=checkQuestion(p,state.answers[p.id],state.visuals[p.id]);if(result===null){status.textContent="Enter an answer or make a selection first.";return}grade(result)},"check-button");controls.append(check);if(input)input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check.click()}}}
+ controls.append(assistance);li.append(sliderBox);if(parentLinks.childNodes.length)li.append(parentLinks);li.append(status);refresh();return li
 }
 let updateProgress=()=>{};
 function ratingsFor(section,state){const box=node("section",undefined,"test-card tracker");box.append(node("h3","Prerequisite assessment tracker"),node("p",ref.trackerIntro,"muted"));const legend=node("div",undefined,"legend");RATINGS.forEach((r,i)=>legend.append(node("span",i+" — "+r,"rating-"+i)));box.append(legend);
