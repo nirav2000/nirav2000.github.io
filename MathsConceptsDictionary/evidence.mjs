@@ -58,5 +58,6 @@ export async function connectEvidence(learnerId){
  const appId="maths-concepts-dictionary",ownerUid=s.config.OWNER_UID;
  const store=s.shared.createEvidenceStore({appId,learnerId,accountId:ownerUid,storage:localStorage});
  const cloud=s.transport.createFirestoreEvidenceCloud({store,db:s.fs.getFirestore(selected.a),auth:selected.auth,firestore:s.fs,ownerUid,learnerId,appId});
- return {store,sync:()=>cloud.sync()};
+ const detailRef=id=>{if(selected.auth.currentUser?.uid!==ownerUid||!/^[-a-zA-Z0-9]{1,80}$/.test(id))throw Error("Unauthorised attempt");return s.fs.doc(s.fs.getFirestore(selected.a),"families",ownerUid,"learners",learnerId,"progress","dictionary-attempt-"+id)};
+ return {store,sync:()=>cloud.sync(),saveDetails:(id,detail)=>s.fs.setDoc(detailRef(id),{app:appId,ownerUid,learnerId,...detail,updatedAt:s.fs.serverTimestamp()}),loadDetails:async id=>{const snap=await s.fs.getDocFromServer(detailRef(id));return snap.exists()?snap.data():null}};
 }
