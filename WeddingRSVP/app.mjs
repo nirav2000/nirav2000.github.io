@@ -13,8 +13,17 @@ function checkCurrent(n){if(n!==generation)throw Error('Cancelled')}
 const api='https://apps-monitor-api.nirav2000-github.workers.dev/app-monitor/';
 async function get(path,token){
  const r=await fetch(api+path,{headers:{'X-App-Monitor-Session':token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
- if(!r.ok)throw Object.assign(Error('Access unavailable'),{status:r.status});
+ if(!r.ok){
+  const info=await r.json().catch(()=>null);
+  const stage=/^(approval|google|firestore(-[0-9]{3})?|decode|recheck)$/.test(info?.stage)?info.stage:'service';
+  throw Object.assign(Error('Access unavailable'),{status:r.status,stage});
+ }
  return r.json();
+}
+function retrievalError(e){
+ const stage=e.stage||'approval';
+ const message=stage==='google'?'The server could not sign in to Google.':stage==='firestore-403'?'Firestore refused the server’s read request.':stage.startsWith('firestore')?'The server could not read wedding replies.':stage==='decode'?'The server could not process the reply data.':'The dashboard service is unavailable.';
+ return message+' Your approval has been kept. Retry or report '+stage+' (HTTP '+e.status+').';
 }
 async function run(interactive=false,download=false){
  if(busy)return;busy=true;const n=++generation;
@@ -36,7 +45,8 @@ async function run(interactive=false,download=false){
  draw();gate.hidden=true;board.hidden=false;$('lock').hidden=false;
  }catch(e){
  if(n!==generation)return;
- lock(e.status===403||e.status===400?'Check that Wedding RSVP is registered and enabled in App Monitor.':e.status===401?'Device approval expired or revoked. Request approval again.':e.message==='Request cancelled.'?e.message:e.status>=500?'Could not retrieve replies. Try again shortly. Your approval has been kept.':'Unable to load replies. Check your connection and try again.');
+ lock(e.status===403||e.status===400?'Check that Wedding RSVP is registered and enabled in App Monitor.':e.status===401?'Device approval expired or revoked. Request approval again.':e.message==='Request cancelled.'?e.message:e.status>=500?retrievalError(e):'Unable to load replies. Check your connection and try again.');
+ if(e.status>=500)open.textContent='Retry';
  }finally{if(n===generation)busy=false;open.disabled=false;$('refresh').disabled=false;$('csv').disabled=!matches.length}
 }
 const test={all:()=>true,yes:r=>r.attending,no:r=>!r.attending,stay:r=>r.stay,diet:r=>r.dietary.trim().length>0,repeat:r=>r.repeat};
