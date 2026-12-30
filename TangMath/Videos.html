@@ -5,7 +5,7 @@
 #captions{border:1px solid #bed6ce;background:#f1f8f5;border-radius:14px;padding:15px;margin-bottom:20px;scroll-margin:10px}#captions summary{font-weight:750;color:#185f53;cursor:pointer}#captions input{display:block;box-sizing:border-box;width:100%;margin:10px 0}#captions [hidden]{display:none}.passage{padding:16px 0 6px;border-top:1px solid #ccded8}.passage .bar strong{flex:1 1 200px;overflow-wrap:anywhere}.passage button{font-size:.91rem}.passage mark{background:#ffe493}#scope{display:block;margin:8px 0}
 </style></head><body><main>
 <div class="bar"><a href="index.html">← Tang Math Library</a><a href="Private-Files.html?v=1.5.0">PDFs & guides</a><a href="Lessons.html?v=1.5.0">Curriculum</a></div>
-<p class="muted"><small>Personal video collection · v1.7.0</small></p><h1>Video library</h1><p>Find a modelled lesson, teaching technique or getting-started guide.</p>
+<p class="muted"><small>Personal video collection · v1.7.1</small></p><h1>Video library</h1><p>Find a modelled lesson, teaching technique or getting-started guide.</p>
 <div class="stats"><div class="stat"><strong id="total">0</strong><small>Videos</small></div><div class="stat"><strong id="vimeo">0</strong><small>Vimeo</small></div><div class="stat"><strong id="hls">0</strong><small>Tang-hosted</small></div></div>
 <section id="setup"><h2>Your private catalogue</h2><p id="mappingSummary" class="muted">994 delivery classifications imported: 810 MP4 and 184 HLS. All 810 tutorial videos use the tested MP4 filename convention (2 user-tested, 808 inferred). Original website icons are retained. No reusable HLS URLs have been supplied.</p><p id="intro">Your master video catalogue is stored in private Biz. Sign in using your App Monitor passkey.</p><div class="bar"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><p id="status" role="status" class="muted"></p><small>Video playback remains subject to your membership and the provider's permissions. Temporary signed stream URLs are not imported or stored.</small></section>
 <section id="browse" hidden><details id="captions"><summary>Search transcripts</summary>
@@ -86,7 +86,7 @@ function normalizeCSV(input){
  for(const row of rows){const get=n=>String(row[col(n)]||"").trim(),source=get("Tang URL"),player=get("Player URL"),title=get("Title"),hash=source.match(/^https:\/\/tangmath\.com\/videos\?v=([a-zA-Z0-9]+)$/)?.[1];if(!title||!hash||seen.has(hash)){rejected++;continue}
  const v=player.match(/^https:\/\/player\.vimeo\.com\/video\/(\d+)\?h=([a-zA-Z0-9]+)$/),t=/^https:\/\/tangmath\.com\/vaplayer\/[A-Za-z0-9_-]+\/?$/.test(player);
  const validPlayer=(v&&v[2]===hash)||t?player:"";let thumb="";try{const u=new URL(get("Thumbnail"));if(u.protocol==="https:"&&["i.vimeocdn.com","d2b7eicau8w16x.cloudfront.net"].includes(u.hostname)&&!u.username&&!u.password)thumb=get("Thumbnail")}catch{}
- seen.add(hash);out.push({id:hash,title,grade:get("Grade"),category:get("Category (inferred)"),duration:get("Duration (minutes)"),date:get("Publication date"),sourceDate:get("Source date"),source,player:validPlayer,type:validPlayer?(v?"Vimeo":"Tang player"):"Official link",thumb,captions:get("Captions listed"),review:get("Metadata review"),raw:get("Raw metadata"),lesson:get("Tang lesson ID")});
+ seen.add(hash);out.push({captionPlayer:get("Caption player ID"),id:hash,title,grade:get("Grade"),category:get("Category (inferred)"),duration:get("Duration (minutes)"),date:get("Publication date"),sourceDate:get("Source date"),source,player:validPlayer,type:validPlayer?(v?"Vimeo":"Tang player"):"Official link",thumb,captions:get("Captions listed"),review:get("Metadata review"),raw:get("Raw metadata"),lesson:get("Tang lesson ID")});
  }if(!out.length)throw Error("No valid catalogue records");return {records:out,rejected}
 }
 const $=id=>document.getElementById(id),KEY="tang-personal-video-catalogue-v1",FAV=KEY+"-favourites",PAGE=36;
@@ -110,6 +110,28 @@ try{localStorage.removeItem(KEY);favourites=new Set(JSON.parse(localStorage.getI
 function stats(){$("total").textContent=records.length;$("vimeo").textContent=records.filter(r=>r.type==="Vimeo").length;$("hls").textContent=records.filter(r=>r.type.startsWith("Tang ")).length;$("browse").hidden=!records.length;$("intro").textContent=records.length?"Private video catalogue and available curriculum mappings loaded. No import required.":"Your master catalogue is stored in private Biz. Sign in using your App Monitor passkey."}
 function includesGrade(range,g){if(!g)return true;if(g==="Pre-K"||range==="Pre-K")return range===g;const n=x=>x.toUpperCase()==="K"?0:Number(x),parts=String(range).split(/[-–—]/).map(x=>x.trim()).map(n),v=n(g);return parts.every(Number.isFinite)&&v>=parts[0]&&v<=parts[parts.length-1]}
 function clearMedia(){const embed=$("embed");for(const video of embed.querySelectorAll("video")){video.pause();video.removeAttribute("src");video.load()}embed.replaceChildren()}
+function applyVideoUpdates(list){
+ const alternatives={"g6l001":"g0l001","g6l002":"g0l002","g6l003":"g0l003","g6l004":"g0l004","g6l005":"g0l005","g6l006":"g0l006","g6l009":"g0l009","g6l010":"g0l010","g6l012":"g0l012","g6l013":"g0l013","g6l014":"g0l014","g6l016":"g0l016","g6l017":"g0l020","g6l018":"g0l021","g6l020":"g0l017","g6l021":"g0l018","g6l022":"g0l019","g6l023":"g0l022","g6l024":"g0l023","g6l028":"g0l028","g6l031":"g0l031","g6l033":"g0l040","g6l037":"g0l050","g6l039":"g0l052","g6l043":"g0l058","g6l045":"g0l059","g6l046":"g0l060","g6l048":"g0l062","g6l064":"g0l122","g6l065":"g0l125","g6l067":"g0l127","g6l068":"g0l128","g6l070":"g0l130","g6l007":"g0l007","g6l008":"g0l008","g6l011":"g0l011","g6l015":"g0l015","g6l019":"g0l024","g6l025":"g0l025","g6l026":"g0l027","g6l027":"g0l026","g6l029":"g0l029","g6l030":"g0l030","g6l032":"g0l040","g6l034":"g0l040","g6l035":"g0l041","g6l036":"g0l049","g6l038":"g0l051","g6l040":"g0l054","g6l041":"g0l055","g6l042":"g0l057","g6l044":"g0l056","g6l047":"g0l061","g6l066":"g0l126"},identical=new Set(["g6l001","g6l002","g6l003","g6l004","g6l005","g6l006","g6l009","g6l010","g6l012","g6l013","g6l014","g6l016","g6l017","g6l018","g6l020","g6l021","g6l022","g6l023","g6l024","g6l028","g6l031","g6l033","g6l037","g6l039","g6l043","g6l045","g6l046","g6l048","g6l064","g6l065","g6l067","g6l068","g6l070"]);
+ for(const r of list){
+  if(/^\d{6,12}$/.test(r.captionPlayer)&&r.player.startsWith("https://tangmath.com/vaplayer/")){
+   r.lessonPage=r.player;r.player="https://player.vimeo.com/video/"+r.captionPlayer+"?h="+r.id;r.type="Vimeo";r.captions="Yes";
+  }
+  if(!r.captured)continue;
+  const code=r.lessonCodes[0],related=alternatives[code];
+  if(related){
+   const k=list.find(x=>x.captured&&x.lessonCodes.includes(related));
+   if(k){
+    r.fallback=k;r.player=k.player;r.type="Vimeo";
+    r.notice="Original unavailable. Kindergarten "+Number(related.slice(3))+" · "+(identical.has(code)?"Same activity settings":"Related topic")+" · "+k.lessonTitles[0];
+   }
+  }else if(["g5l020","g5l057"].includes(code)){
+   const id="05_"+code.slice(3);
+   r.type="Tang MP4";r.lessonId=id;r.playbackUrl=directPlayback(id).url;r.lessonPage="https://tangmath.com/vaplayer/"+id;
+   r.player="";r.notice="Original unavailable. Same-lesson tutorial · Grade 5 · "+Number(code.slice(3));r.playbackVerification=r.notice;
+  }
+ }
+ return list;
+}
 function showPlayer(r,second=0){
  const dialog=$("player"),embed=$("embed"),links=$("playerLinks");
  $("playerTitle").textContent=r.title;clearMedia();links.replaceChildren();
@@ -128,7 +150,7 @@ function showPlayer(r,second=0){
  }else{
   note="Original Tang player. Use the website icon for playback.";
  }
- $("playerNote").textContent=note;
+ $("playerNote").textContent=r.notice||note;
  const original=r.lessonPage||(r.type!=="Vimeo"&&r.player?r.player:r.source);
  if(original){const a=link("Original lesson on Tang Math",original);links.append(window.TangLinks?TangLinks.wrap(a):a)}
  if(r.source&&r.source!==original){const a=link("Original video library page",r.source);links.append(window.TangLinks?TangLinks.wrap(a):a)}
@@ -138,7 +160,7 @@ $("close").onclick=()=>$("player").close();$("player").addEventListener("close",
 function render(){if(readyCount&&captionPanel.open)searchCaptions();let q=$("search").value.toLowerCase().trim().split(/\s+/).filter(Boolean),g=$("grade").value,c=$("category").value,t=$("type").value,sort=$("sort").value;
  let list=records.filter(r=>includesGrade(r.grade,g)&&(!c||r.category===c)&&(!t||r.type===t)&&(!onlyFav||favourites.has(r.id))&&q.every(w=>[r.title,r.grade,r.category,r.raw,r.lesson,r.lessonId].join(" ").toLowerCase().includes(w)));
  if(sort==="title")list.sort((a,b)=>a.title.localeCompare(b.title));if(sort==="date")list.sort((a,b)=>(b.date||"").localeCompare(a.date||""));if(sort==="duration")list.sort((a,b)=>(a.duration?Number(a.duration):Infinity)-(b.duration?Number(b.duration):Infinity));
- offset=Math.min(offset,Math.max(0,Math.floor((list.length-1)/PAGE)*PAGE));const host=$("results");clearThumbnails();thumbAbort=new AbortController();thumbObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){thumbObserver?.unobserve(e.target);e.target._loadThumb?.()}},{rootMargin:"120px"}):null;host.replaceChildren();for(const r of list.slice(offset,offset+PAGE)){const card=E("article",undefined,"card"),thumb=button("",()=>showPlayer(r),"thumb");thumb.setAttribute("aria-label","Play "+r.title);if(r.thumb)queueThumbnail(thumb,r.thumb);thumb.append(E("span","▶","play"));const body=E("div",undefined,"body"),tags=E("div",undefined,"tags");for(const label of [r.grade?"Grade "+r.grade:"",r.category,r.duration?r.duration+" min":"",r.type].filter(Boolean))tags.append(E("span",label,"tag"));body.append(tags,E("h3",r.title));if(r.type==="Tang MP4"&&r.playbackUrl)body.append(E("small",r.playbackVerified?"Direct MP4 · user-tested":"Direct MP4 · inferred URL"));if(r.date||r.sourceDate)body.append(E("small",r.date||r.sourceDate));const actions=E("div",undefined,"actions");actions.append(button(r.type==="Vimeo"||r.playbackUrl?"Watch":"Video details",()=>showPlayer(r),"primary"));if(videoId(r)&&(!captionIds||captionIds.has(videoId(r))))actions.append(button("Transcript",()=>viewTranscript(r)));if(r.lessonPage||r.source)actions.append(link("Official page",r.lessonPage||r.source));if(r.captured)actions.append(link("Open Vimeo",r.player));const fav=button(favourites.has(r.id)?"★":"☆",()=>{if(favourites.has(r.id))favourites.delete(r.id);else favourites.add(r.id);try{localStorage.setItem(FAV,JSON.stringify([...favourites]))}catch{}render()},"fav");fav.setAttribute("aria-label",favourites.has(r.id)?"Remove favourite":"Add favourite");fav.setAttribute("aria-pressed",String(favourites.has(r.id)));actions.append(fav);body.append(actions);const details=E("details");details.append(E("summary",r.review?"Metadata · review needed":"Metadata"),E("p",r.review||"Original catalogue metadata"),E("pre",r.raw||r.title));if(r.captions==="Yes")details.append(E("small","English captions listed on the source player."));body.append(details);card.append(thumb,body);host.append(card)}
+ offset=Math.min(offset,Math.max(0,Math.floor((list.length-1)/PAGE)*PAGE));const host=$("results");clearThumbnails();thumbAbort=new AbortController();thumbObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){thumbObserver?.unobserve(e.target);e.target._loadThumb?.()}},{rootMargin:"120px"}):null;host.replaceChildren();for(const r of list.slice(offset,offset+PAGE)){const card=E("article",undefined,"card"),thumb=button("",()=>showPlayer(r),"thumb");thumb.setAttribute("aria-label","Play "+r.title);if(r.thumb)queueThumbnail(thumb,r.thumb);thumb.append(E("span","▶","play"));const body=E("div",undefined,"body"),tags=E("div",undefined,"tags");for(const label of [r.grade?"Grade "+r.grade:"",r.category,r.duration?r.duration+" min":"",r.type].filter(Boolean))tags.append(E("span",label,"tag"));body.append(tags,E("h3",r.title));if(r.notice)body.append(E("p",r.notice,"muted"));else if(r.type==="Tang MP4"&&r.playbackUrl)body.append(E("small",r.playbackVerified?"Direct MP4 · user-tested":"Direct MP4 · inferred URL"));if(r.date||r.sourceDate)body.append(E("small",r.date||r.sourceDate));const actions=E("div",undefined,"actions");actions.append(button(r.notice?"Watch alternative":r.type==="Vimeo"||r.playbackUrl?"Watch":"Video details",()=>showPlayer(r),"primary"));if(videoId(r)&&(!captionIds||captionIds.has(videoId(r))))actions.append(button(r.fallback?"Related transcript":"Transcript",()=>viewTranscript(r.fallback||r)));if(r.lessonPage||r.source)actions.append(link("Official page",r.lessonPage||r.source));if(r.captured&&r.player)actions.append(link("Open Vimeo",r.player));const fav=button(favourites.has(r.id)?"★":"☆",()=>{if(favourites.has(r.id))favourites.delete(r.id);else favourites.add(r.id);try{localStorage.setItem(FAV,JSON.stringify([...favourites]))}catch{}render()},"fav");fav.setAttribute("aria-label",favourites.has(r.id)?"Remove favourite":"Add favourite");fav.setAttribute("aria-pressed",String(favourites.has(r.id)));actions.append(fav);body.append(actions);const details=E("details");details.append(E("summary",r.review?"Metadata · review needed":"Metadata"),E("p",r.review||"Original catalogue metadata"),E("pre",r.raw||r.title));if(r.captions==="Yes")details.append(E("small","English captions listed on the source player."));body.append(details);card.append(thumb,body);host.append(card)}
  if(!list.length)host.append(E("p","No matching videos. Try changing the filters.","muted"));const count=list.length?offset+1+"–"+Math.min(offset+PAGE,list.length)+" of "+list.length+" videos":"0 matching videos";$("range").textContent=$("range2").textContent=count;$("prev").disabled=$("prev2").disabled=!offset;$("next").disabled=$("next2").disabled=offset+PAGE>=list.length;$("bottom").hidden=list.length<=PAGE;
 }
 function resetPage(){offset=0;render()}$("search").oninput=resetPage;for(const id of ["grade","category","type","sort"])$(id).onchange=resetPage;$("favorites").onclick=()=>{onlyFav=!onlyFav;$("favorites").setAttribute("aria-pressed",String(onlyFav));resetPage()};$("reset").onclick=()=>{for(const id of ["search","grade","category","type"])$(id).value="";$("sort").value="original";onlyFav=false;$("favorites").setAttribute("aria-pressed","false");resetPage()};function page(delta){offset+=delta;render();$("range").scrollIntoView({block:"nearest"})}$("prev").onclick=$("prev2").onclick=()=>page(-PAGE);$("next").onclick=$("next2").onclick=()=>page(PAGE);
@@ -148,9 +170,9 @@ function captionWorker(){
  self.onmessage=async({data:m})=>{
   try{
    if(m.bytes){
-    const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",m.bytes)),v=>v.toString(16).padStart(2,"0")).join("");
-    if(sha!==m.hash)throw Error("integrity");
-    const tracks=await new Response(new Blob([m.bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+    const tracks={};for(const part of m.bytes){const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",part.bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+    if(sha!==part.hash)throw Error("integrity");
+    Object.assign(tracks,await new Response(new Blob([part.bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json());}
     for(const [id,vtt] of Object.entries(tracks)){
      let body="",lines=[],starts=[],seconds=[];
      for(const part of vtt.split(/\r?\n\s*\r?\n/)){
@@ -209,9 +231,10 @@ async function loadCaptions(){
  const ctrl=requestAbort=new AbortController();
  cueStatus.textContent="Loading private captions…";
  try{
-  const res=await fetch("https://tang-generator-v311-private.nirav2000-github.workers.dev/transcripts/"+transcriptHash,{headers:{"X-App-Monitor-Session":cloud.resourceToken()},cache:"no-store",redirect:"error",signal:ctrl.signal});
+  const getPart=async hash=>{const res=await fetch("https://tang-generator-v311-private.nirav2000-github.workers.dev/transcripts/"+hash,{headers:{"X-App-Monitor-Session":cloud.resourceToken()},cache:"no-store",redirect:"error",signal:ctrl.signal});
   if(!res.ok)throw Error();
-  const bytes=await res.arrayBuffer();
+  return {hash,bytes:await res.arrayBuffer()}};
+  const bytes=await Promise.all([transcriptHash,"1042570e27160b1bb16b253ca111f5b1f0aa4b415c1d9b490b7f3c9259f927b5"].map(getPart));
   if(ctrl.signal.aborted||!cloud.isReady())return;
   const url=URL.createObjectURL(new Blob(["("+captionWorker.toString()+")()"],{type:"text/javascript"}));
   worker=new Worker(url);URL.revokeObjectURL(url);
@@ -223,7 +246,7 @@ async function loadCaptions(){
    if(data.serial!==serial)return;
    cueBox.replaceChildren();
    cueStatus.textContent=data.total?(cueOffset+1)+"–"+(cueOffset+data.matches.length)+" of "+data.total.toLocaleString()+" passages in "+data.videoCount+" recordings":selectedVideo?"No matching passage or no captions for this recording.":"No matches. Try a shorter phrase or clear the filters.";
-   const map=new Map(records.map(r=>[videoId(r),r]));
+   const map=new Map(records.filter(r=>!r.fallback).map(r=>[videoId(r),r]));
    for(const hit of data.matches){
     const r=map.get(hit.id);if(!r)continue;
     const item=E("div",undefined,"passage"),bar=E("div",undefined,"bar");
@@ -237,7 +260,7 @@ async function loadCaptions(){
    }
    $("cuePages").hidden=data.total<=20;$("cuePrev").disabled=!cueOffset;$("cueNext").disabled=cueOffset+20>=data.total;
   };
-  worker.postMessage({bytes,hash:transcriptHash},[bytes]);
+  worker.postMessage({bytes},bytes.map(p=>p.bytes));
  }catch{if(!ctrl.signal.aborted)failCaptions()}
 }
 function searchCaptions(offset=0){
@@ -274,7 +297,7 @@ const cloud=window.TangPrivateCloud?.mount({message:$("status"),signIn:$("cloudS
  let merged=r.records,problem=null;
  try{merged=mergeCurriculum(r.records,await(await request("curriculum")).json())}catch(e){problem=e}
  if(current()){
-  records=merged;offset=0;stats();render();if(location.hash==="#captions"){captionPanel.open=true;captionPanel.scrollIntoView()}
+  records=applyVideoUpdates(merged);offset=0;stats();render();if(location.hash==="#captions"){captionPanel.open=true;captionPanel.scrollIntoView()}
   $("mappingSummary").textContent=problem?"Curriculum mapping unavailable; existing library remains available.": "994 curriculum delivery mappings; "+records.filter(r=>r.captured).length+" additional distinct captured Vimeo players for lesson-associated videos. "+records.length+" total entries. Existing direct MP4 and HLS references and original website icons retained.";
   const params=new URLSearchParams(location.search),watch=params.get("watch"),lessonVideo=params.get("lessonVideo");
   if(lessonVideo){const hit=records.find(x=>x.captured&&x.lessonCodes.includes(lessonVideo));if(hit)showPlayer(hit);else $("status").textContent="Captured lesson video unavailable.";}
