@@ -90,3 +90,5 @@ header{padding:12px 0}header h1{font-size:clamp(1.3rem,3vw,1.85rem)}header p:not
 .version-switch-status{font-size:.85rem;margin:.4rem 0}
 #question-display{background:#242629;color:#fff;border:1px solid #74777c;border-radius:.4rem;padding:.45rem;font:inherit;max-width:100%}
 @media(max-width:480px){.concept-card-actions{flex-wrap:wrap}.version-label{flex:1 0 100%;text-align:right}.question-display-toggle{min-height:44px}.question-navigation button{padding:.35rem .65rem;min-height:44px}}
+
+.tang-watch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}.tang-watch a{font-weight:650;border-radius:10px;color:inherit;padding:8px 12px;font-size:.92rem}.tang-watch a:first-child{background:#126350;color:white;text-decoration:none}.tang-watch a:focus-visible{outline:3px solid #edae42;outline-offset:3px}
