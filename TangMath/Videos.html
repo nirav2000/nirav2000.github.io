@@ -3,12 +3,44 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#172b2a;font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,40px)}a{color:#17685e}h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.045em;line-height:1.08;margin:.35em 0}h2{font-size:1.2rem}h3{font-size:1.04rem;margin:0;overflow-wrap:anywhere}p{margin:.5em 0 1em}button,input,select,.button{font:inherit;border:1px solid #cdd8d1;border-radius:10px;padding:.65em .9em;background:white;color:inherit}button,.button{cursor:pointer;display:inline-block;text-decoration:none}button:disabled{opacity:.5;cursor:default}.primary,button[aria-pressed=true]{background:#1b6559;border-color:#1b6559;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d89336;outline-offset:2px}section{background:white;border:1px solid #e0e5df;border-radius:16px;padding:clamp(14px,3vw,22px);margin:16px 0}.muted,small{color:#596862}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar>*{max-width:100%}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.stat{background:#eaf0eb;border-radius:14px;padding:12px 16px}.stat strong{display:block;font-size:clamp(22px,5vw,34px);line-height:1.2;font-variant-numeric:tabular-nums}.stat small{font-size:.85rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px}.card{border:1px solid #dce3dd;background:white;overflow:hidden;border-radius:14px;display:flex;flex-direction:column;min-width:0}.thumb{aspect-ratio:16/9;position:relative;display:block;background:#e5ece6;width:100%;padding:0;border:0;border-radius:0;overflow:hidden}.thumb img{display:block;width:100%;height:100%;object-fit:cover}.thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#123d35d9;color:white;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font-size:24px}.body{padding:14px;display:flex;flex:1;flex-direction:column;gap:10px}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{background:#edf2ed;color:#38564a;border-radius:6px;padding:3px 7px;font-size:.75rem}.actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.actions>*{font-size:.85rem;padding:8px 10px}.fav{margin-left:auto;min-width:43px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin-top:12px}.filters label{display:flex;flex-direction:column;font-size:.85rem;gap:4px}.filters select{width:100%;min-width:0}input[type=search]{width:100%;min-width:0}.paging{justify-content:space-between;margin:12px 0}details{font-size:.85rem;color:#596862;overflow-wrap:anywhere}summary{cursor:pointer}details pre{white-space:pre-wrap;overflow-wrap:anywhere}dialog{width:min(880px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid #ccd6cd;border-radius:16px;padding:18px;color:inherit}dialog::backdrop{background:#10241dcc}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black;border-radius:10px;margin:12px 0}dialog h2{margin:0;flex:1}#status{min-height:1.5em}[hidden]{display:none!important}@media(max-width:480px){.stat{padding:10px}.stat small{font-size:.72rem}.grid{gap:10px}.body{padding:12px}}
 #captions{border:1px solid #bed6ce;background:#f1f8f5;border-radius:14px;padding:15px;margin-bottom:20px;scroll-margin:10px}#captions summary{font-weight:750;color:#185f53;cursor:pointer}#captions input{display:block;box-sizing:border-box;width:100%;margin:10px 0}#captions [hidden]{display:none}.passage{padding:16px 0 6px;border-top:1px solid #ccded8}.passage .bar strong{flex:1 1 200px;overflow-wrap:anywhere}.passage button{font-size:.91rem}.passage mark{background:#ffe493}#scope{display:block;margin:8px 0}
-</style></head><body><main>
+#route[hidden],.guided #browse,.guided .stats,.guided main>p:not(.routeIntro),.guided main>h1,.guided #entry,.guided #intro,.guided main>section:has(#cloudSignIn:not([hidden]))~#route[hidden]{display:none}
+.guided main>section:has(#cloudSignOut:not([hidden])):not(#route){padding:8px 14px;font-size:.84rem}
+.guided main>section:has(#cloudSignOut:not([hidden]))>small{display:none}
+#route{padding:0;background:none;border:0;scroll-margin:8px}
+#route h2,#route h3{margin:.2em 0;line-height:1.18;overflow-wrap:anywhere}
+#route h2{font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.03em}
+#route .cap{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;font-weight:740;color:#216c5a}
+#route .layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(270px,1fr);gap:16px;align-items:start}
+#route .sheet{background:white;border-radius:16px;border:1px solid #d6e1de;padding:clamp(12px,2vw,22px);min-width:0}
+#route .watch{background:#e6f3ed;border-radius:10px;padding:12px 15px;margin:.8em 0}
+#route .watch p,#route .prompt p{margin:.3rem 0}
+#route button,#route a{font-size:.94rem;padding:.55em .75em}
+#route .clip{display:flex;align-items:center;text-align:left;gap:12px;width:100%;margin-top:6px;border-color:transparent}
+#route .clip:hover{background:#f0f6f2;color:#124235}
+#route .clip[aria-current=true]{background:#185f53;color:white}
+#route .clip[aria-current=true] small{color:#d8eee5}
+#route .clip>span{flex:1;min-width:0}
+#route small{display:block;line-height:1.45}
+#route progress{width:100%;accent-color:#237b62;height:10px}
+#route select{max-width:100%;min-width:0;width:100%;margin:8px 0}
+#route .prompt{margin-top:12px;padding:14px;background:#fff5d9;border-radius:12px}
+#route summary{cursor:pointer;font-weight:650}
+#route .prompt details{margin-top:10px}
+#route .finish{padding:20px;background:#eff7ef;border-radius:10px}
+#route .toolbar{justify-content:space-between;margin-bottom:12px}
+#route input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:#185f53}
+#route .pages{margin-top:12px}
+#route .pages a{font-size:.87rem;padding:5px 8px}
+#route .source{padding:.2em 0;display:inline-block;font-size:.84rem}
+#route .fine{font-size:.85rem}
+#route .linkrow{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:780px){#route .layout{display:flex;flex-direction:column}#route .sheet{width:100%}#route .clip{padding:9px}#route .toolbar{gap:4px}.guided main{padding:12px}.guided main>div.bar{font-size:.81rem}}
+.guided #mappingSummary,.guided #setup h2{display:none} .guided #setup{margin:6px 0}.guided #setup p{margin:0}.guided #setup #status{font-size:.8rem} #route [hidden]{display:none}</style></head><body><main>
 <div class="bar"><a href="index.html">← Tang Math Library</a><a href="Private-Files.html?v=1.5.0">PDFs & guides</a><a href="Lessons.html?v=1.5.0">Curriculum</a></div>
-<p class="muted"><small>Personal video collection · v1.7.1</small></p><h1>Video library</h1><p>Find a modelled lesson, teaching technique or getting-started guide.</p>
+<p class="muted"><small>Personal video collection · v1.8.0</small></p><h1>Video library</h1><a class="button primary" id="entry" href="Videos.html?v=1.8.0&guide=resume">Guided viewing · Number lines to decimals →</a><p>Find a modelled lesson, teaching technique or getting-started guide.</p>
 <div class="stats"><div class="stat"><strong id="total">0</strong><small>Videos</small></div><div class="stat"><strong id="vimeo">0</strong><small>Vimeo</small></div><div class="stat"><strong id="hls">0</strong><small>Tang-hosted</small></div></div>
 <section id="setup"><h2>Your private catalogue</h2><p id="mappingSummary" class="muted">994 delivery classifications imported: 810 MP4 and 184 HLS. All 810 tutorial videos use the tested MP4 filename convention (2 user-tested, 808 inferred). Original website icons are retained. No reusable HLS URLs have been supplied.</p><p id="intro">Your master video catalogue is stored in private Biz. Sign in using your App Monitor passkey.</p><div class="bar"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><p id="status" role="status" class="muted"></p><small>Video playback remains subject to your membership and the provider's permissions. Temporary signed stream URLs are not imported or stored.</small></section>
-<section id="browse" hidden><details id="captions"><summary>Search transcripts</summary>
+<section id="route" hidden></section><section id="browse" hidden><details id="captions"><summary>Search transcripts</summary>
 <p class="muted">Search spoken words across captioned videos. Grade, category and favourite filters below apply to all-video searches. Automatic captions can mishear maths.</p>
 <strong id="scope"></strong><button id="allClips" hidden>All transcripts</button>
 <input type="search" autocomplete="off" aria-label="Search spoken phrases" placeholder="Try “equal parts” or “number bond”" id="phrase">
@@ -86,7 +118,7 @@ function normalizeCSV(input){
  for(const row of rows){const get=n=>String(row[col(n)]||"").trim(),source=get("Tang URL"),player=get("Player URL"),title=get("Title"),hash=source.match(/^https:\/\/tangmath\.com\/videos\?v=([a-zA-Z0-9]+)$/)?.[1];if(!title||!hash||seen.has(hash)){rejected++;continue}
  const v=player.match(/^https:\/\/player\.vimeo\.com\/video\/(\d+)\?h=([a-zA-Z0-9]+)$/),t=/^https:\/\/tangmath\.com\/vaplayer\/[A-Za-z0-9_-]+\/?$/.test(player);
  const validPlayer=(v&&v[2]===hash)||t?player:"";let thumb="";try{const u=new URL(get("Thumbnail"));if(u.protocol==="https:"&&["i.vimeocdn.com","d2b7eicau8w16x.cloudfront.net"].includes(u.hostname)&&!u.username&&!u.password)thumb=get("Thumbnail")}catch{}
- seen.add(hash);out.push({captionPlayer:get("Caption player ID"),id:hash,title,grade:get("Grade"),category:get("Category (inferred)"),duration:get("Duration (minutes)"),date:get("Publication date"),sourceDate:get("Source date"),source,player:validPlayer,type:validPlayer?(v?"Vimeo":"Tang player"):"Official link",thumb,captions:get("Captions listed"),review:get("Metadata review"),raw:get("Raw metadata"),lesson:get("Tang lesson ID")});
+ seen.add(hash);out.push({libraryIndex:Number(get("index")),captionPlayer:get("Caption player ID"),id:hash,title,grade:get("Grade"),category:get("Category (inferred)"),duration:get("Duration (minutes)"),date:get("Publication date"),sourceDate:get("Source date"),source,player:validPlayer,type:validPlayer?(v?"Vimeo":"Tang player"):"Official link",thumb,captions:get("Captions listed"),review:get("Metadata review"),raw:get("Raw metadata"),lesson:get("Tang lesson ID")});
  }if(!out.length)throw Error("No valid catalogue records");return {records:out,rejected}
 }
 const $=id=>document.getElementById(id),KEY="tang-personal-video-catalogue-v1",FAV=KEY+"-favourites",PAGE=36;
@@ -284,7 +316,182 @@ $("allClips").onclick=()=>viewTranscript(null);
 $("cuePrev").onclick=()=>{searchCaptions(cueOffset-20);phrase.scrollIntoView()};
 $("cueNext").onclick=()=>{searchCaptions(cueOffset+20);phrase.scrollIntoView()};
 
+const TOPIC_LABELS={"10": "Multi-step problems", "11": "Long multiplication", "12": "Mental multiplication and division", "13": "Short division with remainders", "14": "What a remainder means", "15": "Multiples and common multiples", "16": "Factors and factor pairs", "17": "The two clocks", "18": "Time across midnight", "19": "Reading timetables", "20": "Bar charts", "22": "Equivalent fractions", "23": "Simplifying fractions", "24": "Comparing fractions", "25": "Mixed and improper fractions", "26": "Fractions of amounts", "27": "Lines of symmetry", "28": "Completing mirror images", "30": "Plotting coordinates", "31": "Translating shapes", "32": "Reflecting shapes", "33": "Decimal place value", "34": "Comparing decimals", "35": "Writing decimals as fractions", "36": "Rounding decimals", "37": "Adding and subtracting decimals", "38": "Solving decimal problems", "39": "Rounding in real situations", "40": "Reading decimal scales", "41": "Scaling decimals", "42": "Understanding percentages", "43": "Fractions, decimals and percentages", "44": "Percentages of amounts", "45": "Discounts and mixed problems", "01": "Reading and writing big numbers", "02": "Rounding whole numbers", "03": "Negative numbers and zero", "04": "Scaling by 10, 100 and 1,000", "06": "Place value in problems", "07": "Column addition and subtraction", "08": "Mental addition and subtraction", "09": "Estimating and checking"};
+// Ordered references only. Resolve the private players after the catalogue unlocks.
+const course=[["Number lines and useful splits", "A number bond is a whole split into parts. Draw one line and mark where each part ends.", "How would you jump from 48 to 75 in two jumps, stopping on a multiple of ten?", "Jump 2 to 50 and 25 to 75. The two jumps still total 27. Ask for a different stopping point.", [["2120", "Read the gaps on a number line", "A jump from 6 to 10 has length 4. Count the gaps, then check by subtraction.", ["03", "40"], 0, 0, 195], ["2121", "Split 9 to reach the next ten", "Pause at 12 + 9. How much of the 9 gets you to 20? What is left?", ["08"], 0, 80, 168], ["3001", "Name a number in tens and ones", "Tang calls these number nicknames. Six tens and two ones is another way to say 62.", ["01", "06"], 0, 0, 121], ["3003", "Put the tens together first", "For 28 + 14, combine 20 and 10, then 8 and 4. Where does the extra ten come from?", ["08", "07"], 0, 0, 72]]], ["From two digits to six", "The number of digits changes. The exchange rate stays the same. Ten of one unit make one of the next.", "How would you make 729 + 21 easier? Why can you move one?", "729 + 21 = 730 + 20 = 750. One part gains exactly what the other loses. Ask whether 728 + 22 also works.", [["3013", "Add 427 and 299", "Watch the regrouping. Then try your own shortcut by moving 1 from 427 to 299.", ["07", "08"], 0, 70, 137], ["4078", "Follow 45,999 + 87,614 down the columns", "Each carried 1 has a unit. Ask which one before writing it. Check the total against 46,000 + 88,000.", ["07", "09"], 0, 0, 248], ["4074", "Read a seven-digit number", "In 4,060,305, what does the 6 count? Which zero keeps the thousands place open?", ["01", "06"], 0, 0, 184], ["4076", "Estimate with two endpoints", "Place 177,332 between two multiples of 100,000. Find the halfway point before rounding.", ["02", "09"], 0, 110, 229]]], ["Subtraction and the gap", "You can rename one number without changing it, or shift both endpoints and keep their distance.", "Compare 729 + 21 with 729 − 21. Which way should the 729 move if the 21 becomes 20?", "For addition move up to 730. For subtraction move down to 728. Check that 728 − 20 = 708 and 708 + 21 = 729.", [["p85", "Why 80 + 3 is awkward for 83 − 27", "Greg asks for a better split. Look for 70 + 13 and explain why the whole stays 83.", ["08", "07"], 1776, 1845, 7288], ["3002", "Turn a ten into ten ones", "Practise the move on its own. Say 71 as 60 + 11 before subtracting anything.", ["01", "07"], 0, 0, 115], ["3015", "Exchange across two columns", "Track what happens to the hundreds, tens and ones. Add the new parts to check the original number.", ["07"], 0, 0, 227], ["4079", "Subtract larger numbers in columns", "Cover the answer. Name the place from which the next exchange must come.", ["07"], 0, 0, 154], ["p24", "Slide both endpoints together", "Picture a fixed-length strip on a number line. Moving both ends by one leaves the gap unchanged.", ["08"], 6150, 6274, 7440]]], ["Multiplication in pieces", "Every row in long multiplication records a group of partial products. Draw a rectangle first.", "Explain 23 × 14 without starting with columns. Why is the second row worth 230?", "14 groups are 10 groups and 4 groups. 230 + 92 = 322. The 1 in 14 represents ten.", [["3108", "Split 12 in 7 × 12", "One factor stays 7. Each part of 12 must be multiplied by that same 7.", ["12", "11"], 0, 0, 70], ["p140", "Double one factor and halve the other", "Greg rearranges four groups of seven into two groups of fourteen. Use the same move twice on 25 × 36.", ["12"], 4050, 4085, 8580], ["4041", "See four products in a rectangle", "Label the widths and heights first. Cover one corner and ask what would be missing.", ["11"], 0, 0, 149], ["4042", "Replace the rectangle with number bonds", "For 13 × 54, compare splitting 13 into 10 + 3 with splitting 54 into 50 + 4.", ["11", "12"], 0, 0, 114], ["5017", "Connect the parts to long multiplication", "Point to the tens row. Explain its value before writing a placeholder zero.", ["11"], 0, 0, 274]]], ["Choose parts that divide exactly", "A split that works for addition can be awkward for division. Choose multiples of the divisor.", "How would you divide 96 by 4 using two different splits?", "80 + 16 gives 20 + 4. Another split is 40 + 56, giving 10 + 14. Both give 24.", [["p153", "How Greg chooses a split for 91 ÷ 7", "First ask what numbers divide easily by 7. Then choose 70 and 21.", ["12", "15"], 1340, 1393, 2220], ["3112", "Follow 64 ÷ 4 through three splits", "Pause at 60 + 4, then 50 + 14. Why might 40 + 24 be easier? Notice that 60 + 4 also works.", ["12"], 0, 0, 109], ["4049", "Find a large multiple on an area model", "For 752 ÷ 8, try 720 + 32. Explain what the two widths tell you.", ["12", "13"], 0, 0, 270], ["5009", "Write the same idea vertically", "For 5,976 ÷ 4, start with a multiple of 4,000. Track what remains after each share.", ["13"], 0, 0, 195]]], ["Remainders and checking", "A remainder has a unit. Decide what to do with it by rereading the question.", "1,234 children travel in cars with four child seats each. How many cars are needed?", "1,234 = 4 × 308 + 2. There are 308 full cars and 2 children still need seats, so 309 cars. Why is the zero in 308 essential?", [["4067", "Record partial quotients and a remainder", "For 798 ÷ 5, check by multiplying the quotient by 5 and adding the remainder. Compare this with short division on paper.", ["13"], 0, 0, 237], ["4070", "Decide what the leftover means", "For 373 objects shared among three groups, distinguish the number in each group from the number left.", ["14"], 0, 0, 114], ["4021", "Choose the operations in a two-step problem", "Draw the known quantities. Label what the first answer measures before using it in the second step.", ["10"], 0, 0, 204]]], ["Factors, multiples and equal parts", "A factor divides a whole exactly. A common multiple gives two quantities a shared counting unit.", "Find every factor pair of 24. Then find the first positive common multiple of 6 and 8.", "1 × 24, 2 × 12, 3 × 8 and 4 × 6. Both lists of multiples first meet at 24. Ask why the search for pairs can stop.", [["4062", "Organise factor pairs", "Work up from 1 and watch when the pair order reverses.", ["16"], 0, 0, 273], ["4059", "Find where two lists meet", "Mark the multiples of each number on the same line. Save this idea for unlike denominators.", ["15"], 0, 0, 139]]], ["Fractions start with the whole", "Keep one whole visible. The denominator names the equal pieces and the numerator counts them.", "Can half of one strip be longer than three quarters of another? Show it.", "Yes. Half of 12 cm is 6 cm. Three quarters of 4 cm is 3 cm. Comparing the fractions alone assumes the same whole.", [["p115", "Fold a sheet into equal parts", "Get a sheet of paper. Try two different folds that both produce halves. Open it and identify the whole.", ["22"], 70, 169, 3322], ["3077", "Decide which parts are equal", "Compare the areas of the parts before counting them. What would make a drawing misleading?", ["22"], 0, 0, 104], ["3084", "Keep the same point on a number line", "Fold the halves again. Show why 1/2 and 2/4 land in the same place.", ["22"], 0, 0, 120], ["4084", "Simplify by grouping pieces", "Four eighths become one half. Trace where the internal boundaries disappear.", ["23"], 0, 0, 238], ["4089", "Compare using a halfway mark", "Put 7/12 and 1/3 on opposite sides of 1/2. Explain the comparison before calculating.", ["24"], 0, 0, 145]]], ["Mixed numbers and fraction operations", "The exchange you used for tens works here too. One whole can be renamed as thirds, fifths or any equal unit.", "Can you solve 4⅕ − 2⅘ without converting both numbers to improper fractions?", "Rename 4⅕ as 3 and 6 fifths. Subtract 2 and 4 fifths to leave 1 and 2 fifths. Ask where the five extra fifths came from.", [["4086", "Make wholes from fractional parts", "Group enough equal pieces for one whole. What do the leftover pieces represent?", ["25"], 0, 0, 114], ["4087", "Undo the grouping", "Count all of the pieces again. Explain how the same number can have two names.", ["25"], 0, 0, 125], ["p28", "Exchange a whole when subtracting", "Listen for the question about having enough thirds. Compare one whole becoming three thirds with one ten becoming ten ones.", ["25", "07"], 547, 644, 2773], ["4103", "Work with mixed numbers", "Look for a whole hiding in the fractional parts and decide when to regroup.", ["25"], 0, 0, 115], ["5052", "Find three fifths of 75", "Find one fifth first. Explain why the calculation starts with division and ends with multiplication.", ["26"], 0, 0, 77], ["5073", "Count how many halves fit in nine", "Mark the half-unit jumps. Connect counting groups here to the earlier whole-number division.", ["26"], 0, 0, 97]]], ["Decimals are fractional units", "A decimal point locates the ones. Use the same exchange rule in both directions.", "Which is greater, 0.6 or 0.57? Show it with hundredths and with a number line.", "0.6 is 60 hundredths, three more than 57 hundredths. A trailing zero changes the way we write the amount, not the amount.", [["4117", "Build ones, tenths and hundredths", "Keep the same unit disc as one. How many hundredths can replace a tenth?", ["33"], 0, 0, 103], ["4116", "Read decimals as fractions", "Read 0.9 aloud as nine tenths. Show two different fraction names for it.", ["35"], 0, 0, 137], ["4120", "Put decimals on a scale", "Count equal intervals between marked values. Place 0.3, 0.6 and 0.87 before revealing the answer.", ["40", "34"], 0, 0, 188], ["5098", "Order decimals with different lengths", "Compare ones, then tenths, then hundredths. Rename using a common unit if necessary.", ["34"], 0, 0, 193], ["5096", "Round using the midpoint", "Find the tenths immediately below and above 4.81. Then return to the halfway rule for large whole numbers.", ["36", "39"], 0, 0, 182]]], ["Calculate with decimals", "Line up the units you are combining. Use estimation and money to check that the answer makes sense.", "You have £10 and spend £3.75 and £2.60. How much is left? How can you check?", "£3.75 + £2.60 = £6.35. The change is £3.65. Add the change to the cost to recover £10.", [["5099", "Add with discs and bonds", "Look for ten smaller units that can be renamed as one larger unit.", ["37"], 0, 0, 121], ["5101", "Exchange when subtracting decimals", "Compare an exchange of one tenth for ten hundredths with the earlier exchange of a whole for thirds.", ["37"], 0, 0, 172], ["5102", "Record both methods in columns", "Write £3.7 as £3.70 and explain why the zeros help when adding £2.65.", ["37", "38"], 0, 0, 155], ["5113", "Compare digit values across places", "Move a digit one place to the left. What multiplies by ten? Try 0.45 × 10, then × 100.", ["41", "04"], 0, 0, 134], ["5109", "Use number bonds again for 9.48", "Rename the amount in hundredths. Choose convenient parts just as you did for 64 ÷ 4.", ["41"], 0, 0, 89]]], ["From hundredths to percentages", "Use the earlier fraction methods to build percentages. The final shop problem is for you to practise together.", "A £60 game is reduced by 25%. What is the discount, and what is the price you pay?", "25% = 25/100 = 1/4. One quarter of £60 is £15. Subtract that part to get £45. Check that £45 is three quarters of £60.", [["4115", "Connect fractions to decimal notation", "Write 1/4 as 25/100 and then 0.25. Supply the percentage name together.", ["42", "43"], 0, 0, 135], ["p95", "What amount is 100%?", "Greg considers 24 relative to 6. Decide which number represents one whole before naming a percentage.", ["42", "43"], 1867, 1905, 7440], ["5051", "Apply the fraction-of-an-amount method", "Use this method for discounts. First rewrite a benchmark percentage as a fraction, then find the amount removed.", ["44", "45"], 0, 0, 102]]]];
+const guideParams=new URLSearchParams(location.search);
+const guideMode=guideParams.get("guide");
+if(guideMode){document.body.classList.add("guided");document.title="Guided viewing · Tang Math"}
+const guideHost=$("route");
+let guideFrame,guideIndex=0,guideList=[],guideSaved={},guideKey,guideTopic,guideClock=0,guideEnded=false;
+const guideOrigin="https://player.vimeo.com";
+const guideAll=course.flatMap(([title,idea,question,answer,items],chapter)=>items.map(([id,name,note,topics,start,end,length],number)=>({id,name,note,topics,start,end,length,chapter,number})));
+const extraClips=[{"id": "3125", "topics": ["17"], "name": "Read an analogue clock", "note": "Count five minutes between adjacent numbers. Then write the same time using the 24-hour clock.", "start": 0, "end": 0, "length": 137, "chapter": 0}, {"id": "3130", "topics": ["18", "19"], "name": "Split elapsed time at the hour", "note": "Practise bridging an hour. On your worksheet, use midnight or the next departure as the boundary.", "start": 0, "end": 0, "length": 138, "chapter": 0}, {"id": "3122", "topics": ["20"], "name": "Check the scale on a bar chart", "note": "Find the value of a single interval before comparing any bars.", "start": 0, "end": 0, "length": 244, "chapter": 0}, {"id": "4135", "topics": ["27", "28"], "name": "Identify the mirror line", "note": "Imagine folding along the line. Check that matching points are equally far from the fold.", "start": 0, "end": 0, "length": 127, "chapter": 0}, {"id": "5129", "topics": ["30", "32"], "name": "Locate points using coordinates", "note": "Read the horizontal coordinate first. Mark each vertex before starting a reflection.", "start": 0, "end": 0, "length": 161, "chapter": 0}, {"id": "5130", "topics": ["31"], "name": "Move between points", "note": "Give one horizontal and one vertical instruction. Use the same move for every vertex.", "start": 0, "end": 0, "length": 201, "chapter": 0}];
+const guideTime=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const bookLink=id=>"/MathsConceptsDictionary/#topic="+id;
+const guideUrl=(value,id="")=>"Videos.html?v=1.8.0&guide="+value+(id?"&topic="+id:"");
+const guideLink=(label,url)=>{const a=E("a",label,"button");a.href=url;return a};
+function guideStore(){
+ try{localStorage.setItem(guideKey,JSON.stringify(guideSaved))}catch{const el=$("saveNote");if(el)el.textContent="Progress is only available until this tab closes."}
+}
+function guideClear(){
+ guideFrame?.remove();guideFrame=null;guideList=[];guideSaved={};guideHost.replaceChildren();guideHost.hidden=true;
+}
+function guideStart(){
+ if(!guideMode)return;
+ guideClear();
+ guideTopic=guideParams.get("topic");
+ const available=guideTopic?[...guideAll,...extraClips]:guideAll;
+ if(!available.some(c=>c.topics.includes(guideTopic)))guideTopic=null;
+ guideKey="tang-watch-v1-"+(guideTopic||"course");
+ try{guideSaved=JSON.parse(localStorage.getItem(guideKey))||{}}catch{}
+ if(!Array.isArray(guideSaved.done))guideSaved={done:[],auto:true};
+ guideList=(guideTopic?available:guideAll).filter(c=>!guideTopic||c.topics.includes(guideTopic)).map(c=>({...c,
+  rec:c.id.startsWith("p")?records.find(r=>r.libraryIndex===Number(c.id.slice(1))&&r.category==="Teacher PD"):records.find(r=>r.captured&&r.lessonCodes.includes("g"+c.id[0]+"l"+c.id.slice(1)))}));
+ const at=guideList.findIndex(c=>c.id===guideSaved.at);
+ guideHost.hidden=false;
+ guideOpen(guideMode==="start"?0:Math.max(0,at),false,true);
+}
+function guideMessage(method,value){
+ guideFrame?.contentWindow?.postMessage(JSON.stringify({method,value}),guideOrigin);
+}
+function guideDone(){
+ if(guideEnded)return;
+ guideEnded=true;
+ const c=guideList[guideIndex];
+ if(!guideSaved.done.includes(c.id))guideSaved.done.push(c.id);
+ guideSaved.time=0;guideStore();
+ if(guideSaved.auto&&guideIndex+1<guideList.length&&(guideTopic||guideList[guideIndex+1].chapter===c.chapter)){
+  guideOpen(guideIndex+1,true);return;
+ }
+ guideFrame?.remove();guideFrame=null;
+ const stage=$("watchStage");
+ stage.className="finish";
+ stage.replaceChildren(E("strong",guideIndex===guideList.length-1?"Viewing complete":"Clip complete"),E("p","Try the question together before moving on."),button("Replay",()=>guideOpen(guideIndex,true)));
+ if($("guideCheck"))$("guideCheck").open=true;else stage.querySelector("p").textContent="Try the linked worksheet independently.";
+ guideProgress();
+}
+function guideProgress(){
+ const count=guideList.filter(x=>guideSaved.done.includes(x.id)).length;
+ $("watched").textContent=count+" of "+guideList.length+" watched";
+ $("watchMeter").value=count;
+ for(const b of guideHost.querySelectorAll("[data-check]"))b.textContent=guideSaved.done.includes(b.dataset.check)?"✓":b.dataset.n;
+}
+window.addEventListener("message",ev=>{
+ if(!guideFrame||ev.origin!==guideOrigin||ev.source!==guideFrame.contentWindow||!cloud.isReady())return;
+ let data=ev.data;
+ if(typeof data==="string")try{data=JSON.parse(data)}catch{return}
+ const c=guideList[guideIndex];
+ if(data?.event==="ready"||data?.method==="ping"){
+  for(const name of ["timeupdate","ended","error"])guideMessage("addEventListener",name);
+  if(guideClock>0)guideMessage("setCurrentTime",guideClock);
+ }
+ if(data?.event==="error")$("guideHint").textContent="Playback unavailable here. Try the standalone link or choose Next.";
+ if(data?.event==="ended"){guideDone();return}
+ if(data?.event!=="timeupdate")return;
+ const now=Number(data.data?.seconds);
+ if(!Number.isFinite(now)||now<c.start-1)return;
+ if(c.end&&now>=c.end){guideMessage("pause");guideDone();return}
+ if(Math.abs(now-(guideSaved.time||0))>=4){guideSaved.time=Math.floor(now);guideStore()}
+});
+function guideOpen(i,play=false,restore=false){
+ if(i<0||i>=guideList.length||!cloud.isReady())return;
+ guideFrame?.remove();guideFrame=null;guideEnded=false;
+ guideIndex=i;
+ const c=guideList[i],[title,idea,question,answer]=course[c.chapter],rec=c.rec;
+ const inGroup=guideTopic?guideList:guideList.filter(x=>x.chapter===c.chapter);
+ const saved=restore&&guideSaved.at===c.id?Number(guideSaved.time)||0:0;
+ guideClock=saved>c.start&&saved<(c.end||c.length)-2?saved:c.start;
+ guideSaved.at=c.id;guideSaved.time=guideClock;guideStore();
+ guideHost.replaceChildren();
+ const bar=E("div",undefined,"bar toolbar"),label=E("div");
+ label.append(E("div",guideTopic?"Year 5  /  Worksheet "+guideTopic:"Guided viewing  /  "+(c.chapter+1)+" of "+course.length,"cap"),E("h2",guideTopic?TOPIC_LABELS[guideTopic]:title));
+ bar.append(label,guideTopic?guideLink("Full pathway",guideUrl("resume")):guideLink("All videos","Videos.html?v=1.8.0"));
+ const layout=E("div",undefined,"layout"),main=E("div",undefined,"sheet"),right=E("div",undefined,"sheet");
+ guideHost.append(bar,layout);layout.append(main,right);
+ const meta=c.id.startsWith("p")?"Parent workshop · "+guideTime(c.start)+"–"+guideTime(c.end):"Worked example · about "+guideTime(c.length);
+ main.append(E("div",meta,"cap"),E("h3",c.name));
+ const stage=E("div");stage.id="watchStage";main.append(stage);
+ const hint=E("small");hint.id="guideHint";
+ if(rec?.type==="Vimeo"&&videoId(rec)){
+  const src=new URL(rec.player);
+  src.searchParams.set("dnt","1");src.searchParams.set("playsinline","1");
+  if(play)src.searchParams.set("autoplay","1");
+  src.hash="t="+guideClock+"s";
+  const frame=guideFrame=E("iframe");frame.title=c.name;frame.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";frame.allowFullscreen=true;frame.referrerPolicy="no-referrer";
+  frame.onload=()=>{if(frame===guideFrame)guideMessage("ping")};
+  frame.src=src.href;stage.append(frame);
+  hint.textContent=(guideClock>c.start?"Resume at "+guideTime(guideClock)+". ":"")+(c.end?"Watch to "+guideTime(c.end)+". ":"")+"Press play if your browser pauses.";
+ }else{hint.textContent="This video is unavailable. Reload the private catalogue or continue to the next step."}
+ main.append(hint);
+ const focus=E("div",undefined,"watch");focus.append(E("strong","Watch for"),E("p",c.note));main.append(focus);
+ const controls=E("div",undefined,"bar"),prev=button("← Back",()=>guideOpen(i-1,true)),nextC=guideList[i+1];
+ prev.disabled=!i;
+ controls.append(prev,button("Replay",()=>guideOpen(i,true)));
+ if(nextC)controls.append(button(guideTopic||nextC.chapter===c.chapter?"Next clip →":"Next group →",()=>guideOpen(i+1,true),"primary"));
+ else controls.append(button("Finish",guideDone,"primary"));
+ const auto=E("label",undefined,"fine"),box=E("input");box.type="checkbox";box.checked=!!guideSaved.auto;box.onchange=()=>{guideSaved.auto=box.checked;guideStore()};
+ auto.append(box,guideTopic?" Play next clip":" Play next in group");controls.append(auto);main.append(controls);
+ if(rec?.type==="Vimeo"&&videoId(rec))main.append(link("Open full recording ↗",rec.player+"#t="+c.start+"s","source"));
+ const sheetPrompts={
+ "03":["Draw the line from −4 to 3. How far is it?","Four steps to zero and three more make seven. This clip teaches the intervals."],
+ "04":["What does the 6 in 6, 60 and 600 count?","Six ones, six tens and six hundreds. Each move left makes its value ten times as large."],
+ "08":["Compare 729 + 21 and 729 − 21. Make the 21 into 20 in both.","For addition move 1 to the other addend, giving 730 + 20. For subtraction slide both numbers down by 1, giving 728 − 20."],
+ "09":["Estimate 45,999 + 87,614 to the nearest thousand before adding.","46,000 + 88,000 = 134,000. The exact answer, 133,613, is close and slightly smaller."],
+ "10":["A has 21 more than B. B has 34. How many altogether?","A has 55. The total is 55 + 34 = 89."],
+ "12":["Can you solve 25 × 36 without long multiplication?","Double 25 and halve 36 to make 50 × 18. Repeat to reach 100 × 9 = 900."],
+ "14":["How many four-seat cars are needed for 17 people?","Four full cars leave one person, so five cars are needed."],
+ "15":["Where do the multiples of 4 and 6 first meet above 0?","12 is both 3 × 4 and 2 × 6."],
+ "16":["How do you know you found every factor pair of 24?","1 × 24, 2 × 12, 3 × 8 and 4 × 6. Testing 5 adds none and 6 repeats a pair."],
+ "22":["How can 1/2 and 4/8 cover the same length?","Start with equal strips. Split each half into four equal parts to see eight parts in the whole."],
+ "23":["Simplify 12/18 and explain why the amount stays fixed.","Group the pieces in sixes. Twelve pieces make two groups and eighteen make three. You have 2/3."],
+ "24":["Which is larger, 4/9 or 5/8?","4/9 is below half and 5/8 is above half."],
+ "26":["Find three fifths of 45.","One fifth is 9. Three fifths are 27."],
+ "33":["How many hundredths are in 1.4?","140. One whole contributes 100 hundredths and four tenths contribute 40."],
+ "35":["Describe 0.75 using two different fraction names.","75/100 and 3/4 are the same amount."],
+ "36":["Round 4.81 to a tenth. Where is the midpoint?","4.85 is halfway between 4.8 and 4.9. The answer is 4.8."],
+ "39":["A journey measures 3.87 km. Estimate the distance to a tenth.","3.9 km, because 3.87 is beyond the midpoint 3.85."],
+ "40":["Five equal gaps separate 0.3 and 0.8. How big is each gap?","The difference is 0.5, so each of five gaps is 0.1."],
+ "41":["What is 0.45 × 100? What does the 4 count now?","45. Four tenths become four tens."],
+ "42":["If 6 is the whole, what percentage is 3?","3 is half the whole. That is 50 out of every 100, or 50%."],
+ "43":["Write three quarters as hundredths, a decimal and a percentage.","75/100 = 0.75 = 75%."],
+ "44":["What is 25% of 36?","25% is one quarter. Divide 36 by 4 to get 9."]
+ };
+ const [ask,reason]=sheetPrompts[guideTopic]||[question,answer];
+ const check=E("details",undefined,"prompt");check.id="guideCheck";
+ const reveal=E("details");reveal.append(E("summary","Show reasoning"),E("p",reason));
+ check.append(E("summary","Try together without hints"),E("p",ask),reveal);if(!extraClips.some(x=>x.id===c.id))main.append(check);else check.hidden=true;
+ const pages=E("div",undefined,"pages"),links=E("div",undefined,"linkrow");
+ pages.append(E("strong","Year 5 holiday booklet"),links);
+ for(const id of guideTopic?[guideTopic]:c.topics){
+  const a=guideLink(id+" · "+TOPIC_LABELS[id]+" · pp. "+(3+2*Number(id))+"–"+(4+2*Number(id)),bookLink(id));
+  a.target="_blank";a.rel="noopener";links.append(a)
+ }
+ pages.append(E("small","Opens the prerequisite check. Try side A, then cover it for side B. Revisit after 1, 7 and 30 days."));main.append(pages);
+ const progress=E("strong");progress.id="watched";const meter=E("progress");meter.id="watchMeter";meter.max=guideList.length;meter.setAttribute("aria-label","Watched clips");
+ right.append(progress,meter);
+ if(!guideTopic){
+  const menu=E("select");menu.setAttribute("aria-label","Choose a group");
+  course.forEach(([name],k)=>menu.add(new Option((k+1)+". "+name,k,false,k===c.chapter)));
+  menu.onchange=()=>guideOpen(guideList.findIndex(x=>x.chapter===Number(menu.value)));
+  right.append(menu);
+ }else right.append(E("p","These clips support the worksheet. Some teach a prerequisite rather than the full method."));
+ right.append(E("p",extraClips.some(x=>x.id===c.id)?"Watch once. Then cover the example and try a fresh question on paper.":idea),E("div",inGroup.length+" clips · about "+Math.round(inGroup.reduce((s,x)=>s+(x.end||x.length)-x.start,0)/60)+" min","cap"));
+ inGroup.forEach((x,k)=>{
+  const b=button("",()=>guideOpen(guideList.indexOf(x),true),"clip"),n=E("b"),name=E("span",x.name);
+  n.dataset.check=x.id;n.dataset.n=k+1;
+  name.append(E("small",(x.end?"Workshop":"Example")+" · "+guideTime((x.end||x.length)-x.start)));
+  b.append(n,name);b.setAttribute("aria-current",String(x===c));right.append(b)
+ });
+ const save=E("small","Progress stays in this browser. Watching a clip does not mark a maths skill mastered.");save.id="saveNote";right.append(save);
+ if(!guideTopic&&course[c.chapter+1])right.append(E("p","Up next · "+course[c.chapter+1][0],"fine"));
+ if(guideTopic)right.append(guideLink("Return to topic "+guideTopic,bookLink(guideTopic)));
+ guideProgress();
+ if(!play||guideHost.getBoundingClientRect().top< -60)guideHost.scrollIntoView({block:"start"});
+}
+
 function clearPrivateVideos(){
+ guideClear();
  lockCaptions();
  releaseImages();
  if($("player").open)$("player").close();
@@ -297,7 +504,7 @@ const cloud=window.TangPrivateCloud?.mount({message:$("status"),signIn:$("cloudS
  let merged=r.records,problem=null;
  try{merged=mergeCurriculum(r.records,await(await request("curriculum")).json())}catch(e){problem=e}
  if(current()){
-  records=applyVideoUpdates(merged);offset=0;stats();render();if(location.hash==="#captions"){captionPanel.open=true;captionPanel.scrollIntoView()}
+  records=applyVideoUpdates(merged);offset=0;stats();if(guideMode){guideStart();return}render();if(location.hash==="#captions"){captionPanel.open=true;captionPanel.scrollIntoView()}
   $("mappingSummary").textContent=problem?"Curriculum mapping unavailable; existing library remains available.": "994 curriculum delivery mappings; "+records.filter(r=>r.captured).length+" additional distinct captured Vimeo players for lesson-associated videos. "+records.length+" total entries. Existing direct MP4 and HLS references and original website icons retained.";
   const params=new URLSearchParams(location.search),watch=params.get("watch"),lessonVideo=params.get("lessonVideo");
   if(lessonVideo){const hit=records.find(x=>x.captured&&x.lessonCodes.includes(lessonVideo));if(hit)showPlayer(hit);else $("status").textContent="Captured lesson video unavailable.";}
