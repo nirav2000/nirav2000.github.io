@@ -35,9 +35,9 @@
 #route .fine{font-size:.85rem}
 #route .linkrow{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:780px){#route .layout{display:flex;flex-direction:column}#route .sheet{width:100%}#route .clip{padding:9px}#route .toolbar{gap:4px}.guided main{padding:12px}.guided main>div.bar{font-size:.81rem}}
-.guided #mappingSummary,.guided #setup h2{display:none} .guided #setup{margin:6px 0}.guided #setup p{margin:0}.guided #setup #status{font-size:.8rem} #route [hidden]{display:none}</style></head><body><main>
+.guided #mappingSummary,.guided #setup h2{display:none} .guided #setup{margin:6px 0}.guided #setup p{margin:0}.guided #setup #status{font-size:.8rem} #route [hidden]{display:none}#route .activity-active{background:#fff3cd;border:2px solid #be841e;padding:14px;border-radius:12px;margin:12px 0} #route .cpa-part{margin:.7rem 0;padding-left:10px;border-left:3px solid #8bbb9e} #route .cpa-part p{margin:.2rem 0} #route .toolbar .bar{flex-wrap:wrap}</style></head><body><main>
 <div class="bar"><a href="index.html">← Tang Math Library</a><a href="Private-Files.html?v=1.5.0">PDFs & guides</a><a href="Lessons.html?v=1.5.0">Curriculum</a></div>
-<p class="muted"><small>Personal video collection · v1.8.0</small></p><h1>Video library</h1><a class="button primary" id="entry" href="Videos.html?v=1.8.0&guide=resume">Guided viewing · Number lines to decimals →</a><p>Find a modelled lesson, teaching technique or getting-started guide.</p>
+<p class="muted"><small>Personal video collection · v1.8.1</small></p><h1>Video library</h1><a class="button primary" id="entry" href="Videos.html?v=1.8.1&guide=resume">Guided viewing · Number lines to decimals →</a><p>Find a modelled lesson, teaching technique or getting-started guide.</p>
 <div class="stats"><div class="stat"><strong id="total">0</strong><small>Videos</small></div><div class="stat"><strong id="vimeo">0</strong><small>Vimeo</small></div><div class="stat"><strong id="hls">0</strong><small>Tang-hosted</small></div></div>
 <section id="setup"><h2>Your private catalogue</h2><p id="mappingSummary" class="muted">994 delivery classifications imported: 810 MP4 and 184 HLS. All 810 tutorial videos use the tested MP4 filename convention (2 user-tested, 808 inferred). Original website icons are retained. No reusable HLS URLs have been supplied.</p><p id="intro">Your master video catalogue is stored in private Biz. Sign in using your App Monitor passkey.</p><div class="bar"><button class="primary" id="cloudSignIn">Sign in with App Monitor passkey</button><button id="cloudSignOut" hidden>Sign out</button><button id="cloudReload" hidden>Reload private catalogue</button></div><p id="status" role="status" class="muted"></p><small>Video playback remains subject to your membership and the provider's permissions. Temporary signed stream URLs are not imported or stored.</small></section>
 <section id="route" hidden></section><section id="browse" hidden><details id="captions"><summary>Search transcripts</summary>
@@ -48,7 +48,7 @@
 <p class="muted">Independent resource organiser. Categories are inferred from the extracted catalogue. Any uncertain metadata is marked for review. <a href="Video-URLs.html">Advanced media capture</a> · <a href="Video-Finder.html">Video Finder</a> · <a href="Video-Archive.html">Video archive &amp; storage costs</a>.</p>
 </main><dialog id="player"><div class="bar"><h2 id="playerTitle"></h2><button id="close">Close</button></div><div id="embed"></div><p id="playerNote" class="muted"></p><div class="bar" id="playerLinks"></div></dialog>
 <script src="https://nirav2000.github.io/Apps/apps-passkey-auth.js"></script>
-<script src="private-cloud.js?v=1.5.0"></script>
+<script src="private-cloud.js?v=1.5.1"></script>
 <script src="indexed-resources.js?v=1.7.2"></script>
 <script>
 "use strict";
@@ -323,19 +323,133 @@ const guideParams=new URLSearchParams(location.search);
 const guideMode=guideParams.get("guide");
 if(guideMode){document.body.classList.add("guided");document.title="Guided viewing · Tang Math"}
 const guideHost=$("route");
-let guideFrame,guideIndex=0,guideList=[],guideSaved={},guideKey,guideTopic,guideClock=0,guideEnded=false;
+let guideSubscribed=false,guideFrame,guideIndex=0,guideList=[],guideTopic,guideClock=0,guideEnded=false;
 const guideOrigin="https://player.vimeo.com";
 const guideAll=course.flatMap(([title,idea,question,answer,items],chapter)=>items.map(([id,name,note,topics,start,end,length],number)=>({id,name,note,topics,start,end,length,chapter,number})));
 const extraClips=[{"id": "3125", "topics": ["17"], "name": "Read an analogue clock", "note": "Count five minutes between adjacent numbers. Then write the same time using the 24-hour clock.", "start": 0, "end": 0, "length": 137, "chapter": 0}, {"id": "3130", "topics": ["18", "19"], "name": "Split elapsed time at the hour", "note": "Practise bridging an hour. On your worksheet, use midnight or the next departure as the boundary.", "start": 0, "end": 0, "length": 138, "chapter": 0}, {"id": "3122", "topics": ["20"], "name": "Check the scale on a bar chart", "note": "Find the value of a single interval before comparing any bars.", "start": 0, "end": 0, "length": 244, "chapter": 0}, {"id": "4135", "topics": ["27", "28"], "name": "Identify the mirror line", "note": "Imagine folding along the line. Check that matching points are equally far from the fold.", "start": 0, "end": 0, "length": 127, "chapter": 0}, {"id": "5129", "topics": ["30", "32"], "name": "Locate points using coordinates", "note": "Read the horizontal coordinate first. Mark each vertex before starting a reflection.", "start": 0, "end": 0, "length": 161, "chapter": 0}, {"id": "5130", "topics": ["31"], "name": "Move between points", "note": "Give one horizontal and one vertical instruction. Use the same move for every vertex.", "start": 0, "end": 0, "length": 201, "chapter": 0}];
 const guideTime=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 const bookLink=id=>"/MathsConceptsDictionary/#topic="+id;
-const guideUrl=(value,id="")=>"Videos.html?v=1.8.0&guide="+value+(id?"&topic="+id:"");
+const guideUrl=(value,id="")=>"Videos.html?v=1.8.1&guide="+value+(id?"&topic="+id:"");
 const guideLink=(label,url)=>{const a=E("a",label,"button");a.href=url;return a};
-function guideStore(){
- try{localStorage.setItem(guideKey,JSON.stringify(guideSaved))}catch{const el=$("saveNote");if(el)el.textContent="Progress is only available until this tab closes."}
+const CPA={"2120": [16, "Lay counters along a ruler, one per unit.", "Draw a line from 0 to 30, label equal gaps; draw a bar from 6 to 10.", "Write □ + 6 = 10 and 10 − 6 = □. How long is the bar?"], "2121": [19, "Make 12 with counters, then set 9 beside them.", "Draw the 0–30 line and the bar to 12; split the next jump at 20.", "Write 12 + 9 = □ and 9 = □ + □. How would you get to 20 first?"], "3001": [10, "Bundle 13 straws into a ten and loose ones.", "Draw tens sticks and ones dots for 13 and 62.", "Write 62 = □ × 10 + □. Say its nickname."], "3003": [5, "Make 28 and 14 using bundled straws; join like units.", "Draw both number bonds and circle ten loose ones.", "Write 20 + 10 + 8 + 4; how can you regroup?"], "3013": [13, "Use labelled hundreds, tens and ones counters to build 427 and 299.", "Sketch both sets in columns; model moving one from 427 to 299.", "Calculate 427 + 299 two ways. Why does moving one keep the sum?"], "4078": [15, "Use labelled place-value tokens for 45,999 and 87,614.", "Draw a place-value chart and show every exchange with arrows.", "Estimate first, then add in columns. What unit is each carried digit?"], "4074": [15, "Label seven slips from ones to millions and place digits on them.", "Draw a place-value chart for 4,060,305.", "Write expanded form. What exactly does the 6 count?"], "4076": [18, "Place a marker between two labelled paper endpoints.", "Draw 100,000 and 200,000 with the midpoint; place 177,332.", "Which endpoint is nearer? Explain without a rounding rule."], "p85": [1793, "Build 83 with tens bundles and ones, then remove 27.", "Draw two possible number bonds for 83 and mark the regrouping.", "Which split lets you subtract 27 easily? Explain why the whole is unchanged."], "3002": [13, "Make 71, then exchange one bundle for ten loose straws.", "Draw the original and renamed amount side by side.", "Complete 71 = 70 + 1 = □ + 11."], "3015": [8, "Model 756 with place-value tokens; try removing 487.", "Draw arrows for each exchange across columns.", "Calculate 756 − 487 and check using addition."], "4079": [12, "Lay out labelled place-value slips for a large minuend.", "Draw a column chart; show where an exchange comes from.", "Predict which columns need regrouping before calculating."], "p24": [6159, "Move two paper markers together along a ruler.", "Draw two sets of endpoints one unit apart from their originals.", "Rewrite 729 − 21 so the second number is 20. Why is the gap fixed?"], "3108": [6, "Make seven groups of twelve counters; separate ten and two in each.", "Draw a 7-by-12 array with a split after ten.", "Write 7 × 12 = 7 × 10 + 7 × 2. Explain both products."], "p140": [4057, "Arrange 28 counters in four rows of seven; rearrange into two rows.", "Draw both arrays and compare their area.", "Write 4 × 7 = 2 × □. Then try 25 × 36."], "4041": [8, "Build a small rectangle with square tiles and imagine scaling it.", "Draw a rectangle 22 by 47, split each side into tens and ones.", "Write all four products; why are none missing?"], "4042": [9, "Use four paper rectangles for tens and ones products.", "Sketch the 13 × 54 bonds and connect each factor part.", "Write 13 × 50 + 13 × 4; compare splitting 13 instead."], "5017": [10, "Use place-value slips to build 23 and 14.", "Draw the rectangle and match each region to a column row.", "Work 23 × 14; explain the value of the tens row."], "p153": [1348, "Share 91 counters or labelled tokens among seven groups.", "Draw a bar for 91 with two sections divisible by 7.", "Choose a useful split. Write 91 ÷ 7 as two divisions."], "3112": [7, "Use 64 counters or tens bundles; share into four equal groups.", "Draw two number bonds for 64: try 60 + 4 and 40 + 24.", "Which split makes both quotients easy? Calculate and compare."], "4049": [8, "Use paper strips labelled 100s, 10s and ones for 2,352.", "Draw a rectangle with height 8; split its area into easy multiples.", "Write 8 × □ = 2,352. How can you break up the area?"], "5009": [14, "Use labelled thousands, hundreds, tens and ones tokens.", "Draw a bar for 5,976 and split off easy multiples of four.", "Record the partial quotients vertically and total them."], "4067": [9, "Share 154 labelled tokens among eight groups.", "Draw a bar for 154, mark full groups and the leftover.", "Find 154 ÷ 8; verify quotient × 8 + remainder."], "4070": [14, "Share 37 counters among three bowls and note what remains.", "Draw three equal bars for the 373-object version.", "What is each group's size? What does a leftover mean?"], "4021": [14, "Use strips of paper to compare two quantities.", "Draw bars for a larger number 24 and a number 21 less.", "Find the smaller number, then the multiplicative comparison."], "4062": [13, "Arrange 24 counters into every possible rectangular array.", "Draw factor-pair arcs, starting at 1.", "List ordered factor pairs of 24; how do you know when to stop?"], "4059": [8, "Lay counters on two tracks in jumps of 3 and 5.", "Mark their multiples on one number line.", "List each set until they meet. What is the first positive common multiple?"], "p115": [81, "Fold two equal sheets into halves in different directions.", "Draw each fold and shade one of the equal pieces.", "Label the whole and 1/2. Why must the parts be equal?"], "3077": [11, "Cut or fold paper shapes into equal parts.", "Draw a hexagon split into six equal pieces; shade three.", "Write the fraction, explaining numerator and denominator."], "3084": [8, "Fold a strip in half and then each half in half.", "Draw two equal bars and aligned number lines.", "Fill 1/2 = □/4. Why is the point unchanged?"], "4084": [8, "Cut a strip into eighths and group four pieces.", "Sketch the eighths and halves on aligned bars.", "Complete 4/8 = □/2; explain what happened to the pieces."], "4089": [6, "Use equal-length fraction strips.", "Draw a 0–1 line with 1/2; locate 7/12 and 1/3.", "Compare the two fractions using the halfway benchmark."], "4086": [6, "Cut equal strips into fifths and collect nine pieces.", "Draw nine fifths grouped into whole bars.", "Write 9/5 = □ + □/5. How many fifths make a whole?"], "4087": [6, "Take a whole paper strip and one ninth of an equal strip.", "Draw nine ninths for the whole and add the extra piece.", "Write 1 + 1/9 = □/9. What was renamed?"], "p28": [606, "Use equal paper strips split into thirds.", "Draw a mixed number with insufficient fractional parts, then exchange a whole.", "Try 4 1/3 − 2 2/3 without converting everything. Why does exchanging work?"], "4103": [5, "Collect six whole strips and a half, then four and a half.", "Draw the two mixed numbers and combine halves.", "Write 6 1/2 + 4 1/2 = □. When do you make another whole?"], "5052": [11, "Share 75 counters (or labelled tokens) into five equal groups.", "Draw a bar from 0 to 75 with five equal divisions; mark three.", "Find 3/5 of 75. Why divide first?"], "5073": [12, "Cut nine strips into halves and count the half-units.", "Draw a 0–9 line and mark half-unit jumps.", "Write 9 ÷ 1/2 = □. Explain what the quotient counts."], "4117": [10, "Use paper squares, tenths strips and hundredths squares.", "Draw 2.69 in a labelled place-value chart.", "Write 2.69 as ones + tenths + hundredths. How many hundredths in a tenth?"], "4116": [5, "Shade nine tenths on a folded strip.", "Sketch a ten-part bar and a hundred grid showing the same amount.", "Write 0.9 as tenths and hundredths fractions."], "4120": [13, "Lay a strip from 0 to 1, divided into tenths.", "Draw the line and place 0.3, 0.6 and 0.87.", "Write the numbers in order and explain where 0.87 lies."], "5098": [8, "Use decimal place-value cards to compare 0.3, 0.08 and 0.622.", "Draw a 0–1 line; place each number.", "Rewrite with equal decimal places and order them."], "5096": [13, "Move a paper marker along a strip labelled 4.8–4.9.", "Draw 4.81 and the midpoint 4.85.", "Round 4.81 to a tenth; explain which endpoint is closer."], "5099": [8, "Use paper ones and tenth-strips to build 6.5 and 1.9.", "Draw their number bonds and exchange ten tenths for one whole.", "Write the addition in units, then as decimals."], "5101": [6, "Build 8.6 from whole and tenth strips and remove 4.9.", "Draw how one whole becomes ten tenths.", "Compute 8.6 − 4.9; check by adding back."], "5102": [10, "Use coins or decimal place-value tokens to represent two amounts.", "Draw a column chart, including empty hundredths places.", "Try 3.7 + 2.65; explain why you align units."], "5113": [11, "Place digit cards in ones, tenths and hundredths slots.", "Draw arrows showing the change in value across columns.", "Compare the values of the two 5s in 5.59. Try 0.45 × 100."], "5109": [6, "Use decimal tokens to split 9.48 into convenient parts.", "Draw bonds for 9.48 using amounts divisible by 6.", "Calculate 9.48 ÷ 6 as partial quotients; check by multiplication."], "4115": [5, "Shade two tenths of a paper strip.", "Draw the same amount on a ten-part bar and hundred grid.", "Write 2/10 as a decimal and percentage."], "p95": [1875, "Use six counters as one whole, then make four identical groups.", "Draw four bars with 6 in each; label each 100%.", "If 6 is 100%, what percent is 24? Explain why it exceeds 100%."], "5051": [10, "Take two equal strips and divide each into sevenths.", "Shade two sevenths of both strips.", "Write 2/7 × 2 = □; connect this to finding a percentage of an amount."], "3125": [10, "Turn the hands on a paper clock.", "Draw the same face and label five-minute intervals.", "Write the displayed time in 12- and 24-hour form."], "3130": [10, "Move a paper clock hand to the next hour.", "Draw an elapsed-time line; split the journey at an hour.", "Add the separate time intervals and check the arrival time."], "3122": [10, "Build two tiny towers of counters of different heights.", "Draw bars and label each interval on the scale.", "Find the difference using the scale, not just the number of marks."], "4135": [10, "Fold paper through the mirror line; mark matching points.", "Draw a shape and its reflection using equal distances.", "Record the number of grid squares from the line for each point."], "5129": [10, "Move a counter horizontally then vertically on squared paper.", "Draw axes and plot three points.", "Write their coordinate pairs in x, y order."], "5130": [10, "Move a counter three squares right and two up.", "Draw arrows for a translation of every vertex.", "Write a horizontal and vertical instruction; check shape and size."]};
+const viewingEmpty=()=>({clips:{},cursors:{},settings:{}});
+let guideProfile="parent";try{if(localStorage.getItem("tang-viewing-profile")==="sai")guideProfile="sai"}catch{}
+let viewingState=viewingEmpty(),viewingScope="course",viewingEpoch=0,viewingReady=false,viewingStatus="Loading saved progress…",viewingRatePending=false,viewingPromptShown=false,viewingPromptActive=false;
+const viewingCache={},viewingPending={},viewingBusy={},viewingTimers={};
+const viewingKey=p=>"tang-viewing-v2-"+p;
+function viewingMerge(a,b){
+ const out=viewingEmpty();
+ for(const key of Object.keys(out)){
+  Object.assign(out[key],a[key]||{});
+  for(const [id,x] of Object.entries(b[key]||{})){
+   const old=out[key][id],newest=old&&old.updated>x.updated?old:x;
+   out[key][id]=key==="clips"?{...newest,done:!!(old?.done||x.done)}:newest;
+  }
+ }
+ return out;
 }
+function viewingRead(p){
+ try{
+  if(viewingCache[p])return viewingCache[p];
+  const key=viewingKey(p),old=JSON.parse(localStorage.getItem(key));
+  if(old?.clips){viewingPending[p]=localStorage.getItem(key+"-pending")==="1";return viewingCache[p]=old}
+  const state=viewingEmpty();
+  // Existing browser-only history was anonymous. Assign it to parent only.
+  if(p==="parent"){
+   for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(!/^tang-watch-v1-(course|[0-4]\d)$/.test(k))continue;
+    const old=JSON.parse(localStorage.getItem(k)),scope=k.slice(14);
+    if(Array.isArray(old?.done))for(const id of old.done)state.clips[id]={time:0,done:true,updated:1};
+    if(old?.at){state.cursors[scope]={id:old.at,updated:1};state.clips[old.at]={time:Number(old.time)||0,done:!!state.clips[old.at]?.done,updated:1}}
+    if(scope==="course"&&typeof old?.auto==="boolean")state.settings.auto={value:old.auto,updated:1};
+   }
+  }
+  viewingPending[p]=Object.keys(state.clips).length>0;
+  return viewingCache[p]=state;
+ }catch{return viewingCache[p]=viewingEmpty()}
+}
+function viewingPersist(p){
+ try{localStorage.setItem(viewingKey(p),JSON.stringify(viewingCache[p]));localStorage.setItem(viewingKey(p)+"-pending",viewingPending[p]?"1":"0")}catch{}
+}
+function viewingNote(status){
+ viewingStatus=status;
+ if($("saveNote"))$("saveNote").textContent=status+" Watching is not evidence of maths mastery.";
+}
+async function viewingSync(p,read=false){
+ if(!cloud.isReady()||viewingBusy[p])return;
+ viewingBusy[p]=true;
+ const active=()=>p===guideProfile&&guideMode&&cloud.isReady();
+ const path="viewing?profile="+p;
+ try{
+  let state=viewingRead(p);
+  if(read){
+   const result=await(await cloud.request(path,{signal:AbortSignal.timeout(8000)})).json();
+   state=viewingCache[p]=viewingMerge(result.state,viewingCache[p]);
+  }
+  if(viewingPending[p]){
+   viewingPending[p]=false;
+   try{
+    const result=await(await cloud.request(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(state),keepalive:true,signal:AbortSignal.timeout(12000)})).json();
+    state=viewingCache[p]=viewingMerge(viewingCache[p],result.state);
+   }catch(e){viewingPending[p]=true;throw e}
+  }
+  viewingPersist(p);
+  if(active()){viewingState=state;viewingNote(viewingPending[p]?"Saved locally · sync pending":"Synced to shared Firebase")}
+ }catch{
+  viewingPersist(p);
+  if(active())viewingNote("Saved on this device · cloud sync pending");
+ }finally{viewingBusy[p]=false}
+}
+function viewingDirty(immediate=false){
+ const p=guideProfile;
+ viewingCache[p]=viewingState;viewingPending[p]=true;viewingPersist(p);
+ viewingNote("Saved locally · sync pending");
+ if(immediate&&!viewingBusy[p]){clearTimeout(viewingTimers[p]);viewingTimers[p]=null;viewingSync(p)}
+ else if(!viewingTimers[p])viewingTimers[p]=setTimeout(()=>{viewingTimers[p]=null;viewingSync(p)},15000);
+}
+function viewingSetting(k,value){return viewingState.settings[k]?.value??value}
+function viewingSet(k,value){viewingState.settings[k]={value,updated:Date.now()};viewingDirty(true)}
+function viewingRecord(time,done=false,immediate=false){
+ const c=guideList[guideIndex];if(!c||!viewingReady)return;
+ const t=Date.now();
+ viewingState.clips[c.id]={time:Math.floor(time),done:done||!!viewingState.clips[c.id]?.done,updated:t};
+ viewingState.cursors[viewingScope]={id:c.id,updated:t};
+ viewingDirty(immediate);
+}
+async function viewingActivate(p,first=false){
+ const epoch=++viewingEpoch;
+ if(viewingReady){guideMessage("pause");viewingSync(guideProfile)}
+ guideFrame?.remove();guideFrame=null;viewingReady=false;
+ guideProfile=p;try{localStorage.setItem("tang-viewing-profile",p)}catch{}
+ viewingState=viewingRead(p);
+ viewingNote("Loading saved progress…");
+ await viewingSync(p,true);
+ if(epoch!==viewingEpoch||!cloud.isReady())return;
+ viewingState=viewingRead(p);viewingReady=true;
+ const cursor=viewingState.cursors[viewingScope]?.id;
+ let at=guideList.findIndex(c=>c.id===cursor);
+ if(at>=0&&viewingState.clips[cursor]?.done&&!viewingState.clips[cursor]?.time&&at+1<guideList.length)at++;
+ const next=guideList.findIndex(c=>!viewingState.clips[c.id]?.done);
+ guideOpen(first&&guideMode==="start"?0:Math.max(0,at>=0?at:next),false,true);
+}
+document.addEventListener("visibilitychange",()=>{if(!guideMode||!viewingReady)return;if(document.visibilityState==="hidden")viewingSync(guideProfile);else viewingSync(guideProfile,true)});
+window.addEventListener("online",()=>{if(guideMode&&viewingReady)viewingSync(guideProfile,true)});
+function viewingDownload(){
+ const unique=new Map();
+ for(const c of guideAll){
+  const rec=c.id.startsWith("p")?records.find(r=>r.libraryIndex===Number(c.id.slice(1))&&r.category==="Teacher PD"):records.find(r=>r.captured&&r.lessonCodes.includes("g"+c.id[0]+"l"+c.id.slice(1)));
+  const id=rec&&videoId(rec);if(!id)continue;
+  if(!unique.has(id))unique.set(id,{id:"vimeo-"+id,title:rec.title||c.name,playerUrl:rec.player,durationSeconds:c.length,clips:[],downloadAuthorized:false});
+  unique.get(id).clips.push({title:c.name,start:c.start,end:c.end||c.length});
+ }
+ const queue={schema:1,enabled:false,items:[...unique.values()]};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(queue,null,2)],{type:"application/json"}));
+ const a=E("a");a.download="tang-playlist-queue.json";a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 function guideClear(){
- guideFrame?.remove();guideFrame=null;guideList=[];guideSaved={};guideHost.replaceChildren();guideHost.hidden=true;
+ viewingEpoch++;viewingReady=false;guideFrame?.remove();guideFrame=null;guideList=[];guideHost.replaceChildren();guideHost.hidden=true;
 }
 function guideStart(){
  if(!guideMode)return;
@@ -343,14 +457,12 @@ function guideStart(){
  guideTopic=guideParams.get("topic");
  const available=guideTopic?[...guideAll,...extraClips]:guideAll;
  if(!available.some(c=>c.topics.includes(guideTopic)))guideTopic=null;
- guideKey="tang-watch-v1-"+(guideTopic||"course");
- try{guideSaved=JSON.parse(localStorage.getItem(guideKey))||{}}catch{}
- if(!Array.isArray(guideSaved.done))guideSaved={done:[],auto:true};
+ viewingScope=guideTopic||"course";
  guideList=(guideTopic?available:guideAll).filter(c=>!guideTopic||c.topics.includes(guideTopic)).map(c=>({...c,
   rec:c.id.startsWith("p")?records.find(r=>r.libraryIndex===Number(c.id.slice(1))&&r.category==="Teacher PD"):records.find(r=>r.captured&&r.lessonCodes.includes("g"+c.id[0]+"l"+c.id.slice(1)))}));
- const at=guideList.findIndex(c=>c.id===guideSaved.at);
  guideHost.hidden=false;
- guideOpen(guideMode==="start"?0:Math.max(0,at),false,true);
+ guideHost.append(E("p","Loading your viewing progress…"));
+ return viewingActivate(guideProfile,true);
 }
 function guideMessage(method,value){
  guideFrame?.contentWindow?.postMessage(JSON.stringify({method,value}),guideOrigin);
@@ -359,9 +471,8 @@ function guideDone(){
  if(guideEnded)return;
  guideEnded=true;
  const c=guideList[guideIndex];
- if(!guideSaved.done.includes(c.id))guideSaved.done.push(c.id);
- guideSaved.time=0;guideStore();
- if(guideSaved.auto&&guideIndex+1<guideList.length&&(guideTopic||guideList[guideIndex+1].chapter===c.chapter)){
+ viewingRecord(0,true,true);
+ if(viewingSetting("auto",true)&&guideIndex+1<guideList.length&&(guideTopic||guideList[guideIndex+1].chapter===c.chapter)){
   guideOpen(guideIndex+1,true);return;
  }
  guideFrame?.remove();guideFrame=null;
@@ -372,41 +483,67 @@ function guideDone(){
  guideProgress();
 }
 function guideProgress(){
- const count=guideList.filter(x=>guideSaved.done.includes(x.id)).length;
+ const count=guideList.filter(x=>viewingState.clips[x.id]?.done).length;
  $("watched").textContent=count+" of "+guideList.length+" watched";
  $("watchMeter").value=count;
- for(const b of guideHost.querySelectorAll("[data-check]"))b.textContent=guideSaved.done.includes(b.dataset.check)?"✓":b.dataset.n;
+ for(const b of guideHost.querySelectorAll("[data-check]"))b.textContent=viewingState.clips[b.dataset.check]?.done?"✓":b.dataset.n;
 }
 window.addEventListener("message",ev=>{
  if(!guideFrame||ev.origin!==guideOrigin||ev.source!==guideFrame.contentWindow||!cloud.isReady())return;
  let data=ev.data;
  if(typeof data==="string")try{data=JSON.parse(data)}catch{return}
  const c=guideList[guideIndex];
- if(data?.event==="ready"||data?.method==="ping"){
-  for(const name of ["timeupdate","ended","error"])guideMessage("addEventListener",name);
+ if((data?.event==="ready"||data?.method==="ping")&&!guideSubscribed){
+  guideSubscribed=true;
+  for(const name of ["timeupdate","ended","error","pause","play","playbackratechange"])guideMessage("addEventListener",name);
   if(guideClock>0)guideMessage("setCurrentTime",guideClock);
+  viewingRatePending=true;guideMessage("setPlaybackRate",viewingSetting("rate",1));
  }
- if(data?.event==="error")$("guideHint").textContent="Playback unavailable here. Try the standalone link or choose Next.";
+ if(data?.event==="error"){
+  if(data.data?.method==="setPlaybackRate"){viewingRatePending=false;$("rateNotice").textContent="This player does not support the requested speed.";return}
+  $("guideHint").textContent="Playback unavailable here. Try the standalone link or choose Next.";
+ }
+ if(data?.event==="playbackratechange"){
+  const rate=Number(data.data?.playbackRate);
+  if(viewingRatePending&&rate!==viewingSetting("rate",1))return;
+  if([0.5,0.75,1,1.25,1.5,1.75,2].includes(rate)){viewingRatePending=false;if(rate!==viewingSetting("rate",1))viewingSet("rate",rate);$("guideRate").value=rate}
+ }
+ if(data?.method==="setPlaybackRate")viewingRatePending=false;
+ if(data?.event==="play"&&viewingPromptActive){guideMessage("pause");return}
+ if(data?.event==="pause"){viewingSync(guideProfile);return}
  if(data?.event==="ended"){guideDone();return}
  if(data?.event!=="timeupdate")return;
  const now=Number(data.data?.seconds);
  if(!Number.isFinite(now)||now<c.start-1)return;
+ if(viewingPromptActive)return;
  if(c.end&&now>=c.end){guideMessage("pause");guideDone();return}
- if(Math.abs(now-(guideSaved.time||0))>=4){guideSaved.time=Math.floor(now);guideStore()}
+ const task=CPA[c.id];
+ if(task&&!viewingPromptShown&&viewingSetting("prompts",guideProfile==="sai")&&now>=task[0]){
+  viewingPromptShown=true;viewingPromptActive=true;guideMessage("pause");viewingRecord(now,false,true);
+  $("activePrompt").hidden=false;$("activePrompt").scrollIntoView({block:"nearest",behavior:"smooth"});return;
+ }
+ if(Math.abs(now-(viewingState.clips[c.id]?.time||0))>=4)viewingRecord(now);
 });
 function guideOpen(i,play=false,restore=false){
  if(i<0||i>=guideList.length||!cloud.isReady())return;
- guideFrame?.remove();guideFrame=null;guideEnded=false;
+ guideFrame?.remove();guideFrame=null;guideEnded=false;guideSubscribed=false;viewingPromptActive=false;viewingRatePending=false;
  guideIndex=i;
  const c=guideList[i],[title,idea,question,answer]=course[c.chapter],rec=c.rec;
  const inGroup=guideTopic?guideList:guideList.filter(x=>x.chapter===c.chapter);
- const saved=restore&&guideSaved.at===c.id?Number(guideSaved.time)||0:0;
+ const saved=restore?Number(viewingState.clips[c.id]?.time)||0:0;
  guideClock=saved>c.start&&saved<(c.end||c.length)-2?saved:c.start;
- guideSaved.at=c.id;guideSaved.time=guideClock;guideStore();
+ viewingPromptShown=!!CPA[c.id]&&guideClock>=CPA[c.id][0];
+ if(!restore)viewingRecord(guideClock,false,true);
  guideHost.replaceChildren();
  const bar=E("div",undefined,"bar toolbar"),label=E("div");
  label.append(E("div",guideTopic?"Year 5  /  Worksheet "+guideTopic:"Guided viewing  /  "+(c.chapter+1)+" of "+course.length,"cap"),E("h2",guideTopic?TOPIC_LABELS[guideTopic]:title));
- bar.append(label,guideTopic?guideLink("Full pathway",guideUrl("resume")):guideLink("All videos","Videos.html?v=1.8.0"));
+ bar.append(label,guideTopic?guideLink("Full pathway",guideUrl("resume")):guideLink("All videos","Videos.html?v=1.8.1"));
+ const profiles=E("div",undefined,"bar");
+ for(const [id,name] of [["parent","Me"],["sai","Sai"]]){
+  const b=button(name,()=>viewingActivate(id),id===guideProfile?"primary":"");b.setAttribute("aria-pressed",String(id===guideProfile));profiles.append(b)
+ }
+ profiles.append(button("Export Mac download list",viewingDownload),button("Sync now",()=>viewingSync(guideProfile,true)));bar.append(profiles);
+
  const layout=E("div",undefined,"layout"),main=E("div",undefined,"sheet"),right=E("div",undefined,"sheet");
  guideHost.append(bar,layout);layout.append(main,right);
  const meta=c.id.startsWith("p")?"Parent workshop · "+guideTime(c.start)+"–"+guideTime(c.end):"Worked example · about "+guideTime(c.length);
@@ -424,14 +561,29 @@ function guideOpen(i,play=false,restore=false){
   hint.textContent=(guideClock>c.start?"Resume at "+guideTime(guideClock)+". ":"")+(c.end?"Watch to "+guideTime(c.end)+". ":"")+"Press play if your browser pauses.";
  }else{hint.textContent="This video is unavailable. Reload the private catalogue or continue to the next step."}
  main.append(hint);
+ const active=E("div",undefined,"prompt activity-active");active.id="activePrompt";active.hidden=true;
+ const task=CPA[c.id];
+ if(task){
+  active.append(E("strong","Pause & try · "+guideTime(task[0])),E("p",task[2]),E("p",task[3]),E("p","Give time for an independent answer before continuing."));
+  active.append(button("Continue video",()=>{viewingPromptActive=false;active.hidden=true;guideMessage("play")},"primary"));main.append(active);
+  const cpa=E("details",undefined,"prompt");cpa.open=true;cpa.append(E("summary","Do it together · CPA"));
+  for(const [i,name] of ["Concrete — handle objects","Pictorial — draw it","Abstract — write and explain"].entries()){
+   const part=E("div",undefined,"cpa-part");part.append(E("strong",name),E("p",task[i+1]));cpa.append(part)
+  }
+  main.append(cpa)
+ }
  const focus=E("div",undefined,"watch");focus.append(E("strong","Watch for"),E("p",c.note));main.append(focus);
  const controls=E("div",undefined,"bar"),prev=button("← Back",()=>guideOpen(i-1,true)),nextC=guideList[i+1];
  prev.disabled=!i;
  controls.append(prev,button("Replay",()=>guideOpen(i,true)));
  if(nextC)controls.append(button(guideTopic||nextC.chapter===c.chapter?"Next clip →":"Next group →",()=>guideOpen(i+1,true),"primary"));
  else controls.append(button("Finish",guideDone,"primary"));
- const auto=E("label",undefined,"fine"),box=E("input");box.type="checkbox";box.checked=!!guideSaved.auto;box.onchange=()=>{guideSaved.auto=box.checked;guideStore()};
- auto.append(box,guideTopic?" Play next clip":" Play next in group");controls.append(auto);main.append(controls);
+ const auto=E("label",undefined,"fine"),box=E("input");box.type="checkbox";box.checked=viewingSetting("auto",true);box.onchange=()=>viewingSet("auto",box.checked);
+ auto.append(box,guideTopic?" Play next clip":" Play next in group");controls.append(auto);
+ const prompts=E("label",undefined,"fine"),pb=E("input");pb.type="checkbox";pb.checked=viewingSetting("prompts",guideProfile==="sai");pb.onchange=()=>{viewingSet("prompts",pb.checked);if(!pb.checked&&viewingPromptActive){viewingPromptActive=false;active.hidden=true;guideMessage("play")}};prompts.append(pb," Pause for questions");controls.append(prompts);
+ const rate=E("select");rate.id="guideRate";rate.setAttribute("aria-label","Playback speed");for(const r of [0.5,0.75,1,1.25,1.5,1.75,2])rate.add(new Option(r+"×",r,false,r===viewingSetting("rate",1)));
+ rate.onchange=()=>{const value=Number(rate.value);viewingSet("rate",value);viewingRatePending=true;guideMessage("setPlaybackRate",value)};
+ controls.append(rate);main.append(controls);const rn=E("small");rn.id="rateNotice";main.append(rn);
  if(rec?.type==="Vimeo"&&videoId(rec))main.append(link("Open full recording ↗",rec.player+"#t="+c.start+"s","source"));
  const sheetPrompts={
  "03":["Draw the line from −4 to 3. How far is it?","Four steps to zero and three more make seven. This clip teaches the intervals."],
@@ -483,7 +635,7 @@ function guideOpen(i,play=false,restore=false){
   name.append(E("small",(x.end?"Workshop":"Example")+" · "+guideTime((x.end||x.length)-x.start)));
   b.append(n,name);b.setAttribute("aria-current",String(x===c));right.append(b)
  });
- const save=E("small","Progress stays in this browser. Watching a clip does not mark a maths skill mastered.");save.id="saveNote";right.append(save);
+ const save=E("small",viewingStatus+" Watching is not evidence of maths mastery.");save.id="saveNote";right.append(save);
  if(!guideTopic&&course[c.chapter+1])right.append(E("p","Up next · "+course[c.chapter+1][0],"fine"));
  if(guideTopic)right.append(guideLink("Return to topic "+guideTopic,bookLink(guideTopic)));
  guideProgress();
@@ -504,7 +656,7 @@ const cloud=window.TangPrivateCloud?.mount({message:$("status"),signIn:$("cloudS
  let merged=r.records,problem=null;
  try{merged=mergeCurriculum(r.records,await(await request("curriculum")).json())}catch(e){problem=e}
  if(current()){
-  records=applyVideoUpdates(merged);offset=0;stats();if(guideMode){guideStart();return}render();if(location.hash==="#captions"){captionPanel.open=true;captionPanel.scrollIntoView()}
+  records=applyVideoUpdates(merged);offset=0;stats();if(guideMode){await guideStart();return}render();if(location.hash==="#captions"){captionPanel.open=true;captionPanel.scrollIntoView()}
   $("mappingSummary").textContent=problem?"Curriculum mapping unavailable; existing library remains available.": "994 curriculum delivery mappings; "+records.filter(r=>r.captured).length+" additional distinct captured Vimeo players for lesson-associated videos. "+records.length+" total entries. Existing direct MP4 and HLS references and original website icons retained.";
   const params=new URLSearchParams(location.search),watch=params.get("watch"),lessonVideo=params.get("lessonVideo");
   if(lessonVideo){const hit=records.find(x=>x.captured&&x.lessonCodes.includes(lessonVideo));if(hit)showPlayer(hit);else $("status").textContent="Captured lesson video unavailable.";}
