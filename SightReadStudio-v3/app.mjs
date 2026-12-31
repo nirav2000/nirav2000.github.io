@@ -1,7 +1,7 @@
-import * as C from './core.mjs';
-import {renderNotation,renderSingle} from './notation.mjs';
-import {createMidi} from './midi.mjs';
-import {connectCloud,login,logout,syncLedger,loadSharedSDK,enableMonitor} from './cloud.mjs';
+import * as C from './core.mjs?v=3.0.2';
+import {renderNotation,renderSingle} from './notation.mjs?v=3.0.2';
+import {createMidi} from './midi.mjs?v=3.0.2';
+import {connectCloud,login,logout,syncLedger,loadSharedSDK,enableMonitor} from './cloud.mjs?v=3.0.2';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=C.DAY, KEY='sightread-studio-v3.0', today=()=>new Date().toLocaleDateString('en-CA'), fmt=n=>n==null?'—':n+'%', dur=n=>n==null?'—':(n/1000).toFixed(2)+'s';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{notify('Storage unavailable. Export your progress before closing.');return false}};
@@ -75,7 +75,7 @@ function practice(){
 function selectExercise(mode){
  let level=+prefs.level,kind=mode==='assessment'?'reading':prefs.kind,key=prefs.key,hands=prefs.hands,time=prefs.time,range=+prefs.range,bars=+prefs.bars,tempo=+prefs.tempo,target=null,pool=null,focusRhythm=null,focusInterval=null;
  if(prefs.adaptive){level=state.prefs.level;tempo=state.prefs.tempo;range=Math.min(52,Math.max(3,(prefs.hands==='right'?C.unlocked(state,'treble').length+1:prefs.hands==='left'?C.unlocked(state,'bass').length+1:Math.min(C.unlocked(state,'treble').length+1,C.unlocked(state,'bass').length+1)),state.prefs.range||3));hands=level<2?(prefs.hands==='left'?'left':'right'):level<4?(prefs.hands==='both'?'both':prefs.hands):prefs.hands;let clef=hands==='left'?'bass':hands==='right'?'treble':'mixed';target=C.pickNote(state,clef,Math.random,[],daily?.i===2?'new':'practice');pool={treble:C.unlocked(state,'treble'),bass:C.unlocked(state,'bass')};if(level<5)key='C';if(level<3)time='4/4';if(mode==='assessment')bars=Math.max(4,bars)}
- if(reviewFocus){let [k,v]=reviewFocus.split(':');if(k==='rhythm'){kind='rhythm';focusRhythm=v;if(v==='compound')time='6/8';if(v==='whole')time='4/4';if(v==='rest')level=Math.max(3,level);if(v==='sixteenth')level=Math.max(8,level)}else if(k==='interval'){kind='interval';focusInterval=+v;range=Math.max(range,focusInterval+2);pool=null;level=Math.max(level,3)}else if(k==='key'){key=v;pool=null;level=Math.max(level,4)}}
+ if(reviewFocus){let [k,v]=reviewFocus.split(':');if(k==='rhythm'){kind='rhythm';focusRhythm=v;if(v==='compound')time='6/8';if(v==='whole')time='4/4';if(v==='rest')level=Math.max(3,level);if(v==='sixteenth')level=Math.max(8,level)}else if(k==='interval'){kind='interval';focusInterval=+v;range=Math.max(range,focusInterval+2);pool=null;target=null;level=Math.max(level,3)}else if(k==='key'){key=v;pool=null;level=Math.max(level,4)}}
  if(kind==='rhythm')hands='right';
  if(kind==='finger')level=Math.max(4,level);
  if(kind==='expression')level=Math.max(5,level);
@@ -209,5 +209,5 @@ window.addEventListener('hashchange',()=>{let target=location.hash.slice(1)||'ho
 loadProfile();route=location.hash.slice(1)||'home';if(route==='demo'){route='practice';demo()}else render();
 loadSharedSDK().then(m=>{shared=m;let status=$('#sdk-status');if(status)status.textContent='Connected'}).catch(()=>{});
 if(monitor)enableMonitor();
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js?v=3.0.2',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 window.__sightreadV3={version:C.VERSION,receiveMidi:midi.receive,getState:()=>JSON.parse(JSON.stringify(state)),getSession:()=>S,go,startNotes,prepare,startRun,finishRun,simulateInput:onInput};

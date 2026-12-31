@@ -1,6 +1,6 @@
 /* SightRead Studio v3.0.0 — deterministic, dependency-free music & assessment engine.
    All passages are new, rule-generated educational exercises. */
-export const VERSION='3.0.1';
+export const VERSION='3.0.2';
 export const DAY=86400000;
 export const LETTERS=['C','D','E','F','G','A','B'];
 const PCS=[0,2,4,5,7,9,11];
@@ -56,6 +56,7 @@ export function pickNote(p,clef='mixed',random=Math.random,exclude=[],purpose='p
 const choose=(r,a)=>a[Math.floor(r()*a.length)];
 const metre=x=>x==='6/8'?{beats:3,num:6,den:8}:x==='3/4'?{beats:3,num:3,den:4}:x==='2/4'?{beats:2,num:2,den:4}:{beats:4,num:4,den:4};
 function barRhythm(r,beats,level,kind,met,focus){
+ if(focus==='rest')return Array.from({length:beats},()=>1);
  if(focus){const target={quarter:1,half:2,whole:4,eighth:.5,dotted:1.5,sixteenth:.25,compound:1.5}[focus];if(target&&target<=beats){let out=[target],remain=beats-target;while(remain>.0001){let d=remain>=1?1:remain>=.5?.5:.25;out.push(d);remain-=d;}return out}}
  if(kind==='notes'||level===0)return Array.from({length:beats},()=>1);
  const patterns=met==='6/8'?[[1.5,1.5],[.5,.5,.5,1.5],[1,.5,.5,1],[.5,.5,.5,.5,.5,.5]]:beats===4?[[1,1,1,1],[2,1,1],[1,1,2],[4],[2,2],[1,.5,.5,2],[.5,.5,1,1,1],[1.5,.5,1,1],[3,1],[.25,.25,.25,.25,1,2]]:beats===3?[[1,1,1],[2,1],[1,2],[3],[.5,.5,1,1],[1.5,.5,1],[.25,.25,.25,.25,1,1]]:[[1,1],[2],[.5,.5,1],[1,.5,.5],[1.5,.5],[.25,.25,.25,.25,1]];
