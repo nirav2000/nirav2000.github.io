@@ -1,10 +1,10 @@
 /* SightRead Studio v3.0.0 — deterministic, dependency-free music & assessment engine.
    All passages are new, rule-generated educational exercises. */
-export const VERSION='3.0.0';
+export const VERSION='3.0.1';
 export const DAY=86400000;
 export const LETTERS=['C','D','E','F','G','A','B'];
 const PCS=[0,2,4,5,7,9,11];
-export const KEYS=[['C',0],['G',1],['D',2],['A',3],['E',4],['B',5],['F',-1],['B♭',-2],['E♭',-3],['A♭',-4],['A minor',0],['E minor',1],['D minor',-1],['B minor',2],['F♯ minor',3]];
+export const KEYS=[['C',0],['G',1],['D',2],['A',3],['E',4],['B',5],['F♯',6],['C♯',7],['F',-1],['B♭',-2],['E♭',-3],['A♭',-4],['D♭',-5],['G♭',-6],['C♭',-7],['A minor',0],['E minor',1],['D minor',-1],['B minor',2],['F♯ minor',3],['C♯ minor',4],['G♯ minor',5],['D♯ minor',6],['A♯ minor',7],['G minor',-2],['C minor',-3],['F minor',-4],['B♭ minor',-5],['E♭ minor',-6],['A♭ minor',-7]];
 export const RHYTHMS=[{id:'quarter',label:'Crotchet',values:[1]},{id:'half',label:'Minim',values:[2]},{id:'whole',label:'Semibreve',values:[4]},{id:'rest',label:'Rests',values:[1,2]},{id:'eighth',label:'Quavers',values:[.5]},{id:'dotted',label:'Dotted rhythms',values:[1.5,.5,3]},{id:'sixteenth',label:'Semiquavers',values:[.25]},{id:'compound',label:'Compound metre',values:[.5,1.5]}];
 export const LEVELS=['Landmarks','Adjacent notes','Steps & repeats','Skips','Wider range','Rhythmic independence','Changing positions','Keys & chords','Fluent reading','Advanced practice'];
 export const FEATURES=[
@@ -55,7 +55,8 @@ export function pickNote(p,clef='mixed',random=Math.random,exclude=[],purpose='p
 }
 const choose=(r,a)=>a[Math.floor(r()*a.length)];
 const metre=x=>x==='6/8'?{beats:3,num:6,den:8}:x==='3/4'?{beats:3,num:3,den:4}:x==='2/4'?{beats:2,num:2,den:4}:{beats:4,num:4,den:4};
-function barRhythm(r,beats,level,kind,met){
+function barRhythm(r,beats,level,kind,met,focus){
+ if(focus){const target={quarter:1,half:2,whole:4,eighth:.5,dotted:1.5,sixteenth:.25,compound:1.5}[focus];if(target&&target<=beats){let out=[target],remain=beats-target;while(remain>.0001){let d=remain>=1?1:remain>=.5?.5:.25;out.push(d);remain-=d;}return out}}
  if(kind==='notes'||level===0)return Array.from({length:beats},()=>1);
  const patterns=met==='6/8'?[[1.5,1.5],[.5,.5,.5,1.5],[1,.5,.5,1],[.5,.5,.5,.5,.5,.5]]:beats===4?[[1,1,1,1],[2,1,1],[1,1,2],[4],[2,2],[1,.5,.5,2],[.5,.5,1,1,1],[1.5,.5,1,1],[3,1],[.25,.25,.25,.25,1,2]]:beats===3?[[1,1,1],[2,1],[1,2],[3],[.5,.5,1,1],[1.5,.5,1],[.25,.25,.25,.25,1,1]]:[[1,1],[2],[.5,.5,1],[1,.5,.5],[1.5,.5],[.25,.25,.25,.25,1]];
  const allowed=patterns.filter(a=>a.every(d=>d>= (level>=8?.25:level>=4?.5:1))&&(level>=6||!a.some(d=>d%1!==0&&d!==.5)));
@@ -73,11 +74,11 @@ export function generate(opts={}){
  const add=(clef,d,beat,dur,rest=false,extra={})=>{let sp=spelling(d,key);if(!rest&&sp.midi<21)sp=spelling(d+1,key);if(!rest&&sp.midi>108)sp=spelling(d-1,key);notes.push({id:'n'+notes.length,clef,hand:clef==='treble'?'RH':'LH',...sp,beat,dur,rest,bar:Math.floor(beat/m.beats),...extra})};
  let motif=[0,1,2,1],stepIndex=0;let rhPos=rhLo,lhPos=lhLo;
  for(let b=0;b<bars;b++){
-  const start=b*m.beats, last=b===bars-1, rhs=kind==='rhythm'?barRhythm(r,m.beats,Math.max(level,2),kind,time):barRhythm(r,m.beats,level,kind,time);
+  const start=b*m.beats, last=b===bars-1, rhs=kind==='rhythm'?barRhythm(r,m.beats,Math.max(level,2),kind,time,opts.focusRhythm):barRhythm(r,m.beats,level,kind,time,opts.focusRhythm);
   let beat=start;
   const useR=kind==='rhythm'||hands==='right'||hands==='both'||hands==='alternate'&&b%2===0,useL=kind!=='rhythm'&&(hands==='left'||hands==='both'||hands==='alternate'&&b%2===1);
-  if(useR){for(let j=0;j<rhs.length;j++){let dur=rhs[j], rest=level>=3&&kind!=='notes'&&j>0&&!last&&r()<.105;
-    let d=rh;if(kind==='rhythm')d=32;else if(last&&j===rhs.length-1)d=tonic;else if(kind==='pattern')d=tonic+(level>=4?[0,2,4,2,0,1,2,3,4][stepIndex++%9]:motif[stepIndex++%4]);else if(kind==='interval')d+=choose(r,level<2?[-1,0,1]:level<4?[-2,-1,0,1,2]:[-4,-3,-2,-1,1,2,3,4]);else if(b===1&&j<3)d=tonic+motif[j]+1;else d+=choose(r,level<3?[-1,0,1]:level<6?[-2,-1,0,1,2]:[-3,-2,-1,0,1,2,3]);
+  if(useR){for(let j=0;j<rhs.length;j++){let dur=rhs[j], rest=opts.focusRhythm==='rest'&&b===0&&j===1||level>=3&&kind!=='notes'&&j>0&&!last&&r()<.105;
+    let d=rh;if(kind==='rhythm')d=32;else if(last&&j===rhs.length-1&&!(kind==='interval'&&Number.isFinite(opts.focusInterval)))d=tonic;else if(kind==='pattern')d=tonic+(level>=4?[0,2,4,2,0,1,2,3,4][stepIndex++%9]:motif[stepIndex++%4]);else if(kind==='interval')d+=Number.isFinite(opts.focusInterval)?(d+opts.focusInterval<=rhHi?opts.focusInterval:-opts.focusInterval):choose(r,level<2?[-1,0,1]:level<4?[-2,-1,0,1,2]:[-4,-3,-2,-1,1,2,3,4]);else if(b===1&&j<3)d=tonic+motif[j]+1;else d+=choose(r,level<3?[-1,0,1]:level<6?[-2,-1,0,1,2]:[-3,-2,-1,0,1,2,3]);
     if(targetClef==='treble'&&b===0&&j===Math.min(1,rhs.length-1))d=target;
     d=bound(d,rhLo,rhHi,allowedFor('treble'));const art=level>=6&&j%3===1?'staccato':level>=6&&j===0?'accent':null;let shift=d<rhPos||d>rhPos+4;if(shift)rhPos=d>rhPos+4?d-1:d;let f=clamp(1+d-rhPos,1,5);if(kind==='pattern'&&level>=4&&d>=tonic&&d<=tonic+7)f=[1,2,3,1,2,3,4,5][d-tonic];add('treble',d,beat,dur,rest,{finger:f,art,shift});
     if(!rest&&kind==='pattern'&&level>=7&&j===0&&dur>=1&&d+4<=rhHi){add('treble',d+2,beat,dur,false,{finger:3});add('treble',d+4,beat,dur,false,{finger:5});}
@@ -89,7 +90,7 @@ export function generate(opts={}){
   if(level>=5&&(b===0||b===Math.floor(bars/2)))markings.push({beat:start,text:b===0?'p':'mf'});if(level>=7&&b===bars-1)markings.push({beat:start,text:'dim.'});
  }
  for(let i=notes.length-1;i>=0;i--){let n=notes[i];if(!n.rest&&notes.some((x,j)=>j<i&&!x.rest&&x.midi===n.midi&&x.beat===n.beat))notes.splice(i,1)}
- notes.sort((a,b)=>a.beat-b.beat||a.midi-b.midi);return {seed:s,level,kind,key,time,metre:m,bars,tempo,hands:actualHands,range,notes,markings,totalBeats:bars*m.beats,concepts:[...new Set(notes.filter(n=>!n.rest).map(n=>noteId(n.clef,n.d)))]}
+ notes.sort((a,b)=>a.beat-b.beat||a.midi-b.midi);return {seed:s,level,kind,key,time,metre:m,bars,tempo,hands:actualHands,range,notes,markings,focusRhythm:opts.focusRhythm||null,focusInterval:opts.focusInterval??null,totalBeats:bars*m.beats,concepts:[...new Set(notes.filter(n=>!n.rest).map(n=>noteId(n.clef,n.d)))]}
 }
 export function fingerprint(ex){return [ex.key,ex.time,ex.hands,...ex.notes.map(n=>[n.beat,n.clef,n.rest?'r':n.midi,n.dur].join(':'))].join('|')}
 export function groups(ex){let map=new Map();for(const n of ex.notes.filter(n=>!n.rest)){if(!map.has(n.beat))map.set(n.beat,[]);map.get(n.beat).push(n)}return [...map.entries()].map(([beat,notes])=>({beat,notes}))}

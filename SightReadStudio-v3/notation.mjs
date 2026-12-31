@@ -8,7 +8,7 @@ const yOf=(clef,d,bottom)=>bottom-(d-bottomIndex(clef))*6;
 function clefSvg(clef,x,bottom){let tr=clef==='treble'?`translate(${x-18} ${bottom+12}) scale(.064 -.064)`:`translate(${x-21} ${bottom+7}) scale(.064 -.064)`;return `<path d="${CLEF_PATHS[clef]}" fill="${ink}" transform="${tr}"/>`}
 function keyGlyph(acc,x,y){return text(x,y+6,acc===1?'♯':'♭',24,ink,'font-family="serif" text-anchor="middle"')}
 function keySig(clef,key,x,bottom){const count=KEYS.find(k=>k[0]===key)?.[1]||0;let names=count>0?(clef==='treble'?['F5','C5','G5','D5','A4','E5','B4']:['F3','C3','G3','D3','A2','E3','B2']):(clef==='treble'?['B4','E5','A4','D5','G4','C5','F4']:['B2','E3','A2','D3','G2','C3','F2']);return names.slice(0,Math.abs(count)).map((a,i)=>keyGlyph(Math.sign(count),x+i*13,yOf(clef,diatonic(a[0],+a[1]),bottom))).join('')}
-function noteGlyph(n,x,bottom,{fingers=false,labels=false,status='',showAcc=false}={}){
+function noteGlyph(n,x,bottom,{fingers=false,labels=false,status='',showAcc=false,fingerShift=0}={}){
  let y=yOf(n.clef,n.d,bottom),out='',color=status==='correct'?'#24895d':status==='missed'||status==='wrong'?'#c34e56':status==='late'?'#b58122':ink,top=bottom-48;
  if(n.rest){const cy=bottom-24;if(n.dur>=2)return `<rect x="${x-8}" y="${n.dur>=3?cy-1:cy-7}" width="16" height="6" fill="${ink}"/>`+(n.dur===3?'<circle cx="'+(x+12)+'" cy="'+cy+'" r="2.2" fill="'+ink+'"/>':'');
   if(n.dur===1)return `<path d="M${x-1} ${cy-18}l9 13 -9 8 7 8 -8 -3 4 9" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -24,7 +24,7 @@ function noteGlyph(n,x,bottom,{fingers=false,labels=false,status='',showAcc=fals
  if(n.dur===1.5||n.dur===3)out+=`<circle cx="${x+13}" cy="${y+(Math.round((bottom-y)/6)%2===0?-4:0)}" r="2.2" fill="${color}"/>`;
  if(n.art==='staccato')out+=`<circle cx="${x}" cy="${y+(up?12:-12)}" r="2.3" fill="${ink}"/>`;
  if(n.art==='accent')out+=text(x,y+(up?20:-15),'›',20,ink,'text-anchor="middle"');
- if(fingers&&n.finger)out+=text(x,bottom+32+(y>bottom+12?y-bottom:0),String(n.finger),13,n.shift?'#c27821':muted,'text-anchor="middle" font-weight="bold"');
+ if(fingers&&n.finger)out+=text(x+fingerShift,bottom+32+(y>bottom+12?y-bottom:0),String(n.finger),13,n.shift?'#c27821':muted,'text-anchor="middle" font-weight="bold"');
  if(labels)out+=text(x,bottom+48+(y>bottom+12?y-bottom:0),n.name,12,muted,'text-anchor="middle"');
  return out;
 }
@@ -42,7 +42,7 @@ export function renderNotation(ex,opts={}){
    const top=staffs[clefs[0]]-48,bot=staffs[clefs.at(-1)];if(clefs.length===2)svg+=`<path d="M8 ${top}q-8 20 -1 ${(bot-top)/2}q-8 20 1 ${(bot-top)/2}" fill="none" stroke="${ink}" stroke-width="2"/>`;
    if(!single){for(let b=first;b<=last;b++){let x=left+(b-first)*barWidth;svg+=line(x,top,x,bot,ink,b===ex.bars?2:1.2);if(b<last)svg+=text(x+6,top-15,b+1,10,muted)}}
    const pos=beat=>single?left+102:left+(beat-first*beats)/beats*barWidth+16;
-   for(const n of ns)svg+=noteGlyph(n,pos(n.beat),staffs[n.clef],{fingers,labels,status:marks[n.id],showAcc:single});
+   for(const n of ns){const chord=ns.filter(c=>!c.rest&&c.clef===n.clef&&c.beat===n.beat),shift=chord.length>1?(chord.findIndex(c=>c.id===n.id)-(chord.length-1)/2)*13:0;svg+=noteGlyph(n,pos(n.beat),staffs[n.clef],{fingers,labels,status:marks[n.id],showAcc:single,fingerShift:shift})}
    for(const m of ex.markings||[])if(m.beat>=first*beats&&m.beat<last*beats)svg+=text(pos(m.beat),staffs[clefs[0]]+22,m.text,18,ink,'font-style="italic" font-family="serif"');
    svg+=`<rect class="playhead" x="${left}" y="${Math.max(5,top-11)}" width="22" height="${bot-top+20}" rx="6" fill="#e9c36a" opacity=".3" style="display:none" pointer-events="none"/></svg>`;out+=svg;
  }

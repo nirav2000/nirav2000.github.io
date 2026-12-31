@@ -1,4 +1,4 @@
-# SightRead Studio v3.0.0
+# SightRead Studio v3.0.1
 Separate major version. Original v2 at https://nirav2000.github.io/SightReadStudio/ is not changed, including its data key, assets and service worker. v3 is at https://nirav2000.github.io/SightReadStudio-v3/ and uses a separate storage namespace and PWA scope.
 
 ## Original proposal acceptance checklist
@@ -47,3 +47,10 @@ Separate major version. Original v2 at https://nirav2000.github.io/SightReadStud
 - [Original complete v2](https://nirav2000.github.io/SightReadStudio/)
 - [Piano connection](https://nirav2000.github.io/SightReadStudio-v3/#connect)
 - [First-read assessment](https://nirav2000.github.io/SightReadStudio-v3/#assessment)
+
+## 3.0.1 release polish
+- Added a non-recording synthetic example at [Scored demo](https://nirav2000.github.io/SightReadStudio-v3/#demo) showing green correct notes, red missing note, amber late note and the gold current-position highlight. No learner evidence is saved.
+- Added clickable individual key-signature mastery and targeted rhythm/interval/key reviews, including six/seven sharps and flats. Retention is attributed only when an earlier observation exists and at least one day has elapsed.
+- Added archived score review for new completed passages, preserving original notation and scoring (before v3.0.1 only summary data is available).
+- Removed inactive hint/skip controls from continuous fluency mode. 
+- Independently verified v3 home, generated scrolling score, count-in and abandon, mastery map, hidden first-read preview and 30-second preparation, profile/cloud settings, Learning SDK online connection, and the original v2 link in the live browser. Physical instruments and signed-in Firebase sync remain unverified.
