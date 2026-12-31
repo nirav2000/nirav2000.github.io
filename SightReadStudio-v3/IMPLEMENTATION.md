@@ -1,4 +1,4 @@
-# SightRead Studio v3.0.2
+# SightRead Studio v3.0.3
 Separate major version. Original v2 at https://nirav2000.github.io/SightReadStudio/ is not changed, including its data key, assets and service worker. v3 is at https://nirav2000.github.io/SightReadStudio-v3/ and uses a separate storage namespace and PWA scope.
 
 ## Original proposal acceptance checklist
@@ -58,3 +58,8 @@ Separate major version. Original v2 at https://nirav2000.github.io/SightReadStud
 ## 3.0.2 release reliability
 - Version-qualified module and style URLs and service-worker cache to prevent a stale browser mixing releases.
 - Ensures targeted rest examples always contain a rest; interval-target practice does not override target with a randomly selected weak note.
+
+## 3.0.3 musical polish
+- Compound 6/8 metre now counts two dotted-crotchet pulses per bar.
+- Globally nearest onset alignment prevents an earlier missed repeated pitch from stealing a later correct onset.
+- Individually clickable sharp and flat mastery maps, with exact enharmonic keyboard checking and adaptive introduction.

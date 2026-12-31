@@ -1,6 +1,6 @@
 /* SightRead Studio v3.0.0 — deterministic, dependency-free music & assessment engine.
    All passages are new, rule-generated educational exercises. */
-export const VERSION='3.0.2';
+export const VERSION='3.0.3';
 export const DAY=86400000;
 export const LETTERS=['C','D','E','F','G','A','B'];
 const PCS=[0,2,4,5,7,9,11];
@@ -24,6 +24,7 @@ export function rng(seed){let n=Number(seed)>>>0;return ()=>{n=(n+0x6D2B79F5)|0;
 export const seed=()=>Math.floor(Math.random()*4294967295);
 export const diatonic=(letter,oct)=>oct*7+LETTERS.indexOf(letter);
 export function spelling(d,key='C'){const oct=Math.floor(d/7), li=((d%7)+7)%7,l=LETTERS[li], k=KEYS.find(x=>x[0]===key)?.[1]||0;const order=k>0?'FCGDAEB':'BEADGCF',acc=order.slice(0,Math.abs(k)).includes(l)?Math.sign(k):0;return {d,letter:l,oct,acc,midi:(oct+1)*12+PCS[li]+acc,name:l+(acc===1?'♯':acc===-1?'♭':'')+oct};}
+export function writtenPitch(d,acc=0){const sp=spelling(d,'C');return {...sp,acc,midi:sp.midi+acc,name:sp.letter+(acc===1?'♯':acc===-1?'♭':'')+sp.oct}}
 export function noteName(m){return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][m%12]+(Math.floor(m/12)-1)}
 export const noteId=(clef,d)=>'note:'+clef+':'+d;
 export const landmarks={treble:[28,32,35],bass:[28,24,21]}; // C4, G4, C5 / C4, F3, C3
@@ -46,15 +47,17 @@ export function unlocked(p,clef){
  return [...seen].sort((a,b)=>a-b)
 }
 export function priority(p,k,now=Date.now()){const c=concept(p,k);if(!c.n)return 1.5;return (status(c)==='weak'?4:status(c)==='developing'?2.4:.35)+(c.due<=now?2:0)+(1-c.independent/c.n)}
-export function pickNote(p,clef='mixed',random=Math.random,exclude=[],purpose='practice'){
- let candidates=(clef==='mixed'?['treble','bass']:[clef]).flatMap(c=>unlocked(p,c).map(d=>({clef:c,d,concept:noteId(c,d)})));
+export function pickNote(p,clef='mixed',random=Math.random,exclude=[],purpose='practice',includeAccidentals=true){
+ let candidates=(clef==='mixed'?['treble','bass']:[clef]).flatMap(c=>unlocked(p,c).map(d=>({clef:c,d,acc:0,concept:noteId(c,d)})));
+ if(includeAccidentals&&(p.prefs?.level||0)>=3){let inflections=candidates.filter(n=>status(concept(p,n.concept))==='secure').flatMap(n=>[-1,1].map(acc=>({...n,acc,concept:n.concept+(acc===1?':sharp':':flat')}))).filter(n=>{const m=writtenPitch(n.d,n.acc).midi;return m>=21&&m<=108});candidates.push(...inflections)}
  let filtered=candidates.filter(n=>!exclude.includes(n.concept));if(filtered.length)candidates=filtered;
  if(purpose==='review'){const due=candidates.filter(n=>concept(p,n.concept).n&&concept(p,n.concept).due<=Date.now());if(due.length)candidates=due;else {const familiar=candidates.filter(n=>concept(p,n.concept).n);if(familiar.length)candidates=familiar}}
  if(purpose==='new'){const fresh=candidates.filter(n=>!concept(p,n.concept).n);if(fresh.length)candidates=fresh}
  const weights=candidates.map(n=>priority(p,n.concept)), total=weights.reduce((a,b)=>a+b,0);let t=random()*total;return candidates.find((_,i)=>(t-=weights[i])<=0)||candidates.at(-1)
 }
 const choose=(r,a)=>a[Math.floor(r()*a.length)];
-const metre=x=>x==='6/8'?{beats:3,num:6,den:8}:x==='3/4'?{beats:3,num:3,den:4}:x==='2/4'?{beats:2,num:2,den:4}:{beats:4,num:4,den:4};
+const metre=x=>x==='6/8'?{beats:3,num:6,den:8,pulse:1.5}:x==='3/4'?{beats:3,num:3,den:4,pulse:1}:x==='2/4'?{beats:2,num:2,den:4,pulse:1}:{beats:4,num:4,den:4,pulse:1};
+export const beatMs=ex=>60000/ex.tempo/(ex.metre.pulse||1);
 function barRhythm(r,beats,level,kind,met,focus){
  if(focus==='rest')return Array.from({length:beats},()=>1);
  if(focus){const target={quarter:1,half:2,whole:4,eighth:.5,dotted:1.5,sixteenth:.25,compound:1.5}[focus];if(target&&target<=beats){let out=[target],remain=beats-target;while(remain>.0001){let d=remain>=1?1:remain>=.5?.5:.25;out.push(d);remain-=d;}return out}}
@@ -96,9 +99,10 @@ export function generate(opts={}){
 export function fingerprint(ex){return [ex.key,ex.time,ex.hands,...ex.notes.map(n=>[n.beat,n.clef,n.rest?'r':n.midi,n.dur].join(':'))].join('|')}
 export function groups(ex){let map=new Map();for(const n of ex.notes.filter(n=>!n.rest)){if(!map.has(n.beat))map.set(n.beat,[]);map.get(n.beat).push(n)}return [...map.entries()].map(([beat,notes])=>({beat,notes}))}
 export function score(ex,events,{offset=0,ignorePitch=false}={}){
- const beatMs=60000/ex.tempo,tolerance=Math.max(85,beatMs*.18),window=Math.max(240,beatMs*.80);const ordered=events.map((e,i)=>({...e,order:i})).sort((a,b)=>a.t-b.t||a.order-b.order);const ons=ordered.filter(e=>e.type==='on').map((e,i)=>({...e,i,t:e.t-offset})),offs=ordered.filter(e=>e.type==='off'),used=new Set(),results=[];
+ const beatMs=60000/ex.tempo/(ex.metre.pulse||1),tolerance=Math.max(85,beatMs*.18),window=Math.max(240,beatMs*.80);const ordered=events.map((e,i)=>({...e,order:i})).sort((a,b)=>a.t-b.t||a.order-b.order);const ons=ordered.filter(e=>e.type==='on').map((e,i)=>({...e,i,t:e.t-offset})),offs=ordered.filter(e=>e.type==='off'),used=new Set(),results=[];
  const expected=ex.notes.filter(n=>!n.rest).sort((a,b)=>a.beat-b.beat||a.midi-b.midi);
- for(const n of expected){const target=n.beat*beatMs;let candidates=ons.filter(e=>!used.has(e.i)&&(ignorePitch||e.midi===n.midi)&&Math.abs(e.t-target)<=window).sort((a,b)=>Math.abs(a.t-target)-Math.abs(b.t-target));const e=candidates[0];
+ const assignment=new Map(),pairs=[];for(const n of expected)for(const e of ons){const delta=Math.abs(e.t-n.beat*beatMs);if((ignorePitch||e.midi===n.midi)&&delta<=window)pairs.push({n,e,delta})}pairs.sort((a,b)=>a.delta-b.delta||a.n.beat-b.n.beat||a.e.i-b.e.i);for(const {n,e} of pairs){if(!assignment.has(n.id)&&!used.has(e.i)){assignment.set(n.id,e);used.add(e.i)}}
+ for(const n of expected){const target=n.beat*beatMs;const e=assignment.get(n.id);
   if(!e){results.push({...n,status:'missed',pitch:false,timing:false,delta:null,hold:null,velocity:null});continue}
   used.add(e.i);let delta=e.t-target, raw=e.t+offset,nextOn=ons.find(o=>o.midi===e.midi&&o.t>e.t),off=offs.find(o=>o.midi===e.midi&&(o.t>raw||o.t===raw&&o.order>e.order)&&(!nextOn||o.t<nextOn.t+offset||o.t===nextOn.t+offset&&o.order<nextOn.order)),hold=off?Math.max(0,off.t-raw):null;let ratio=hold===null?null:hold/(n.dur*beatMs);let duration=ratio===null?null:n.art==='staccato'?ratio>=.2&&ratio<=.75:ratio>=.65&&ratio<=1.45;
   results.push({...n,status:Math.abs(delta)<=tolerance?'correct':'late',pitch:true,timing:Math.abs(delta)<=tolerance,delta:Math.round(delta),hold:hold===null?null:Math.round(hold),duration,velocity:e.velocity??null})
