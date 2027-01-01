@@ -1,0 +1,600 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WHSC Calendar//2027 Racing Planner//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Europe/London
+X-WR-CALNAME:WHSC Tuesday Racing 2027
+BEGIN:VTIMEZONE
+TZID:Europe/London
+X-LIC-LOCATION:Europe/London
+BEGIN:DAYLIGHT
+DTSTART:20260329T010000
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20261025T020000
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270330@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 1/11
+DTSTART;TZID=Europe/London:20270330T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 1 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 1/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 1/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270406@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 2/11
+DTSTART;TZID=Europe/London:20270406T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 2 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 2/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 2/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270413@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 3/11
+DTSTART;TZID=Europe/London:20270413T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 3 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 3/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 3/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270420@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 4/11
+DTSTART;TZID=Europe/London:20270420T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 4 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 4/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 4/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270427@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 5/11
+DTSTART;TZID=Europe/London:20270427T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 5 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 5/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 5/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270504@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 6/11
+DTSTART;TZID=Europe/London:20270504T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 6 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 6/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 6/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270511@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 7/11
+DTSTART;TZID=Europe/London:20270511T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 7 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 7/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 7/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270518@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 8/11
+DTSTART;TZID=Europe/London:20270518T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 8 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 8/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 8/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270525@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 9/11
+DTSTART;TZID=Europe/London:20270525T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 9 of 11\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 9/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 9/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270601@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 10/11
+DTSTART;TZID=Europe/London:20270601T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 10 of 11\nFinishi
+ ng time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 10/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 10/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270608@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Spring 11/11
+DTSTART;TZID=Europe/London:20270608T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Spring 2027\nRound: 11 of 11\nFinishi
+ ng time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Spring
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Spring 11/11
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Spring 11/11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270615@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 1/13
+DTSTART;TZID=Europe/London:20270615T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 1 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 1/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 1/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270622@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 2/13
+DTSTART;TZID=Europe/London:20270622T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 2 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 2/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 2/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270629@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 3/13
+DTSTART;TZID=Europe/London:20270629T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 3 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 3/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 3/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270706@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 4/13
+DTSTART;TZID=Europe/London:20270706T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 4 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 4/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 4/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270713@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 5/13
+DTSTART;TZID=Europe/London:20270713T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 5 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 5/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 5/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270720@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 6/13
+DTSTART;TZID=Europe/London:20270720T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 6 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 6/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 6/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270727@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 7/13
+DTSTART;TZID=Europe/London:20270727T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 7 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 7/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 7/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270803@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 8/13
+DTSTART;TZID=Europe/London:20270803T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 8 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 8/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 8/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270810@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 9/13
+DTSTART;TZID=Europe/London:20270810T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 9 of 13\nFinishin
+ g time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 9/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 9/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270817@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 10/13
+DTSTART;TZID=Europe/London:20270817T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 10 of 13\nFinishi
+ ng time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 10/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 10/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270824@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 11/13
+DTSTART;TZID=Europe/London:20270824T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 11 of 13\nFinishi
+ ng time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 11/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 11/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270831@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue – Summer 12/13
+DTSTART;TZID=Europe/London:20270831T184500
+STATUS:CONFIRMED
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Warning signal: 18:45 (local time\; not the race start)\nRace f
+ ormat: AB (2 races)\nSeries: Tuesday Summer 2027\nRound: 12 of 13\nFinishi
+ ng time: not specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT23H45M
+DESCRIPTION:Tomorrow: WHSC Tue – Summer 12/13
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H30M
+DESCRIPTION:90 minutes until the warning signal: WHSC Tue – Summer 12/13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:whsc-2027-tuesday-20270904@whsc-calendar.local
+DTSTAMP:20270101T101532Z
+LAST-MODIFIED:20270101T101532Z
+SEQUENCE:1
+SUMMARY:WHSC Tue series – Summer 13/13 (TBC)
+DTSTART;VALUE=DATE:20270904
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Welsh Harp Sailing Club
+DESCRIPTION:Series: Tuesday Summer 2027\nRound: 13 of 13\nRace format: AB (
+ 2 races)\nProvisional: 4 September is a Saturday in the Tuesday series. Da
+ te and warning signal time require club confirmation.\nFinishing time: not
+  specified.\nSource: WHSC Year Planner 2027.
+CATEGORIES:WHSC,Racing,Tuesday,Summer
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT5H
+DESCRIPTION:Tomorrow: WHSC Tue series – Summer 13/13 (TBC) — provisiona
+ l date
+END:VALARM
+END:VEVENT
+END:VCALENDAR
