@@ -25,15 +25,21 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270102@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 1/13
 DTSTART;TZID=Europe/London:20270102T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 1 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -48,15 +54,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270109@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 2/13
 DTSTART;TZID=Europe/London:20270109T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 2 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -71,15 +83,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270116@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 3/13
 DTSTART;TZID=Europe/London:20270116T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 3 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -94,15 +112,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270123@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 4/13
 DTSTART;TZID=Europe/London:20270123T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 4 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -117,15 +141,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270130@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 5/13
 DTSTART;TZID=Europe/London:20270130T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 5 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -140,15 +170,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270206@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 6/13
 DTSTART;TZID=Europe/London:20270206T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 6 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -163,15 +199,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270213@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 7/13
 DTSTART;TZID=Europe/London:20270213T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 7 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -186,15 +228,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270220@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 8/13
 DTSTART;TZID=Europe/London:20270220T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 8 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -209,15 +257,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270227@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 9/13
 DTSTART;TZID=Europe/London:20270227T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 9 of 13\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -232,15 +286,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270306@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 10/13
 DTSTART;TZID=Europe/London:20270306T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 10 of 13\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -255,15 +315,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270313@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 11/13
 DTSTART;TZID=Europe/London:20270313T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 11 of 13\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -278,15 +344,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270320@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 12/13
 DTSTART;TZID=Europe/London:20270320T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 12 of 13\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -301,15 +373,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270327@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Winter 13/13
 DTSTART;TZID=Europe/London:20270327T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Winter 2027\nRound: 13 of 13\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Winter
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -324,15 +402,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270403@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 1/10
 DTSTART;TZID=Europe/London:20270403T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 1 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -347,15 +431,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270410@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 2/10
 DTSTART;TZID=Europe/London:20270410T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 2 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -370,15 +460,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270417@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 3/10
 DTSTART;TZID=Europe/London:20270417T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 3 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -393,15 +489,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270501@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 4/10
 DTSTART;TZID=Europe/London:20270501T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 4 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -416,15 +518,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270515@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 5/10
 DTSTART;TZID=Europe/London:20270515T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 5 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -439,15 +547,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270522@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 6/10
 DTSTART;TZID=Europe/London:20270522T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 6 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -462,15 +576,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270529@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 7/10
 DTSTART;TZID=Europe/London:20270529T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 7 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -485,15 +605,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270605@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 8/10
 DTSTART;TZID=Europe/London:20270605T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 8 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -508,15 +634,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270612@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 9/10
 DTSTART;TZID=Europe/London:20270612T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 9 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -531,15 +663,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270619@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Spring 10/10
 DTSTART;TZID=Europe/London:20270619T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Spring 2027\nRound: 10 of 10\nFinishing time: not specified.\nSourc
- e: WHSC Year Planner 2027.
+ e: WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?a
+ pi=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8S
+ A%2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Spring
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -554,15 +692,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270626@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 1/12
 DTSTART;TZID=Europe/London:20270626T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 1 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -577,15 +721,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270703@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 2/12
 DTSTART;TZID=Europe/London:20270703T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 2 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -600,15 +750,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270710@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 3/12
 DTSTART;TZID=Europe/London:20270710T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 3 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -623,15 +779,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270717@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 4/12
 DTSTART;TZID=Europe/London:20270717T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 4 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -646,15 +808,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270724@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 5/12
 DTSTART;TZID=Europe/London:20270724T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 5 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -669,15 +837,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270731@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 6/12
 DTSTART;TZID=Europe/London:20270731T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 6 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -692,15 +866,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270807@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 7/12
 DTSTART;TZID=Europe/London:20270807T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 7 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -715,15 +895,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270814@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 8/12
 DTSTART;TZID=Europe/London:20270814T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 8 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -738,15 +924,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270821@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 9/12
 DTSTART;TZID=Europe/London:20270821T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 9 of 12\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -761,15 +953,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270828@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 10/12
 DTSTART;TZID=Europe/London:20270828T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 10 of 12\nFinishing time: not specified.\nSourc
- e: WHSC Year Planner 2027.
+ e: WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?a
+ pi=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8S
+ A%2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -784,15 +982,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270911@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 11/12
 DTSTART;TZID=Europe/London:20270911T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 11 of 12\nFinishing time: not specified.\nSourc
- e: WHSC Year Planner 2027.
+ e: WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?a
+ pi=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8S
+ A%2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -807,15 +1011,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20270918@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Summer 12/12
 DTSTART;TZID=Europe/London:20270918T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Summer 2027\nRound: 12 of 12\nFinishing time: not specified.\nSourc
- e: WHSC Year Planner 2027.
+ e: WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?a
+ pi=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8S
+ A%2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Summer
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -830,15 +1040,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271002@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 1/10
 DTSTART;TZID=Europe/London:20271002T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Autumn 2027\nRound: 1 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -853,15 +1069,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271009@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 2/10
 DTSTART;TZID=Europe/London:20271009T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Autumn 2027\nRound: 2 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -876,15 +1098,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271023@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 3/10
 DTSTART;TZID=Europe/London:20271023T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Autumn 2027\nRound: 3 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -899,15 +1127,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271030@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 4/10
 DTSTART;TZID=Europe/London:20271030T133000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:30 (BST)\nRace format: ABA (3 races)\nSeries: Sa
  turday Autumn 2027\nRound: 4 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -922,15 +1156,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271113@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 5/10
 DTSTART;TZID=Europe/London:20271113T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Autumn 2027\nRound: 5 of 10\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -945,15 +1185,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271120@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 6/10
 DTSTART;TZID=Europe/London:20271120T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Autumn 2027\nRound: 6 of 10\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -968,15 +1214,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271127@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 7/10
 DTSTART;TZID=Europe/London:20271127T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Autumn 2027\nRound: 7 of 10\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -991,15 +1243,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271204@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 8/10
 DTSTART;TZID=Europe/London:20271204T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Autumn 2027\nRound: 8 of 10\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1014,15 +1272,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271211@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 9/10
 DTSTART;TZID=Europe/London:20271211T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Autumn 2027\nRound: 9 of 10\nFinishing time: not specified.\nSource:
-  WHSC Year Planner 2027.
+  WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?api
+ =1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA%
+ 2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1037,15 +1301,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:whsc-2027-saturday-20271218@whsc-calendar.local
-DTSTAMP:20270101T100950Z
-SEQUENCE:0
+DTSTAMP:20270101T103925Z
+LAST-MODIFIED:20270101T103925Z
+SEQUENCE:1
 SUMMARY:WHSC Sat – Autumn 10/10
 DTSTART;TZID=Europe/London:20271218T130000
 STATUS:CONFIRMED
-LOCATION:Welsh Harp Sailing Club
+LOCATION:Welsh Harp Sailing Club\, Birchen Grove\, London NW9 8SA\, United 
+ Kingdom
+URL:https://www.google.com/maps/dir/?api=1&destination=Welsh+Harp+Sailing+C
+ lub%2C+Birchen+Grove%2C+London+NW9+8SA%2C+United+Kingdom
 DESCRIPTION:First race: 13:00 (GMT)\nRace format: AB (2 races)\nSeries: Sat
  urday Autumn 2027\nRound: 10 of 10\nFinishing time: not specified.\nSource
- : WHSC Year Planner 2027.
+ : WHSC Year Planner 2027.\nDirections: https://www.google.com/maps/dir/?ap
+ i=1&destination=Welsh+Harp+Sailing+Club%2C+Birchen+Grove%2C+London+NW9+8SA
+ %2C+United+Kingdom
 CATEGORIES:WHSC,Racing,Saturday,Autumn
 BEGIN:VALARM
 ACTION:DISPLAY
