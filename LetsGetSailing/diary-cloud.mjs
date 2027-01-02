@@ -25,9 +25,15 @@ const choose=(v,allowed)=>Array.isArray(v)?[...new Set(v.filter(x=>allowed.inclu
 const bounded=(v,n,k)=>{const s=typeof v==='string'?v:'';if(s.length>n)throw Error(`${k} is too long for cloud sync; the full local record is retained.`);return s};
 export function cloudPayload(r){
   if(r._deleted)return null;
-  const d={};for(const k of [...SHORT,...LONG])d[k]=bounded(r[k],LONG.includes(k)?4000:250,k);
+  const d={};for(const k of [...SHORT,...LONG])d[k]=bounded(r[k],LONG.includes(k)?4000:['venue','raceName','boatClass','sailNumber'].includes(k)?250:25000,k);
   for(const k of NUM)d[k]=r[k]==null||r[k]===''?null:Number(r[k]);
   for(const k of NUM)if(d[k]!==null&&!Number.isFinite(d[k]))throw Error(`Invalid ${k}`);
+  const enums={role:['','Helm','Crew','Solo'],direction:['','N','NE','E','SE','S','SW','W','NW','Variable'],windSource:['','On-water estimate','Station observation','Model estimate'],resultStatus:['','Finished','DNF','DNS','OCS','RET','DSQ','Other'],resultSource:['','My estimate','Official published result'],objectiveResult:['','Yes','Partly','No','Not tested'],startTiming:['','Early','On time','Late','Unknown'],startSpeed:['','Moving well','Slow / stopped','Unknown'],startAir:['','Clear air','Dirty air / boxed in','Unknown']};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date))throw Error('Race date is missing or invalid');
+  if(d.startTime&&!/^\d{2}:\d{2}$/.test(d.startTime))throw Error('Race start time is invalid');
+  for(const [k,values] of Object.entries(enums))if(!values.includes(d[k]))throw Error('Invalid '+k+'; edit the local race');
+  for(const k of NUM){const v=d[k],rank=['fleet','firstMark','finish','corrected','correctedFleet'].includes(k),max=({wind:150,gust:180,capsizes:99})[k]??999;if(v!==null&&(v<(rank?1:0)||v>max||(!['wind','gust'].includes(k)&&!Number.isInteger(v))))throw Error('Invalid '+k+'; edit the local race')}
+  for(const [k,f] of [['firstMark','fleet'],['finish','fleet'],['corrected','correctedFleet']])if(d[k]!==null&&d[f]!==null&&d[k]>d[f])throw Error(k+' exceeds fleet size; edit the local race');
   d.conditions=choose(r.conditions,CONDITIONS);d.mistakes=choose(r.mistakes,MISTAKES);if(d.mistakes.length>1)d.mistakes=d.mistakes.filter(x=>x!=="No issues");
   d.ratings=Object.fromEntries(RATING_NAMES.map(k=>[k,ratingValues.includes(r.ratings?.[k])?r.ratings[k]:'']));
   d.recordCreatedAt=bounded(r.createdAt||r.updatedAt||iso(),30,'Created at');d.recordUpdatedAt=bounded(r.updatedAt||iso(),30,'Updated at');
@@ -52,10 +58,10 @@ export function pushDecision(local,remote){
 export function makeSyncEngine({readAll,mutate,transport,onStatus=()=>{},onChanged=()=>{}}){
   let running=null,again=false,againPull=false;
   async function execute(pull){
-    let uploads=0,downloads=0,conflicts=0,skipped=0;const entries=await readAll();
+    let uploads=0,downloads=0,conflicts=0,skipped=0;const failures=[];const entries=await readAll();
     
     for(const local of entries.filter(dirty)){
-      const sent=entryVersion(local);const result=await transport.push(local,cloudPayload(local));
+      try{const sent=entryVersion(local);const result=await transport.push(local,cloudPayload(local));
       if(result.kind==='conflict'){
         if(!result.remote)throw Error("Cloud record is missing; local data was retained for review.");
         let copied=false;
@@ -66,16 +72,16 @@ export function makeSyncEngine({readAll,mutate,transport,onStatus=()=>{},onChang
         await mutate(local.id,current=>{if(!current)return [];if(entryVersion(current)===sent)return [{...current,_cloudRev:result.revision,_dirty:false}];
           // A newer local edit made during upload is still dirty, but now builds on the successful remote revision.
           if(revision(current)===revision(local))return [{...current,_cloudRev:result.revision,_dirty:true}];return []});uploads+=result.kind==='write'?1:0;
-      }
+      }}catch(err){failures.push({phase:'upload',label:local.date||local.id,reason:err.code||err.message||'offline'});}
     }
-    if(pull){const remoteRecords=await transport.pull();for(const remote of remoteRecords){let applied=false;await mutate(remote.id,current=>{if(current&&(dirty(current)||revision(current)>=remote.revision))return [];applied=true;return [fromRemote(remote,current)]});if(applied)downloads++}}
+    if(pull)try{const remoteRecords=await transport.pull();for(const remote of remoteRecords){let applied=false;await mutate(remote.id,current=>{if(current&&(dirty(current)||revision(current)>=remote.revision))return [];applied=true;return [fromRemote(remote,current)]});if(applied)downloads++}}catch(err){failures.push({phase:'download',reason:err.code||err.message||'offline'})}
     if(skipped)again=true;
     await onChanged();
-    return {uploads,downloads,conflicts};
+    return {uploads,downloads,conflicts,failures};
   }
   async function sync(pull=true){
     if(running){again=true;againPull||=pull;return running}
-    running=(async()=>{let total={uploads:0,downloads:0,conflicts:0};let requestPull=pull;let loops=0;try{onStatus('Syncing race details…');do{again=false;againPull=false;const n=await execute(requestPull);for(const k of Object.keys(total))total[k]+=n[k];requestPull=againPull;loops++}while(again&&loops<3);onStatus(`Synced · ${total.uploads} uploaded, ${total.downloads} downloaded${total.conflicts?`, ${total.conflicts} conflict(s) preserved`:''} · audio stays on device`);return total}catch(err){await onChanged();onStatus('Cloud sync pending: '+(err.code||err.message||'offline')+'. Local data is safe.');throw err}finally{running=null}})();return running;
+    running=(async()=>{let total={uploads:0,downloads:0,conflicts:0};let failures=[];let requestPull=pull;let loops=0;try{onStatus('Syncing race details…');do{again=false;againPull=false;const n=await execute(requestPull);for(const k of Object.keys(total))total[k]+=n[k];failures=n.failures;requestPull=againPull;loops++}while(again&&loops<3);if(failures.length){const detail=failures.map(f=>f.phase+(f.label?' '+f.label:'')+': '+f.reason).join('; ');const message=`Cloud sync incomplete · ${total.uploads} uploaded, ${total.downloads} downloaded. ${detail}. Pending records remain on this device.`;onStatus(message);const err=Error(message);err.reported=true;throw err}onStatus(`Synced · ${total.uploads} uploaded, ${total.downloads} downloaded${total.conflicts?`, ${total.conflicts} conflict(s) preserved`:''} · audio stays on device`);return total}catch(err){await onChanged();if(!err.reported)onStatus('Cloud sync pending: '+(err.code||err.message||'offline')+'. Check local save status.');throw err}finally{running=null}})();return running;
   }
   return {sync};
 }
@@ -99,9 +105,10 @@ export async function connectFirebase(){
   await Auth.init({appId:APP,mode:'shadow',appAdapter:{init:async()=>({user:auth.currentUser,roles:auth.currentUser?.uid===OWNER_UID?['owner']:[]}),onChange:handler=>authSdk.onAuthStateChanged(auth,u=>handler(u,u?.uid===OWNER_UID?['owner']:[])),getIdToken:()=>auth.currentUser?.getIdToken()}});
   const db=fs.getFirestore(app);const requireOwner=()=>{const u=auth.currentUser;const normalised=Auth.requireAuth();if(!u||u.isAnonymous||u.uid!==OWNER_UID||normalised.appUserId!==OWNER_UID)throw Error('Use the existing owner Firebase account.');return u.uid};
   const col=()=>fs.collection(db,'sailingDiary',requireOwner(),'races');
-  const transport={async pull(){requireOwner();const snapshot=await fs.getDocsFromServer(col());monitor('read',Math.max(1,snapshot.size),'diary pull');return snapshot.docs.map(d=>({...d.data(),id:d.id}))},async push(local,payload){const uid=requireOwner();const ref=fs.doc(col(),local.id);let outcome=await fs.runTransaction(db,async tx=>{requireOwner();const snap=await tx.get(ref);monitor('read',1,'diary revision');const remote=snap.exists()?{...snap.data(),id:snap.id}:null;const decision=pushDecision(local,remote);
+  const retryPermission=async fn=>{try{return await fn()}catch(err){if(err.code!=='permission-denied')throw err;requireOwner();await auth.currentUser.getIdToken(true);return fn()}};
+  const transport={async pull(){return retryPermission(async()=>{requireOwner();const snapshot=await fs.getDocsFromServer(col());monitor('read',Math.max(1,snapshot.size),'diary pull');return snapshot.docs.map(d=>({...d.data(),id:d.id}))})},async push(local,payload){return retryPermission(async()=>{const uid=requireOwner();const ref=fs.doc(col(),local.id);let outcome=await fs.runTransaction(db,async tx=>{requireOwner();const snap=await tx.get(ref);monitor('read',1,'diary revision');const remote=snap.exists()?{...snap.data(),id:snap.id}:null;const decision=pushDecision(local,remote);
     if(decision==='already')return {kind:'already',revision:remote.revision};if(decision==='conflict')return {kind:'conflict',remote};
-    const rev=(remote?.revision||0)+1, data={app:APP,schema:1,ownerUid:uid,id:local.id,revision:rev,clientVersion:entryVersion(local)||uuid(),createdAt:remote?.createdAt||fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),deleted:!!local._deleted,data:payload};tx.set(ref,data);return {kind:'write',revision:rev}});if(outcome.kind==='write')monitor('write',1,'diary save');return outcome}};
+    const rev=(remote?.revision||0)+1, data={app:APP,schema:1,ownerUid:uid,id:local.id,revision:rev,clientVersion:entryVersion(local)||uuid(),createdAt:remote?.createdAt||fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),deleted:!!local._deleted,data:payload};tx.set(ref,data);return {kind:'write',revision:rev}});if(outcome.kind==='write')monitor('write',1,'diary save');return outcome})}};
   const hasOwner=()=>auth.currentUser?.uid===OWNER_UID&&!auth.currentUser?.isAnonymous;
   connection={hasOwner,transport,async signIn(email,password){if(hasOwner())return true;const result=await account.signIn(email,password);if(result.user?.uid!==OWNER_UID){if(chosen.app.name==='lets-get-sailing')await account.signOut();throw Error('This account is not the existing owner. No race data was uploaded.')}Auth.setAppIdentity(auth.currentUser,{roles:['owner']});return true},onAuthChange:handler=>authSdk.onAuthStateChanged(auth,()=>handler(hasOwner()))};
   return connection;
